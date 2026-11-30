@@ -18,6 +18,7 @@ import Icon from '../components/Icon.astro';
 import { machines, otherExams } from '../lib/machines';
 import SpecHero from '../components/spec/SpecHero.astro';
 import SpecBody from '../components/spec/SpecBody.astro';
+import ReadMore from '../components/spec/ReadMore.astro';
 import { icons } from '../data/site';
 import { essenziali } from '../data/essenziali';
 
@@ -135,19 +136,24 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
             <article id="ds-0" class="ds__pane is-on" data-switch-pane="0">
               <p class="ds__k">01</p>
               <h3 class="ds__h">In breve</h3>
-              {introLead && <p class="ds__lead" set:html={introLead} />}
-              {hero2 && (
-                <div class="ds__pics">
-                  {hero2 && <figure class="ds__pic"><Img src={hero2.src} alt={hero2.alt} sizes="(min-width: 900px) 420px, 92vw" widths={[500, 900]} /></figure>}
+              <div class:list={['ds__row', { 'ds__row--pic': hero2 }]}>
+                <div>
+                  <p class="ds__lead" set:html={ess?.intro ?? introLead} />
+                  <ReadMore html={ess ? [introLead && `<p>${introLead}</p>`, introMore].join('') : introMore} title="In breve" />
                 </div>
-              )}
-              {introMore && <div class="prose ds__body" set:html={introMore} />}
+                {hero2 && <figure class="ds__pic"><Img src={hero2.src} alt={hero2.alt} sizes="(min-width: 900px) 220px, 40vw" widths={[300, 600]} /></figure>}
+              </div>
             </article>
             {reading.map((r, i) => (
               <article id={`ds-${i + 1}`} class="ds__pane" data-switch-pane={String(i + 1)}>
                 <p class="ds__k">{pad(i + 2)}</p>
                 <h3 class="ds__h" id={r.id} set:html={r.titleHtml || 'Approfondimento'} />
-                <div class="ds__body"><Blocks blocks={r.blocks} /></div>
+                {ess?.q[i] ? (
+                  <>
+                    <p class="ds__lead" set:html={ess.q[i]} />
+                    <ReadMore blocks={r.blocks} title={r.titleHtml || 'Approfondimento'} />
+                  </>
+                ) : <div class="ds__body"><Blocks blocks={r.blocks} /></div>}
               </article>
             ))}
           </div>
@@ -297,6 +303,9 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
   .ds__lead { margin-top: 1.2rem; font-size: 1.15rem; line-height: 1.6; color: var(--deep); }
   .ds__body { margin-top: 1.4rem; font-size: 1.02rem; line-height: 1.7; color: var(--ink-2); }
   .ds__body > :global(* + *) { margin-top: 1rem; }
+  .ds__row { display: grid; gap: 1.5rem; margin-top: 1.1rem; }
+  .ds__row--pic { grid-template-columns: minmax(0, 1fr) 200px; align-items: start; }
+  .ds__row .ds__lead { margin-top: 0; }
   .ds__pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; margin-top: 1.6rem; }
   .ds__pic { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; }
   .ds__pic:only-child { aspect-ratio: 16 / 9; }
@@ -305,6 +314,7 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
     .ds { grid-template-columns: 1fr; }
     .ds__nav { position: static; }
   }
+  @media (max-width: 640px) { .ds__row--pic { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .ds__pane.is-on { animation: none; } }
   @media (max-width: 640px) { .dfacts { grid-template-columns: 1fr; } }
 </style>

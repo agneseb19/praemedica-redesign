@@ -161,6 +161,14 @@ export const essenziali: Record<string, { intro: string; q: string[] }> = {
       'L’<strong>urologo</strong> cura le vie urinarie di uomini e donne; l’<strong>andrologo</strong> solo la salute sessuale e riproduttiva maschile.',
     ],
   },
+  'densitometria-ossea': {
+    intro: 'La <strong>densitometria ossea (MOC)</strong> misura la densità delle ossa e il rischio di fratture. È l’esame di riferimento per l’<strong>osteoporosi</strong>; da Praemedica si esegue con la tecnica <strong>MOC DXA</strong>, la più precisa.',
+    q: [
+      'Per <strong>prevenzione</strong> dopo i 50 anni (in Italia ne soffre il 23,4% delle donne e il 6,9% degli uomini), con <strong>dolori ossei, fratture da traumi lievi</strong> o fattori di rischio come familiarità, fumo e cortisonici.',
+      'Nessuna preparazione complessa: segnala una <strong>gravidanza</strong> o un mezzo di contrasto recente, evita <strong>integratori di calcio</strong> nelle 24 ore prima e indossa abiti senza metallo.',
+      'Ti sdrai su un lettino e la macchina misura <strong>colonna, anche, polsi e femore</strong>. È rapida e indolore.',
+    ],
+  },
   'palestra-riabilitativa': {
     intro: 'La <strong>palestra riabilitativa</strong> aiuta a recuperare forza e mobilità dopo un infortunio o un intervento, con programmi personalizzati seguiti dai fisioterapisti.',
     q: [
