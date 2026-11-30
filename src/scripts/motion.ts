@@ -173,12 +173,6 @@ function init() {
     });
   });
 
-  /* grandi scritte che scorrono con lo scroll */
-  $$('[data-scrollx]').forEach((el) => {
-    const dir = el.dataset.scrollx === 'right' ? 1 : -1;
-    gsap.fromTo(el, { xPercent: dir < 0 ? 0 : -25 }, { xPercent: dir < 0 ? -25 : 0, ease: 'none', scrollTrigger: { trigger: el.parentElement ?? el, start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
-
   /* schede: con il mouse si inclinano appena in 3D */
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     $$('.sv4 li, .ph__c, .doc > a, .q0__c, .pillar, .tile, .menu__g, .dist li, .r0-q__c').forEach((card) => {

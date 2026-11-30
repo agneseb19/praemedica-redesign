@@ -148,12 +148,6 @@ const noText = reviews.reviews.filter((r) => !r.text);
     </ul>
   </section>
 
-  <!-- fascia di parole in movimento -->
-  <div class="kin" aria-hidden="true">
-    <p class="kin__row" data-scrollx>Visite specialistiche · Alta diagnostica · Riabilitazione · Prevenzione · Visite specialistiche · Alta diagnostica · Riabilitazione · Prevenzione ·</p>
-    <p class="kin__row kin__row--alt" data-scrollx="right">Cardiologia · Senologia · Ortopedia · Ecografia · TAC · Mammografia 3D · Fisioterapia · Cardiologia · Senologia · Ortopedia · Ecografia ·</p>
-  </div>
-
   <!-- 03 · SPECIALIZZAZIONI -->
   <section class="sec" id="esplora" aria-labelledby="body-t">
     <header class="wrap sh">
@@ -342,9 +336,6 @@ const noText = reviews.reviews.filter((r) => !r.text);
 </script>
 
 <style>
-  .kin { overflow: hidden; padding-block: clamp(2rem, 4vw, 3.5rem); }
-  .kin__row { white-space: nowrap; font-size: clamp(3rem, 1.5rem + 5.5vw, 7.5rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.05em; color: var(--deep); }
-  .kin__row--alt { color: transparent; -webkit-text-stroke: 1.5px var(--azure); }
   /* ============ schema comune a ogni sezione: numero · etichetta e titolo · spiegazione ============ */
   .sec { padding-block: clamp(3.5rem, 2.5rem + 3.5vw, 6.5rem); }
   .sec + .sec, .prod + .sec { padding-top: 0; }
