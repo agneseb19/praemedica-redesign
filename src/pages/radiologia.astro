@@ -67,7 +67,7 @@ const tidy = (s: string) => s.split(' ').map((w, i) => (KEEP.has(w) ? w : i === 
   <section class="sec" aria-labelledby="serv-t">
     <SectionHead n="01" id="serv-t" title="Il servizio" />
     <div class="wrap say">
-      <div class="say__big" data-reveal set:html={introParas[0]} />
+      <div class="say__big" data-words set:html={introParas[0]} />
       <div class="say__small" data-reveal>
         <div set:html={introParas.slice(1).join('')} />
         <ul class="say__pts" role="list">

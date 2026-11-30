@@ -101,7 +101,7 @@ const noText = reviews.reviews.filter((r) => !r.text);
     <header class="wrap sh">
       <span class="sh__n">01</span>
       <h2 id="chi-t" class="sh__t" data-lines>Chi è Praemedica</h2>
-      <p class="sh__d" data-reveal>Praemedica è un centro diagnostico polispecialistico a Palestrina. Nasce dall’unione di due realtà di eccellenza nel settore medico e ortopedico, con un’esperienza consolidata e competenze solide. Visite specialistiche, alta diagnostica e riabilitazione, in un unico centro.</p>
+      <p class="sh__d" data-words>Praemedica è un centro diagnostico polispecialistico a Palestrina. Nasce dall’unione di due realtà di eccellenza nel settore medico e ortopedico, con un’esperienza consolidata e competenze solide. Visite specialistiche, alta diagnostica e riabilitazione, in un unico centro.</p>
     </header>
     <ul class="wrap pillars" role="list">
       <li data-reveal>
@@ -147,6 +147,12 @@ const noText = reviews.reviews.filter((r) => !r.text);
       <li data-reveal><Icon name="shield-check" /><h3>Convenzioni assicurative</h3><p>Convenzioni con {logos.length} tra assicurazioni e casse sanitarie.</p></li>
     </ul>
   </section>
+
+  <!-- fascia di parole in movimento -->
+  <div class="kin" aria-hidden="true">
+    <p class="kin__row" data-scrollx>Visite specialistiche · Alta diagnostica · Riabilitazione · Prevenzione · Visite specialistiche · Alta diagnostica · Riabilitazione · Prevenzione ·</p>
+    <p class="kin__row kin__row--alt" data-scrollx="right">Cardiologia · Senologia · Ortopedia · Ecografia · TAC · Mammografia 3D · Fisioterapia · Cardiologia · Senologia · Ortopedia · Ecografia ·</p>
+  </div>
 
   <!-- 03 · SPECIALIZZAZIONI -->
   <section class="sec" id="esplora" aria-labelledby="body-t">
@@ -336,6 +342,9 @@ const noText = reviews.reviews.filter((r) => !r.text);
 </script>
 
 <style>
+  .kin { overflow: hidden; padding-block: clamp(2rem, 4vw, 3.5rem); }
+  .kin__row { white-space: nowrap; font-size: clamp(3rem, 1.5rem + 5.5vw, 7.5rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.05em; color: var(--deep); }
+  .kin__row--alt { color: transparent; -webkit-text-stroke: 1.5px var(--azure); }
   /* ============ schema comune a ogni sezione: numero · etichetta e titolo · spiegazione ============ */
   .sec { padding-block: clamp(3.5rem, 2.5rem + 3.5vw, 6.5rem); }
   .sec + .sec, .prod + .sec { padding-top: 0; }

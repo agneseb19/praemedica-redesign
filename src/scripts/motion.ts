@@ -44,22 +44,24 @@ function init() {
     ScrollTrigger.refresh();
   });
 
-  /* comparsa a scalini (le parti già visibili partono subito) */
+  /* comparsa a scalini: gli elementi salgono da più in basso, con una leggera rotazione 3D
+     e una sfocatura che si toglie (le parti già visibili partono subito) */
+  gsap.set('[data-reveal]', { opacity: 0, y: 64, rotationX: 9, scale: 0.97, filter: 'blur(6px)', transformPerspective: 900, transformOrigin: '50% 100%' });
   ScrollTrigger.batch('[data-reveal]', {
-    start: 'top 92%', once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.07, delay: 0.1, overwrite: true, onComplete() { els.forEach((e) => { e.classList.add('is-in'); gsap.set(e, { clearProps: 'opacity,transform' }); }); } }),
+    start: 'top 94%', once: true,
+    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, rotationX: 0, scale: 1, filter: 'blur(0px)', duration: 1.25, ease: 'expo.out', stagger: 0.09, delay: 0.05, overwrite: true, onComplete() { els.forEach((e) => { e.classList.add('is-in'); gsap.set(e, { clearProps: 'opacity,transform,filter' }); }); } }),
   });
   window.addEventListener('pm:filtered', () => ScrollTrigger.refresh());
 
-  /* immagini: si aprono da un riquadro arrotondato */
+  /* immagini: si aprono mentre scorri, da un riquadro più piccolo, e la foto si assesta */
   $$('[data-img]').forEach((el) => {
     const img = el.querySelector('img');
     const cs = getComputedStyle(el);
     const r = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].join(' ');
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
-    tl.to(el, { clipPath: `inset(0% 0% 0% 0% round ${r})`, duration: 1.3, ease: 'expo.out' });
-    if (img) tl.to(img, { scale: 1, duration: 1.8, ease: 'expo.out' }, 0);
-    tl.add(() => { el.classList.add('is-in'); gsap.set([el, img].filter(Boolean), { clearProps: 'clipPath,transform' }); });
+    el.classList.add('is-in');
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 45%', scrub: 0.6 } });
+    tl.fromTo(el, { clipPath: `inset(16% 9% 16% 9% round ${r})` }, { clipPath: `inset(0% 0% 0% 0% round ${r})`, ease: 'power2.out' });
+    if (img) tl.fromTo(img, { scale: 1.3 }, { scale: 1, ease: 'power2.out' }, 0);
   });
 
   /* parallasse leggera */
@@ -141,6 +143,56 @@ function init() {
     });
     list.classList.add('is-marquee');
   });
+
+  /* aperture: scorrendo, il testo sale e sfuma mentre la foto si avvicina */
+  [
+    ['.hero', '.hero__copy', '.hero__pic'],
+    ['.sh-hero', '.sh-hero__in', '.sh-hero__pic'],
+    ['.ph', '.ph__in', '.ph__media'],
+    ['.mh', '.mh__in', '.mh__pic'],
+    ['.lb', '.lb__top', '.lb__plate'],
+    ['.rh', '.rh__in', '.rh__mosaic'],
+    ['.th', '.th__in', '.th__stage'],
+  ].forEach(([sec, txt, pic]) => {
+    const s = document.querySelector<HTMLElement>(sec);
+    if (!s) return;
+    const tl = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top top', end: 'bottom top', scrub: true } });
+    const t = s.querySelector(txt), p = s.querySelector(pic);
+    if (t) tl.to(t, { y: -90, opacity: 0.15, ease: 'none' }, 0);
+    if (p) tl.to(p, { scale: 1.06, y: 40, ease: 'none' }, 0);
+  });
+
+  /* titoli di sezione: entrano con un piccolo ingrandimento */
+  $$('.sh').forEach((el) => gsap.fromTo(el, { scale: 0.94, opacity: 0.4 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 60%', scrub: true } }));
+
+  /* parole che si accendono una dopo l'altra mentre scorri */
+  (document.fonts?.ready ?? Promise.resolve()).then(() => {
+    $$('[data-words]').forEach((el) => {
+      const split = SplitText.create(el, { type: 'words' });
+      gsap.fromTo(split.words, { opacity: 0.16 }, { opacity: 1, stagger: 0.08, ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 45%', scrub: true } });
+    });
+  });
+
+  /* grandi scritte che scorrono con lo scroll */
+  $$('[data-scrollx]').forEach((el) => {
+    const dir = el.dataset.scrollx === 'right' ? 1 : -1;
+    gsap.fromTo(el, { xPercent: dir < 0 ? 0 : -25 }, { xPercent: dir < 0 ? -25 : 0, ease: 'none', scrollTrigger: { trigger: el.parentElement ?? el, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* schede: con il mouse si inclinano appena in 3D */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.sv4 li, .ph__c, .doc > a, .q0__c, .pillar, .tile, .menu__g, .dist li, .r0-q__c').forEach((card) => {
+      gsap.set(card, { transformPerspective: 900 });
+      const rx = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+      const ry = gsap.quickTo(card, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+      card.addEventListener('pointermove', (e) => {
+        const b = card.getBoundingClientRect();
+        ry(((e.clientX - b.left) / b.width - 0.5) * 7);
+        rx(-((e.clientY - b.top) / b.height - 0.5) * 7);
+      });
+      card.addEventListener('pointerleave', () => { rx(0); ry(0); });
+    });
+  }
 
   /* alta diagnostica (desktop): la sezione si ferma e i macchinari si susseguono come prodotti */
   gsap.matchMedia().add('(min-width: 1025px)', () => {
