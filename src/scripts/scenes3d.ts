@@ -108,50 +108,105 @@ function buildTac(THREE: typeof import('three'), model: import('three').Object3D
   patient.add(body);
   const atlas = lib.creaRadiografia(model);
   atlas.setSkin(0.9);
+  /* qui il corpo deve rispettare la profondità: quando entra nel foro, la carrozzeria lo copre */
+  model.traverse((o: any) => { if (o.isMesh && o.material?.isShaderMaterial) o.material.depthTest = true; });
 
-  /* lettino */
-  const bed = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.05, 2.3), new THREE.MeshStandardMaterial({ color: 0xdfe8ec, roughness: 0.6 }));
-  bed.position.y = -(size.z * k) / 2 - 0.04;
-  patient.add(bed);
-  scene.add(patient);
+  const white = new THREE.MeshStandardMaterial({ color: 0xf3f5f6, roughness: 0.38, metalness: 0.04 });
+  const grey = new THREE.MeshStandardMaterial({ color: 0xc9d1d5, roughness: 0.55 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x8b979d, roughness: 0.6 });
 
-  /* anello della TAC */
-  const R = 0.78;
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(R, 0.17, 48, 128), new THREE.MeshStandardMaterial({ color: 0xf4f7f8, roughness: 0.35, metalness: 0.05 }));
-  const inner = new THREE.Mesh(new THREE.TorusGeometry(R - 0.12, 0.02, 16, 128), new THREE.MeshBasicMaterial({ color: 0x4dd7ff }));
-  const plane = new THREE.Mesh(new THREE.CircleGeometry(R - 0.13, 96), new THREE.MeshBasicMaterial({ color: 0x4dd7ff, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+  /* misure (in metri, circa): foro di 70 cm, corpo sul lettino nella metà bassa del foro */
+  const BORE = 0.62, DEPTH = 0.78, HALF = 1.02, CORNER = 0.32;
+  const bodyH = size.z * k;
+  const cradleTop = -0.3;
+
+  /* carrozzeria: un blocco squadrato con angoli arrotondati e il foro rotondo */
+  const shape = new THREE.Shape();
+  shape.moveTo(-HALF + CORNER, -HALF);
+  shape.lineTo(HALF - CORNER, -HALF); shape.quadraticCurveTo(HALF, -HALF, HALF, -HALF + CORNER);
+  shape.lineTo(HALF, HALF - CORNER); shape.quadraticCurveTo(HALF, HALF, HALF - CORNER, HALF);
+  shape.lineTo(-HALF + CORNER, HALF); shape.quadraticCurveTo(-HALF, HALF, -HALF, HALF - CORNER);
+  shape.lineTo(-HALF, -HALF + CORNER); shape.quadraticCurveTo(-HALF, -HALF, -HALF + CORNER, -HALF);
+  const hole = new THREE.Path();
+  hole.absarc(0, 0, BORE, 0, Math.PI * 2, true);
+  shape.holes.push(hole);
+  const housingGeo = new THREE.ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 6, curveSegments: 96 });
+  housingGeo.translate(0, 0, -DEPTH / 2);
+  const housing = new THREE.Mesh(housingGeo, white);
+  housing.position.y = 0.02;
+  /* interno del foro, più scuro, e bordo grigio sul davanti */
+  const liner = new THREE.Mesh(new THREE.CylinderGeometry(BORE + 0.002, BORE + 0.002, DEPTH + 0.1, 96, 1, true), new THREE.MeshStandardMaterial({ color: 0xd9e0e3, roughness: 0.7, side: THREE.BackSide }));
+  liner.rotation.x = Math.PI / 2;
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(BORE + 0.03, 0.03, 16, 128), grey);
+  lip.position.z = DEPTH / 2 + 0.05;
+  /* fascia grigia in basso, come sulle TAC vere */
+  const skirt = new THREE.Mesh(new THREE.BoxGeometry(HALF * 2 + 0.06, 0.16, DEPTH + 0.06), dark);
+  skirt.position.y = -HALF + 0.03;
+
+  /* arco di luce che ruota attorno al corpo (la sorgente dei raggi) + piano di scansione */
+  /* sul bordo frontale del foro, dove si vede girare */
+  const spinner = new THREE.Group();
+  const arc = new THREE.Mesh(new THREE.TorusGeometry(BORE + 0.03, 0.024, 10, 64, Math.PI * 0.5), new THREE.MeshBasicMaterial({ color: 0x4dd7ff }));
+  const arc2 = new THREE.Mesh(new THREE.TorusGeometry(BORE + 0.03, 0.018, 10, 64, Math.PI * 0.25), new THREE.MeshBasicMaterial({ color: 0x8fd69a }));
+  arc2.rotation.z = Math.PI;
+  spinner.add(arc, arc2);
+  spinner.position.z = DEPTH / 2 + 0.085;
+  const plane = new THREE.Mesh(new THREE.CircleGeometry(BORE - 0.02, 96), new THREE.MeshBasicMaterial({ color: 0x4dd7ff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+
   const gantry = new THREE.Group();
-  gantry.add(ring, inner, plane);
-  gantry.position.y = 0.05;
+  gantry.add(housing, liner, lip, skirt, spinner, plane);
+  housing.position.y = 0; liner.position.y = 0;
+  gantry.position.y = 0.02;
   scene.add(gantry);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 1.4));
-  const key = new THREE.DirectionalLight(0xffffff, 1.6);
-  key.position.set(2, 3, 2);
+  /* lettino: piedistallo fisso davanti alla TAC, culla che scorre con il paziente */
+  const pedH = cradleTop - 0.14 + HALF;
+  const pedestal = new THREE.Mesh(new THREE.BoxGeometry(0.42, pedH, 1.0), grey);
+  pedestal.position.set(0, -HALF + pedH / 2, 1.45);
+  const pedTop = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 1.1), white);
+  pedTop.position.set(0, cradleTop - 0.1, 1.45);
+  scene.add(pedestal, pedTop);
+  const cradle = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.05, 2.2), white);
+  cradle.position.y = cradleTop - 0.025;
+  const pad = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.025, 2.0), new THREE.MeshStandardMaterial({ color: 0x5f6b72, roughness: 0.8 }));
+  pad.position.y = cradleTop + 0.0125;
+  body.position.y = cradleTop + 0.025 + bodyH / 2;
+  patient.add(cradle, pad);
+  scene.add(patient);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9fb3bd, 1.3));
+  const key = new THREE.DirectionalLight(0xffffff, 1.5);
+  key.position.set(2.5, 3, 3);
   scene.add(key);
+  const fill = new THREE.DirectionalLight(0xdff4ff, 0.6);
+  fill.position.set(-3, 1, -2);
+  scene.add(fill);
 
   const resize = () => {
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const d = w / h < 1 ? 5.6 : 4.5;
-    camera.position.set(d * 0.62, d * 0.34, d * 0.7);
-    camera.lookAt(0, 0, 0);
+    const d = w / h < 1 ? 6.2 : 5.1;
+    camera.position.set(d * 0.66, d * 0.3, d * 0.72);
+    camera.lookAt(0, -0.15, 0.35);
     camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(stage);
   resize();
 
-  let p = 0, shown = 0, visible = true;
+  let p = 0, shown = 0, speed = 0, visible = true;
   new IntersectionObserver((e) => { const was = visible; visible = e[0].isIntersecting; if (visible && !was) loop(); }).observe(stage);
   function loop() {
     if (!visible) return;
-    shown += (p - shown) * 0.12;
-    /* il lettino scorre dentro l'anello: da prima dell'anello a oltre */
-    patient.position.z = 1.25 - shown * 2.5;
-    const pulse = 0.08 + 0.1 * Math.abs(Math.sin(performance.now() / 260)) * (shown > 0.04 && shown < 0.96 ? 1 : 0.2);
-    (plane.material as import('three').MeshBasicMaterial).opacity = pulse;
-    inner.rotation.z += 0.02;
+    shown += (p - shown) * 0.1;
+    /* passo 1: il paziente è sul lettino davanti alla TAC; passo 2: il lettino entra e l'anello ruota;
+       passo 3: la scansione prosegue lungo il corpo */
+    const into = THREE.MathUtils.smoothstep(shown, 0.22, 1);
+    patient.position.z = 1.45 - into * 1.75;
+    const scanning = shown > 0.3 ? 1 : 0;
+    speed += ((scanning ? 0.16 : 0.004) - speed) * 0.05;
+    spinner.rotation.z -= speed;
+    (plane.material as import('three').MeshBasicMaterial).opacity = scanning * (0.07 + 0.08 * Math.abs(Math.sin(performance.now() / 240)));
     renderer.render(scene, camera);
     requestAnimationFrame(loop);
   }
