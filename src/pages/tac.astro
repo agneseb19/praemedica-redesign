@@ -78,9 +78,28 @@ const steps = [
     </div>
   </section>
 
-  <!-- 02 Cos'è -->
+  <!-- 02 La scansione in 3D: il corpo scorre nell'anello, la sezione resta ferma mentre si scorre -->
+  <section class="scene" data-scene="tac" aria-labelledby="scan-t">
+    <div class="scene__pin" data-scene-pin>
+      <div class="wrap scene__grid">
+        <div class="scene__txt">
+          <span class="scene__n">02</span>
+          <h2 id="scan-t" class="scene__t">Come funziona la scansione</h2>
+          <ol class="scene__steps" role="list">
+            <li data-step><span>1</span><div><strong>Ti sdrai sul lettino</strong><p>Comodo e fermo, il tecnico ti guida in ogni momento.</p></div></li>
+            <li data-step><span>2</span><div><strong>Il lettino scorre nell’anello</strong><p>L’apertura è ampia: l’anello ruota attorno al corpo.</p></div></li>
+            <li data-step><span>3</span><div><strong>128 strati per rotazione</strong><p>Il computer unisce gli strati in immagini dettagliate, anche in 3D.</p></div></li>
+          </ol>
+          <p class="scene__count"><strong data-scan-count>0</strong><span>/ 128 strati</span></p>
+        </div>
+        <div class="scene__stage" data-scene-stage aria-hidden="true"><canvas></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Cos'è -->
   <section class="sec" aria-labelledby="cose-t">
-    <SectionHead n="02" id="cose-t" title="Cos'è la TAC" />
+    <SectionHead n="03" id="cose-t" title="Cos'è la TAC" />
     <div class="wrap what">
       <div class="what__txt" data-reveal>
         <p class="what__lead">La tomografia computerizzata (TC o TAC) è un esame diagnostico che usa i raggi X per ottenere immagini del corpo in sezione, cioè a strati sottili.</p>
@@ -94,11 +113,11 @@ const steps = [
     </div>
   </section>
 
-  <!-- 03 Il macchinario: scheda tecnica -->
+  <!-- 04 Il macchinario: scheda tecnica -->
   <section class="sec" aria-labelledby="mac-t">
     <div class="wrap spec">
       <div class="spec__in">
-        <span class="spec__n">03</span>
+        <span class="spec__n">04</span>
         <h2 id="mac-t" class="spec__t" data-lines>Il macchinario</h2>
         <p class="spec__d" data-reveal>Siemens Healthineers SOMATOM go.Top: una TAC di ultima generazione, pensata per immagini nitide con la dose di radiazioni più bassa possibile.</p>
         <dl class="spec__list">
@@ -109,9 +128,9 @@ const steps = [
     </div>
   </section>
 
-  <!-- 04 Come si svolge: linea verticale di quattro momenti, con la foto -->
+  <!-- 05 Come si svolge: linea verticale di quattro momenti, con la foto -->
   <section class="sec" aria-labelledby="come-t">
-    <SectionHead n="04" id="come-t" title="Come si svolge" desc="Un esame rapido e indolore, in quattro momenti." />
+    <SectionHead n="05" id="come-t" title="Come si svolge" desc="Un esame rapido e indolore, in quattro momenti." />
     <div class="wrap how">
       <figure class="how__pic" data-img>
         <Picture src={patientPhoto} alt="Un tecnico di radiologia assiste una paziente sul lettino della TAC" formats={['webp']} widths={[600, 1000, 1400]} sizes="(min-width: 900px) 40vw, 92vw" />
@@ -130,6 +149,7 @@ const steps = [
   </section>
 
   <BookBand />
+  <script>import '../scripts/scenes3d';</script>
 </Base>
 
 <style>

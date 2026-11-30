@@ -40,7 +40,7 @@ const palette = {
   vasi:    [0x0c739a, 0x83eaff, .43, .52, 1.7, .28],
   attivo:  [0x127b9d, 0xbbfaff, .74, .42, 1.3, .43]
 };
-function opticalMaterial(style, depthTest = false) {
+export function opticalMaterial(style, depthTest = false) {
   const [base, edge, fill, rim, power, key] = palette[style];
   return new THREE.ShaderMaterial({
     vertexShader, fragmentShader, transparent: true, depthWrite: false, depthTest,

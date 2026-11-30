@@ -232,3 +232,37 @@ a:hover > .pic--hover img, .doc a:hover .doc__pic img { transform: scale(1.06); 
 html.reduced .btn:hover, html.reduced .btn:active, html.reduced .btn:hover .icon { transform: none; box-shadow: none; }
 html.reduced .is-marquee { animation: none; }
 html.reduced .scroll-bar { display: none; }
+
+/* ================= SCENE 3D LEGATE ALLO SCROLL (TAC, MOC) ================= */
+.scene { background: var(--deep); color: #fff; }
+.scene__pin { display: flex; align-items: center; min-height: 100svh; padding-block: clamp(3rem, 6vw, 5rem); }
+.scene__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+.scene__txt { display: grid; gap: 1.2rem; }
+.scene__n { font-size: 0.85rem; color: #8fd69a; font-variant-numeric: tabular-nums; }
+.scene__t { font-size: var(--t-h2); font-weight: 500; line-height: 1.05; letter-spacing: -0.045em; color: #fff; }
+.scene__steps { list-style: none; display: grid; gap: 0.6rem; margin-top: 0.6rem; }
+.scene__steps li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 1rem; align-items: start; padding: 1rem 1.1rem; border-radius: 18px; opacity: 0.45; transition: opacity 0.5s, background-color 0.5s; }
+.scene__steps li > span { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.25); font-weight: 600; transition: background-color 0.5s, color 0.5s, border-color 0.5s; }
+.scene__steps strong { display: block; margin-bottom: 0.2rem; font-size: 1.12rem; font-weight: 500; }
+.scene__steps p { font-size: 0.98rem; line-height: 1.5; color: rgb(255 255 255 / 0.78); }
+.scene__steps li.is-on { opacity: 1; background: rgb(255 255 255 / 0.07); }
+.scene__steps li.is-on > span { background: #8fd69a; border-color: #8fd69a; color: var(--deep); }
+.scene__count { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 0.4rem; }
+.scene__count strong { font-size: clamp(2.6rem, 1.8rem + 2.6vw, 4rem); font-weight: 500; letter-spacing: -0.05em; color: #8fd69a; font-variant-numeric: tabular-nums; }
+.scene__count span { color: rgb(255 255 255 / 0.7); }
+.scene__note { font-size: 0.95rem; color: rgb(255 255 255 / 0.7); }
+.scene__stage { position: relative; height: min(72svh, 640px); border-radius: var(--r); background: radial-gradient(60% 60% at 50% 50%, rgb(77 215 255 / 0.12), transparent 70%); }
+.scene__stage canvas { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.8s; mask-image: radial-gradient(75% 70% at 50% 50%, #000 62%, transparent 100%); -webkit-mask-image: radial-gradient(75% 70% at 50% 50%, #000 62%, transparent 100%); }
+.scene__stage.is-ready canvas { opacity: 1; }
+/* senza 3D (movimento ridotto o niente WebGL): i passi sono tutti visibili e lo spazio del modello sparisce */
+.scene.is-static .scene__steps li { opacity: 1; }
+.scene.is-static .scene__stage, .scene.is-static .scene__count { display: none; }
+.scene.is-static .scene__grid { grid-template-columns: minmax(0, 1fr); max-width: 48rem; }
+.scene.is-static .scene__pin { min-height: 0; }
+@media (max-width: 900px) {
+  .scene__grid { grid-template-columns: 1fr; gap: 1rem; }
+  .scene__pin { align-items: flex-start; padding-block: 2rem; }
+  .scene__stage { order: -1; height: 38svh; }
+  .scene__steps li { padding: 0.7rem 0.8rem; }
+  .scene__steps li:not(.is-on) p { display: none; }
+}
