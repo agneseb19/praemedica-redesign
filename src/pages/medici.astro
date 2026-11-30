@@ -21,9 +21,9 @@ for (const b of page.blocks) {
 <Base title={page.seo?.title ?? 'Medici'} description={page.seo?.description}>
   <PageHero crumbs={[{ label: 'Home', href: '/' }, { label: 'Medici' }]} title={stripTags(heading.html)} lead="Specialisti dinamici ed esperti, a tua disposizione in un unico centro a Palestrina." variant="center">
     <ul class="stats" role="list" slot="strip">
-      <li><strong>{docs.length}</strong><span>medici e professionisti</span></li>
-      <li><strong>{specializzazioniMenu.length}</strong><span>specializzazioni</span></li>
-      <li><strong>{docs.filter((d) => d.cv).length}</strong><span>curriculum consultabili</span></li>
+      <li><strong data-count>{docs.length}</strong><span>medici e professionisti</span></li>
+      <li><strong data-count>{specializzazioniMenu.length}</strong><span>specializzazioni</span></li>
+      <li><strong data-count>{docs.filter((d) => d.cv).length}</strong><span>curriculum consultabili</span></li>
     </ul>
   </PageHero>
 

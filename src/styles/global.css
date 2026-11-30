@@ -192,3 +192,43 @@ html.js:not(.reduced) [data-lines] { visibility: hidden; }
 /* intestazione seguita direttamente dallo scorrimento delle schede (home, Alta Diagnostica) */
 .sec--top { padding-bottom: 0; display: flow-root; }
 .sec--top .sh { margin-bottom: 0; padding-bottom: clamp(2rem, 3vw, 3rem); }
+
+/* ================= MOVIMENTO =================
+   Calmo e leggibile: piccoli sollevamenti, riflessi, linee che si disegnano.
+   Tutto si spegne con prefers-reduced-motion (html.reduced). */
+
+/* pulsanti: si sollevano, l'icona si muove, sul verde passa un riflesso di luce */
+.btn { transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -16px rgb(18 60 80 / 0.5); }
+.btn:active { transform: translateY(0) scale(0.98); box-shadow: none; }
+.btn .icon { transition: transform 0.4s var(--ease); }
+.btn:hover .icon { transform: scale(1.15) rotate(-8deg); }
+.btn.btn--green { background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%); background-size: 250% 100%; background-position: 140% 0; background-repeat: no-repeat; transition: background-color 0.3s, background-position 0.9s var(--ease), color 0.3s, border-color 0.3s, transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+.btn.btn--green:hover { background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%); background-position: -40% 0; }
+.more .icon, a .icon-arrow { transition: transform 0.35s var(--ease); }
+.more:hover .icon { transform: translateX(4px); }
+
+/* titoli di sezione: le lineette accanto al numero si disegnano */
+.motion .sh__n::before, .motion .sh__n::after { transform: scaleX(0); transition: transform 1s var(--ease) 0.15s; }
+.motion .sh__n::before { transform-origin: right; }
+.motion .sh__n::after { transform-origin: left; }
+.motion .sh.is-in .sh__n::before, .motion .sh.is-in .sh__n::after { transform: scaleX(1); }
+
+/* barra di avanzamento della pagina */
+.scroll-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 3px; background: linear-gradient(90deg, var(--green), #8fd69a); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+/* le foto possono muoversi dentro il loro riquadro */
+[data-img] picture { display: block; }
+
+/* loghi in scorrimento continuo */
+.is-marquee { flex-wrap: nowrap !important; justify-content: flex-start !important; width: max-content; animation: marquee 38s linear infinite; }
+.is-marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* schede e foto cliccabili: si sollevano e la foto si avvicina */
+.pic--hover img, .doc__pic img, .tile__fig img { transition: transform 0.9s var(--ease); }
+a:hover > .pic--hover img, .doc a:hover .doc__pic img { transform: scale(1.06); }
+
+html.reduced .btn:hover, html.reduced .btn:active, html.reduced .btn:hover .icon { transform: none; box-shadow: none; }
+html.reduced .is-marquee { animation: none; }
+html.reduced .scroll-bar { display: none; }

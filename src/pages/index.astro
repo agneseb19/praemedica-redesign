@@ -312,9 +312,11 @@ const noText = reviews.reviews.filter((r) => !r.text);
       <div class="sh__d" data-reveal><p>Praemedica è convenzionata con le principali assicurazioni e casse sanitarie.</p><a class="more" href="/convenzioni/">Tutte le convenzioni</a></div>
     </header>
     <div class="wrap">
-      <ul class="conv__logos" role="list" data-reveal>
-        {logos.map((l) => <li><a href={l.href} target="_blank" rel="noopener"><Img src={l.src} alt={l.alt || 'UniSalute'} sizes="140px" widths={[140, 280]} /></a></li>)}
-      </ul>
+      <div class="conv__track" data-reveal>
+        <ul class="conv__logos" role="list" data-marquee>
+          {logos.map((l) => <li><a href={l.href} target="_blank" rel="noopener"><Img src={l.src} alt={l.alt || 'UniSalute'} sizes="140px" widths={[140, 280]} /></a></li>)}
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -489,7 +491,10 @@ const noText = reviews.reviews.filter((r) => !r.text);
   .voci__note a { color: inherit; }
 
   /* ================= 07 · CONVENZIONI ================= */
+  .conv__track { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  :global(html.reduced) .conv__track { mask-image: none; -webkit-mask-image: none; }
   .conv__logos { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.4rem 3rem; }
+  .conv__logos:global(.is-marquee) { padding-right: 3rem; }
   .conv__logos a { display: block; height: 56px; }
   .conv__logos :global(picture), .conv__logos :global(img) { height: 100%; width: auto; transition: transform 0.4s var(--ease); }
   .conv__logos a:hover :global(img) { transform: scale(1.06); }

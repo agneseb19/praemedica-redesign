@@ -30,7 +30,7 @@ const { crumbs, title, lead, img, alt = '', icon, variant, services, doctors } =
       </div>
       {(services > 0 || doctors.length > 0) && (
         <ul class="sh-hero__facts" role="list" data-reveal>
-          {services > 0 && <li><Icon name="list-check" /><span><strong>{services}</strong> {services === 1 ? 'prestazione' : 'prestazioni'}</span></li>}
+          {services > 0 && <li><Icon name="list-check" /><span><strong data-count>{services}</strong> {services === 1 ? 'prestazione' : 'prestazioni'}</span></li>}
           {doctors.length > 0 && <li><Icon name="user-heart" /><span>{doctors.join(', ')}</span></li>}
         </ul>
       )}

@@ -1,6 +1,7 @@
 /**
  * Movimento: smooth scroll (Lenis), titoli che emergono per righe, comparsa a scalini,
- * immagini che si aprono, parallasse leggera, hero della TAC allo scroll, carosello orizzontale bloccato (desktop).
+ * immagini che si aprono e si muovono in profondità, parallasse, numeri che contano, caroselli che avanzano,
+ * loghi in scorrimento, barra di avanzamento, carosello dei macchinari bloccato (desktop).
  * Con prefers-reduced-motion tutto resta fermo e leggibile.
  */
 import { gsap } from 'gsap';
@@ -67,35 +68,79 @@ function init() {
     gsap.fromTo(el, { yPercent: -a }, { yPercent: a, ease: 'none', scrollTrigger: { trigger: el.parentElement ?? el, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  /* hero: si parte dentro l'apertura della TAC (il titolo è lì dentro), la camera si allontana
-     fino a mostrare il macchinario intero; poi arrivano titolo, pulsanti e dati tecnici */
-  const hero = document.querySelector<HTMLElement>('[data-hero]');
-  if (hero) {
-    const pin = hero.firstElementChild as HTMLElement;
-    const box = hero.querySelector<HTMLElement>('[data-hero-machine]')!;
-    const machine = box.querySelector<HTMLElement>('img')!;
-    const inner = hero.querySelector('[data-hero-in]');
-    const copy = hero.querySelector('[data-hero-copy]');
-    const notes = hero.querySelector('[data-hero-notes]');
-    /* centro e raggio dell'apertura, in frazioni della foto scontornata */
-    const bx = Number(box.dataset.boreX), by = Number(box.dataset.boreY), br = Number(box.dataset.boreR);
-    const geo = () => {
-      const prev = machine.style.transform;
-      machine.style.transform = 'none';
-      const r = machine.getBoundingClientRect(), p = pin.getBoundingClientRect();
-      machine.style.transform = prev;
-      const s = (Math.min(p.width, p.height) * 0.32) / (br * r.width);
-      return { x: p.left + p.width / 2 - (r.left + bx * r.width), y: p.top + p.height / 2 - (r.top + by * r.height), s };
+  /* ---------- movimento aggiunto: calmo, chiaro, mai necessario per leggere ---------- */
+  root.classList.add('motion');
+
+  /* barra di avanzamento della pagina, sottile, in alto */
+  const bar = document.createElement('div');
+  bar.className = 'scroll-bar';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+  /* titoli di sezione: le lineette accanto al numero si disegnano */
+  $$('.sh').forEach((el) => ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => el.classList.add('is-in') }));
+
+  /* numeri che contano da zero quando compaiono */
+  $$('[data-count]').forEach((el) => {
+    const target = parseInt((el.textContent ?? '').replace(/[^0-9]/g, '') || '0', 10);
+    if (!target) return;
+    const obj = { v: 0 };
+    el.textContent = '0';
+    gsap.to(obj, {
+      v: target, duration: Math.min(2, 0.8 + target / 120), ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+      onUpdate: () => { el.textContent = String(Math.round(obj.v)); },
+    });
+  });
+
+  /* immagini: dopo l'apertura, un leggero movimento di profondità allo scroll */
+  $$('[data-img]').forEach((fig) => {
+    const pic = fig.querySelector('picture') ?? fig.querySelector('img');
+    if (!pic || getComputedStyle(fig).overflow === 'visible' || fig.offsetHeight < 160) return;
+    gsap.fromTo(pic, { yPercent: -3.5, scale: 1.07 }, { yPercent: 3.5, scale: 1.07, ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* apertura della home: la foto arriva con uno zoom lento */
+  const heroPic = document.querySelector('.hero__pic picture, .hero__pic img');
+  if (heroPic) gsap.fromTo(heroPic, { scale: 1.08 }, { scale: 1, duration: 2.6, ease: 'power2.out' });
+
+  /* aperture interne: la foto si avvicina appena */
+  $$('.sh-hero__pic img, .ph__media img, .mh__pic img, .rh__tile img').forEach((img) => gsap.fromTo(img, { scale: 1.06 }, { scale: 1, duration: 2, ease: 'power2.out' }));
+
+  /* caroselli (specialisti, recensioni): avanzano piano da soli, si fermano se li tocchi o ci passi sopra */
+  $$('[data-rail]').forEach((rail) => {
+    let paused = false, timer = 0;
+    const stop = () => { paused = true; };
+    const resume = () => { paused = false; };
+    rail.addEventListener('pointerenter', stop);
+    rail.addEventListener('pointerleave', resume);
+    rail.addEventListener('focusin', stop);
+    rail.addEventListener('focusout', resume);
+    rail.addEventListener('touchstart', stop, { passive: true });
+    const step = () => {
+      if (paused || rail.scrollWidth <= rail.clientWidth + 4) return;
+      const item = rail.firstElementChild as HTMLElement | null;
+      const w = (item?.getBoundingClientRect().width ?? 300) + (parseFloat(getComputedStyle(rail).columnGap) || 16);
+      const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8;
+      rail.scrollTo({ left: atEnd ? 0 : rail.scrollLeft + w, behavior: 'smooth' });
     };
-    gsap.set(machine, { transformOrigin: `${bx * 100}% ${by * 100}%` });
-    gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true } })
-      .fromTo(machine, { x: () => geo().x, y: () => geo().y, scale: () => geo().s }, { x: 0, y: 0, scale: 1, ease: 'power2.inOut', duration: 0.62 }, 0)
-      .to(inner, { opacity: 0, scale: 0.7, ease: 'power1.in', duration: 0.22 }, 0.04)
-      .fromTo(copy, { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.2 }, 0.5)
-      .fromTo(notes, { opacity: 0, y: 20 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.15 }, 0.66)
-      .to({}, { duration: 0.2 });
-    gsap.from([machine, inner], { opacity: 0, duration: 1.4, ease: 'power2.out', stagger: 0.25 });
-  }
+    new IntersectionObserver(([en]) => {
+      clearInterval(timer);
+      if (en.isIntersecting) timer = window.setInterval(step, 3800);
+    }, { threshold: 0.4 }).observe(rail);
+  });
+
+  /* loghi delle convenzioni: scorrimento continuo (si ferma passandoci sopra) */
+  $$('[data-marquee]').forEach((list) => {
+    [...list.children].forEach((li) => {
+      const c = li.cloneNode(true) as HTMLElement;
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+      list.appendChild(c);
+    });
+    list.classList.add('is-marquee');
+  });
 
   /* alta diagnostica (desktop): la sezione si ferma e i macchinari si susseguono come prodotti */
   gsap.matchMedia().add('(min-width: 1025px)', () => {

@@ -31,7 +31,7 @@ const nice = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
       <figure class="intro__pic"><Img src={imgs[0].src} alt={imgs[0].alt} sizes="(min-width: 1360px) 1360px, 100vw" widths={[800, 1366]} loading="eager" /></figure>
       <ul class="intro__facts" role="list">
         <li><strong>2025</strong><span>nasce Praemedica</span></li>
-        <li><strong>{specializzazioniMenu.length}</strong><span>specializzazioni</span></li>
+        <li><strong data-count>{specializzazioniMenu.length}</strong><span>specializzazioni</span></li>
         <li><strong>2</strong><span>sale di fisioterapia e riabilitazione</span></li>
       </ul>
     </div>
