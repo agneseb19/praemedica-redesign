@@ -44,7 +44,7 @@ export type Section = {
 
 /* ---------- dati ---------- */
 const pageModules = import.meta.glob<Page>('/src/data/pages/*.json', { eager: true, import: 'default' });
-const imageModules = import.meta.glob<{ default: ImageMetadata }>('/src/assets/wp/**/*.{jpg,jpeg,png,JPG,JPEG,PNG}', { eager: true });
+const imageModules = import.meta.glob<{ default: ImageMetadata }>('/src/assets/{wp,found}/**/*.{jpg,jpeg,png,JPG,JPEG,PNG}', { eager: true });
 
 export function getPage(slug: string): Page {
   const p = pageModules[`/src/data/pages/${slug}.json`];

@@ -119,7 +119,7 @@ const withText = reviews.reviews.filter((r) => r.text);
       </li>
       <li>
         <a class="pillar" href="/alta-diagnostica/">
-          <div class="pillar__pic"><Img src="wp/2026/09/TAC-scaled.jpg" alt={tac.alt || tac.heading} sizes="(min-width: 761px) 33vw, 96px" widths={[200, 500, 1000]} /></div>
+          <div class="pillar__pic pillar__pic--tac"><Img src="found/tac-sala.jpg" alt="La sala TAC di Praemedica con il tomografo Siemens SOMATOM go.Top" sizes="(min-width: 761px) 33vw, 96px" widths={[200, 500, 1000]} /></div>
           <h3 class="pillar__t">Alta diagnostica</h3>
           <p class="pillar__p">TAC, mammografia 3D, radiografie, ortopanoramica e MOC con tecnologie di ultima generazione.</p>
           <span class="more">Gli esami</span>
@@ -357,6 +357,7 @@ const withText = reviews.reviews.filter((r) => r.text);
   .pillar__pic { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 24px; margin-bottom: 0.4rem; }
   .pillar__pic :global(picture), .pillar__pic :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
   .pillar:hover .pillar__pic :global(img) { transform: scale(1.04); }
+  .pillar__pic--tac :global(img) { object-position: 50% 62%; }
   .pillar__t { font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.7rem); font-weight: 500; letter-spacing: -0.03em; color: var(--deep); }
   .pillar__p { font-size: 0.95rem; line-height: 1.55; color: var(--ink-2); }
 

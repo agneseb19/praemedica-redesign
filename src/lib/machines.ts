@@ -37,7 +37,7 @@ export const machines: Machine[] = [
 export function otherExams(href: string): Summary[] {
   return altaDiagnostica.filter((x) => x.href !== href).map((x) => {
     /* la TAC non ha una pagina sul sito originale: foto e nome dalla prima slide della home */
-    if (x.href === '/tac/') return { slug: 'tac', label: x.label, href: x.href, img: tac.bg, alt: tac.alt || tac.heading, services: [tac.heading], doctors: [], firstSentence: '' };
+    if (x.href === '/tac/') return { slug: 'tac', label: x.label, href: x.href, img: 'found/tac-sala.jpg', alt: 'La sala TAC di Praemedica con il tomografo Siemens SOMATOM go.Top', services: [tac.heading], doctors: [], firstSentence: '' };
     const s = summaryOf(x.href!, x.label);
     const dev = machines.find((m) => m.href === x.href)?.device;
     return s.services.length || !dev ? s : { ...s, services: [dev] };
