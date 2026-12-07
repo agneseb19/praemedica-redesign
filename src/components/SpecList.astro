@@ -16,7 +16,7 @@ const { items, filterKey, variant = 'index' } = Astro.props;
     {items.map((it) => (
       <li>
         <a class="ph__c" href={it.href}>
-          <span class="pic pic--hover ph__img">{it.img && <Img src={it.img} alt={it.alt ?? ''} sizes="(min-width: 1024px) 330px, 46vw" widths={[360, 700]} />}</span>
+          <span class="pic pic--hover ph__img">{it.img && <Img src={it.img} alt={it.alt ?? ''} sizes="(min-width: 1024px) 330px, (min-width: 761px) 46vw, 72px" widths={[160, 360, 700]} />}</span>
           <span class="ph__n">{it.label}</span>
           {it.services.length > 0 && <span class="ph__s">{it.services.slice(0, 2).join(', ')}</span>}
         </a>
@@ -55,4 +55,18 @@ const { items, filterKey, variant = 'index' } = Astro.props;
   .ix__r:hover :global(.ix__go) { transform: rotate(45deg); }
   @media (max-width: 1024px) { .ph { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .ix { grid-template-columns: 1fr; } }
+  /* telefono: righe con miniatura */
+  @media (max-width: 760px) {
+    .ph { grid-template-columns: 1fr; gap: 0.5rem; }
+    .ph__c { grid-template-columns: 72px minmax(0, 1fr); column-gap: 0.9rem; row-gap: 0.1rem; align-items: center; padding: 0.5rem; background: var(--ice); border-radius: 16px; }
+    .ph__img { grid-row: 1 / span 2; aspect-ratio: 1; margin: 0; border-radius: 12px; }
+    .ph__n { align-self: end; font-size: 1rem; }
+    .ph__s { align-self: start; font-size: 0.78rem; line-height: 1.4; }
+    .ph__c:not(:has(.ph__s)) .ph__n { grid-row: 1 / span 2; align-self: center; }
+    .ix { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .ix__r { grid-template-columns: 1fr; align-content: start; gap: 0.25rem; padding: 0.8rem 0.85rem; border-radius: 14px; }
+    .ix__n { font-size: 0.95rem; line-height: 1.25; }
+    .ix__s { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 0.75rem; line-height: 1.4; }
+    .ix :global(.ix__go) { display: none; }
+  }
 </style>

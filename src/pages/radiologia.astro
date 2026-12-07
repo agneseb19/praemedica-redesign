@@ -95,7 +95,7 @@ const tidy = (s: string) => s.split(' ').map((w, i) => (KEEP.has(w) ? w : i === 
             </div>
           </header>
           {g.sub && <p class="sr-only" set:html={g.sub} />}
-          <ul class:list={['menu__l', { 'menu__l--long': g.services.length > 8 }]} role="list">
+          <ul class:list={['menu__l', { 'menu__l--long': g.services.length > 8 }]} role="list" data-fold={g.services.length > 7 ? 'Mostra tutte' : undefined} style="--fold: 16.5em">
             {g.services.map((s) => <li><Icon name="check" /><span>{tidy(s)}</span></li>)}
           </ul>
         </article>
@@ -156,13 +156,31 @@ const tidy = (s: string) => s.split(' ').map((w, i) => (KEEP.has(w) ? w : i === 
     .rh__mosaic { height: auto; grid-template-rows: none; grid-auto-rows: 220px; }
     .menu__l--long { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 640px) {
-    .rh__mosaic { grid-auto-rows: 170px; gap: 0.6rem; }
-    .rh__lab { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; padding: 0.6rem 0.7rem; font-size: 0.88rem; }
-    .rh__act, .rh__act .btn { width: 100%; }
-    .menu__h { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'n t' 'n c' 'act act'; }
-    .menu__act { margin-top: 1rem; }
-    .menu__act .btn { flex: 1 1 auto; }
-    .menu__l, .menu__l--long { grid-template-columns: 1fr; }
+  /* telefono: mosaico basso, listini compatti e chiusi dopo le prime voci */
+  @media (max-width: 760px) {
+    .rh__grid { gap: 1rem; padding-block: 1.2rem 1.6rem; }
+    .rh__in { gap: 0.7rem; }
+    .rh__crumbs { gap: 0.4rem; font-size: 0.75rem; }
+    .rh__t { max-width: none; font-size: 2.2rem; }
+    .rh__lead { font-size: 0.95rem; }
+    .rh__act { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0.5rem; }
+    .rh__act .btn { padding: 0 0.7rem; font-size: 0.86rem; }
+    .rh__mosaic { grid-auto-rows: 118px; gap: 0.5rem; }
+    .rh__tile a { border-radius: 14px; }
+    .rh__lab { left: 0.4rem; right: 0.4rem; bottom: 0.4rem; padding: 0.45rem 0.6rem; border-radius: 10px; font-size: 0.8rem; }
+    .say { gap: 1rem; }
+    .say__big { font-size: 1.15rem; }
+    .say__small { gap: 1rem; font-size: 0.93rem; line-height: 1.6; }
+    .say__pts li { padding: 0.6rem 0; font-size: 0.92rem; }
+    .menu { gap: 0.7rem; }
+    .menu__g { padding: 1rem; border-radius: 18px; }
+    .menu__h { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'n t' 'n c' 'act act'; column-gap: 0.8rem; padding-bottom: 0.9rem; }
+    .menu__n { width: 2.4rem; height: 2.4rem; font-size: 0.8rem; }
+    .menu__t { font-size: 1.2rem; }
+    .menu__c { font-size: 0.8rem; }
+    .menu__act { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); margin-top: 0.8rem; }
+    .menu__act .btn { min-height: 42px; padding: 0 0.6rem; font-size: 0.84rem; }
+    .menu__l, .menu__l--long { grid-template-columns: 1fr; margin-top: 0.2rem; }
+    .menu__l li { gap: 0.6rem; padding: 0.55rem 0; font-size: 0.9rem; }
   }
 </style>

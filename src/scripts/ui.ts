@@ -1,6 +1,6 @@
 /**
  * Interazioni: barra, menu, dimensione del testo, "Aperto ora", ricerca,
- * vetrina dell'alta diagnostica, pulsante di prenotazione, modulo contatti.
+ * vetrina dell'alta diagnostica, pulsante di prenotazione, modulo contatti, testi lunghi su telefono.
  */
 import { site } from '../data/site';
 
@@ -236,3 +236,27 @@ $$('[data-search]').forEach((box) => {
   document.addEventListener('click', (e) => { if (!box.contains(e.target as Node)) out.hidden = true; });
 });
 
+
+/* ---------- testi lunghi su telefono: chiusi, con "Leggi tutto" ---------- */
+const phone = matchMedia('(max-width: 760px)');
+$$('[data-fold]').forEach((el) => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'fold-btn';
+  btn.hidden = true;
+  el.after(btn);
+  let open = false;
+  const update = () => {
+    el.classList.toggle('is-folded', phone.matches && !open);
+    btn.hidden = !phone.matches || (!open && el.scrollHeight <= el.clientHeight + 8);
+    btn.textContent = open ? 'Chiudi' : el.dataset.fold || 'Leggi tutto';
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  btn.addEventListener('click', () => {
+    open = !open;
+    update();
+    if (!open) el.scrollIntoView({ block: 'nearest' });
+  });
+  phone.addEventListener('change', update);
+  update();
+});

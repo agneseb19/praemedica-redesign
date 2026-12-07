@@ -76,4 +76,11 @@ const featured = ['/cardiologia/', '/senologia/', '/ortopedia/', '/ginecologia/'
   .find__n { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   .empty { margin-top: 2rem; text-align: center; font-size: 1.05rem; }
   .empty a { color: var(--green-ink); }
+  @media (max-width: 760px) {
+    .hero-find { gap: 0.6rem; }
+    .find { gap: 0.7rem; min-height: 52px; padding: 0 1.1rem; }
+    .find input { font-size: 1rem; }
+    .hero-find__hint { font-size: 0.85rem; }
+    .empty { margin-top: 1.2rem; font-size: 0.95rem; }
+  }
 </style>

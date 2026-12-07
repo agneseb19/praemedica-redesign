@@ -105,9 +105,21 @@ const m = media(variant === 'photo' ? '100vw' : '(min-width: 900px) 50vw, 100vw'
     .ph--split .ph__grid, .ph--dark .ph__grid { grid-template-columns: 1fr; }
     .ph--split .ph__media, .ph--dark .ph__media { height: 46vh; }
   }
+  /* telefono: apertura compatta, foto piccola sopra, due pulsanti affiancati */
   @media (max-width: 760px) {
-    .ph--photo { min-height: 78svh; }
-    .ph--photo::after { background: linear-gradient(0deg, rgb(18 60 80 / 0.88) 0%, rgb(18 60 80 / 0.55) 60%, rgb(18 60 80 / 0.15) 100%); }
-    .ph__act, .ph__act .btn { width: 100%; }
+    .ph__in { gap: 0.75rem; }
+    .ph__crumbs { gap: 0.4rem; font-size: 0.75rem; }
+    .ph__eye { font-size: 0.72rem; }
+    .ph__t { max-width: none; font-size: 2.05rem; }
+    .ph__lead { font-size: 0.95rem; line-height: 1.5; }
+    .ph__act { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0.5rem; }
+    .ph__act .btn { padding: 0 0.7rem; font-size: 0.86rem; }
+    .ph--photo { min-height: 0; }
+    .ph--photo .ph__grid { padding-block: 8.5rem 1.6rem; }
+    .ph--photo::after { background: linear-gradient(0deg, rgb(18 60 80 / 0.92) 0%, rgb(18 60 80 / 0.7) 55%, rgb(18 60 80 / 0.15) 100%); }
+    .ph--split .ph__grid, .ph--dark .ph__grid { gap: 1rem; padding-block: 1.25rem 1.75rem; }
+    .ph--split .ph__media, .ph--dark .ph__media { order: -1; height: 190px; border-radius: 18px; }
+    .ph--center { padding-block: 1.75rem 1.5rem; }
+    .ph__strip { margin-top: 1.25rem; }
   }
 </style>

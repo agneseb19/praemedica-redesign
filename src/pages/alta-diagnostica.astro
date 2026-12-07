@@ -27,7 +27,7 @@ const tac = heroSlider.slides[0];
 
   <section class="sec" aria-labelledby="intro-t">
     <SectionHead n="01" id="intro-t" title="Esami diagnostici di alta qualità" desc="Tecnologie avanzate e di ultima generazione, per risultati precisi e tempestivi." />
-    <div class="col"><div class="prose" set:html={diagText.html} /></div>
+    <div class="col"><div class="prose" data-fold set:html={diagText.html} /></div>
   </section>
 
   <!-- 02: mosaico degli esami, la TAC in grande -->
@@ -89,9 +89,27 @@ const tac = heroSlider.slides[0];
     .bento { grid-template-columns: 1fr 1fr; }
     .tile--wide { grid-column: 1 / -1; }
   }
-  @media (max-width: 620px) {
-    .bento { grid-template-columns: 1fr; }
-    .tile--wide a { grid-template-columns: 1fr; }
-    .tile--wide .tile__fig { order: 0; min-height: 220px; }
+  /* telefono: esami su due colonne, la TAC larga in cima */
+  @media (max-width: 760px) {
+    .facts { margin-top: 0.4rem; }
+    .facts li { padding: 0.7rem 0.6rem 0 0; }
+    .facts strong { font-size: 1.1rem; }
+    .facts span { font-size: 0.72rem; }
+    .bento { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .tile a { padding: 0.5rem; border-radius: 16px; }
+    .tile__fig { height: 110px; border-radius: 12px; }
+    .tile__fig :global(img) { inset: 0.6rem; width: calc(100% - 1.2rem); height: calc(100% - 1.2rem); }
+    .tile__body { gap: 0.2rem; padding: 0.6rem 0.3rem 0.3rem; }
+    .tile__dev { font-size: 0.7rem; line-height: 1.3; }
+    .tile__t { font-size: 1rem; }
+    .tile__s { font-size: 0.78rem; line-height: 1.35; }
+    .tile__more { margin-top: 0.4rem; font-size: 0.78rem; }
+    .tile--wide a { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; }
+    .tile--wide .tile__fig { order: 0; min-height: 0; height: auto; }
+    .tile--wide .tile__body { padding: 0.3rem 0.2rem; }
+    .tile--wide .tile__t { font-size: 1.5rem; }
+    .tile__spec { margin-top: 0.4rem; }
+    .tile__spec > span { grid-template-columns: 1fr; gap: 0; padding: 0.35rem 0; font-size: 0.78rem; line-height: 1.3; }
+    .tile__spec small { font-size: 0.68rem; }
   }
 </style>

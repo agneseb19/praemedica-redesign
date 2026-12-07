@@ -112,7 +112,7 @@ const noText = reviews.reviews.filter((r) => !r.text);
     <ul class="wrap pillars" role="list">
       <li>
         <a class="pillar" href="/specializzazioni/">
-          <div class="pillar__pic"><Img src={receptionImg.src} alt={receptionImg.alt} sizes="(min-width: 900px) 33vw, 100vw" widths={[500, 1000]} /></div>
+          <div class="pillar__pic"><Img src={receptionImg.src} alt={receptionImg.alt} sizes="(min-width: 761px) 33vw, 96px" widths={[200, 500, 1000]} /></div>
           <h3 class="pillar__t">Visite specialistiche</h3>
           <p class="pillar__p">{specs.length} specializzazioni, dalla cardiologia all’urologia, con medici esperti.</p>
           <span class="more">Le specializzazioni</span>
@@ -120,7 +120,7 @@ const noText = reviews.reviews.filter((r) => !r.text);
       </li>
       <li>
         <a class="pillar" href="/alta-diagnostica/">
-          <div class="pillar__pic"><Img src="wp/2026/09/TAC-scaled.jpg" alt={tac.alt || tac.heading} sizes="(min-width: 900px) 33vw, 100vw" widths={[500, 1000]} /></div>
+          <div class="pillar__pic"><Img src="wp/2026/09/TAC-scaled.jpg" alt={tac.alt || tac.heading} sizes="(min-width: 761px) 33vw, 96px" widths={[200, 500, 1000]} /></div>
           <h3 class="pillar__t">Alta diagnostica</h3>
           <p class="pillar__p">TAC, mammografia 3D, radiografie, ortopanoramica e MOC con tecnologie di ultima generazione.</p>
           <span class="more">Gli esami</span>
@@ -128,7 +128,7 @@ const noText = reviews.reviews.filter((r) => !r.text);
       </li>
       <li>
         <a class="pillar" href="/fisioterapia/">
-          <div class="pillar__pic"><Img src="wp/2025/02/palestra-riabilitativa-praemedica-centro-diagnostico.jpg" alt="Palestra riabilitativa del centro Praemedica" sizes="(min-width: 900px) 33vw, 100vw" widths={[500, 1000]} /></div>
+          <div class="pillar__pic"><Img src="wp/2025/02/palestra-riabilitativa-praemedica-centro-diagnostico.jpg" alt="Palestra riabilitativa del centro Praemedica" sizes="(min-width: 761px) 33vw, 96px" widths={[200, 500, 1000]} /></div>
           <h3 class="pillar__t">Riabilitazione</h3>
           <p class="pillar__p">Fisioterapia e palestra riabilitativa per il recupero della mobilità.</p>
           <span class="more">La riabilitazione</span>
@@ -164,7 +164,7 @@ const noText = reviews.reviews.filter((r) => !r.text);
         <label class="find__field">
           <Icon name="search" />
           <span class="sr-only">Cerca una visita, un esame o uno specialista</span>
-          <input type="search" placeholder="Cerca una visita, un esame o uno specialista" autocomplete="off" data-search-input aria-controls="find-res" />
+          <input type="search" placeholder="Cerca visita, esame o medico" autocomplete="off" data-search-input aria-controls="find-res" />
         </label>
         <ul id="find-res" class="find__res" role="list" data-search-results hidden></ul>
         <script type="application/json" data-search-index set:html={JSON.stringify(searchIndex)} />
@@ -340,18 +340,8 @@ const noText = reviews.reviews.filter((r) => !r.text);
 </script>
 
 <style>
-  /* ============ schema comune a ogni sezione: numero · etichetta e titolo · spiegazione ============ */
-  .sec { padding-block: clamp(3.5rem, 2.5rem + 3.5vw, 6.5rem); }
-  .sec + .sec, .prod + .sec { padding-top: 0; }
-  .sec--short { padding-block: clamp(3.5rem, 2.5rem + 3.5vw, 6.5rem); }
-  .sec--top { padding-bottom: 0; display: flow-root; }
-  .sec--top .sh { margin-bottom: 0; padding-bottom: clamp(2rem, 3vw, 3rem); }
-  .sh { display: grid; justify-items: center; gap: 1rem; max-width: 60rem; margin: 0 auto clamp(2.5rem, 4vw, 3.5rem); text-align: center; }
-  .sh__n { display: inline-flex; align-items: center; gap: 0.8rem; font-size: 0.85rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--green); }
-  .sh__n::before, .sh__n::after { content: ''; width: 2rem; height: 1px; background: currentColor; opacity: 0.5; }
-  .sh__t { font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3.6rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.045em; color: var(--deep); }
-  .sh__d { max-width: 58ch; font-size: 1.02rem; line-height: 1.6; color: var(--ink-2); }
-  .sh .more { margin-top: 0.2rem; }
+  /* sezioni: spazi e intestazioni sono in global.css */
+  .prod + .sec { padding-top: 0; }
 
   /* 01 · tre colonne: cosa trovi al centro */
   .pillars { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
@@ -515,26 +505,97 @@ const noText = reviews.reviews.filter((r) => !r.text);
     .fact:nth-child(n + 3) { border-top: 1px solid var(--line); }
     .body__list { grid-template-columns: repeat(3, 1fr); }
   }
+  /* ================= TELEFONO ================= */
   @media (max-width: 760px) {
-    .pillars { grid-template-columns: 1fr; }
-    .why { grid-template-columns: 1fr; }
-    .reha__pics { min-height: 260px; }
+    /* apertura: foto più bassa, testo compatto, due pulsanti affiancati */
     .hero { min-height: 0; flex-direction: column; align-items: stretch; background: var(--deep); }
-    .hero__pic { position: relative; inset: auto; height: 44svh; }
+    .hero__pic { position: relative; inset: auto; height: 30svh; min-height: 210px; }
     .hero__pic :global(img) { object-position: 0% 50%; }
-    .hero::after { inset: auto 0 0; top: calc(44svh - 5rem); height: 5rem; background: linear-gradient(0deg, var(--deep), rgb(18 60 80 / 0)); }
-    .hero__copy { grid-template-columns: 1fr; padding-block: 1.5rem 5.5rem; }
+    .hero::after { inset: auto 0 0; top: calc(max(30svh, 210px) - 4rem); height: 4rem; background: linear-gradient(0deg, var(--deep), rgb(18 60 80 / 0)); }
+    .hero__copy { grid-template-columns: 1fr; gap: 0.75rem; padding-block: 1rem 4.2rem; }
     .hero__copy > * { grid-column: 1; }
-    .hero__btns .btn { flex: 1 1 auto; }
+    .hero__k { font-size: 0.7rem; }
+    .hero__t { max-width: 13ch; font-size: 2.15rem; }
+    .hero__p { font-size: 0.95rem; line-height: 1.5; }
+    .hero__btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0.5rem; }
+    .hero__btns .btn { padding: 0 0.7rem; font-size: 0.86rem; }
+
+    /* informazioni pratiche: griglia 2×2 */
     .facts-wrap { margin-top: -3rem; }
-    .facts { grid-template-columns: 1fr; }
-    .fact { border-left: 0; }
+    .facts { grid-template-columns: 1fr 1fr; border-radius: 18px; }
+    .fact, .fact:nth-child(3) { gap: 0.65rem; padding: 0.75rem 0.85rem; border-left: 0; }
+    .fact:first-child, .fact:last-child { grid-column: 1 / -1; }
+    .fact:nth-child(3) { border-left: 1px solid var(--line); }
     .fact:nth-child(n + 2) { border-top: 1px solid var(--line); }
-    .body__grid { grid-template-columns: 1fr; }
-    .body__list { grid-template-columns: 1fr 1fr; }
-    .body__stage { height: 68svh; min-height: 420px; }
-    .rail { padding-left: var(--pad); scroll-padding-left: var(--pad); }
-    .doc { width: 64vw; }
-    .voce { width: 82vw; }
+    .fact > a { gap: 0.65rem; margin: -0.75rem -0.85rem; padding: 0.75rem 0.85rem; }
+    .fact :global(.icon) { width: 2rem; height: 2rem; padding: 0.5rem; }
+    .fact strong { font-size: 0.84rem; line-height: 1.3; }
+    .fact small { font-size: 0.72rem; line-height: 1.35; }
+
+    /* 01: tre righe con miniatura invece di tre foto grandi */
+    .pillars { grid-template-columns: 1fr; gap: 0.6rem; }
+    .pillars li:last-child { grid-column: auto; }
+    .pillar { grid-template-columns: 96px minmax(0, 1fr); column-gap: 0.9rem; row-gap: 0.2rem; align-content: center; padding: 0.6rem; background: var(--ice); border-radius: 18px; }
+    .pillar > :not(.pillar__pic) { grid-column: 2; }
+    .pillar__pic { grid-column: 1; grid-row: 1 / span 3; aspect-ratio: 1; margin: 0; border-radius: 12px; }
+    .pillar__t { font-size: 1.05rem; }
+    .pillar__p { font-size: 0.8rem; line-height: 1.45; }
+    .pillar .more { font-size: 0.8rem; }
+
+    /* 02: griglia a due colonne */
+    .why { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .why li { gap: 0.35rem; padding: 1rem 0.9rem; border-radius: 16px; }
+    .why :global(.icon) { width: 2.2rem; height: 2.2rem; padding: 0.5rem; margin-bottom: 0.2rem; }
+    .why h3 { font-size: 0.95rem; line-height: 1.25; }
+    .why p { font-size: 0.8rem; line-height: 1.45; }
+
+    /* 03: ricerca, corpo, scheda e specializzazioni come pillole */
+    .find__box { margin-top: 0.4rem; }
+    .find__field { min-height: 52px; padding: 0 1.1rem; }
+    .find__field input { font-size: 1rem; }
+    .body__grid { grid-template-columns: 1fr; gap: 1.2rem; }
+    .body__stage { height: 400px; min-height: 0; border-radius: 18px; }
+    .body__hint { top: 0.9rem; bottom: auto; left: 0.9rem; font-size: 0.75rem; }
+    .body__credit { right: 0.7rem; bottom: 0.6rem; max-width: 13rem; font-size: 0.58rem; }
+    .pane { gap: 0.6rem; }
+    .pane__t { font-size: 1.45rem; }
+    .pane__p { font-size: 0.88rem; }
+    .pane__list li { padding: 0.4rem 0; font-size: 0.82rem; }
+    .pane__list li:nth-child(n + 4) { display: none; }
+    .pane__act { gap: 0.8rem 1.2rem; }
+    .body__list { display: flex; flex-wrap: wrap; gap: 0.4rem; border: 0; }
+    .body__list::before { content: 'Tutte le specializzazioni'; width: 100%; margin-bottom: 0.3rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
+    .body__list li { border: 0; }
+    .body__list a { padding: 0.5rem 0.85rem; border-radius: 999px; background: var(--ice); font-size: 0.82rem; color: var(--deep); }
+    .body__list a:global(.is-on) { background: var(--deep); color: #fff; }
+
+    /* file scorrevoli: si scorre col dito, niente frecce */
+    .rail { gap: 0.65rem; padding-left: var(--pad); scroll-padding-left: var(--pad); }
+    .rail-nav { display: none; }
+    .doc { width: 42vw; }
+    .doc__pic { border-radius: 16px; }
+    .doc__n { margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.3; }
+    .doc__r { font-size: 0.75rem; }
+
+    /* 06: riabilitazione compatta */
+    .reha { gap: 1rem; }
+    .reha__pics { min-height: 0; height: 190px; border-radius: 18px; }
+    .reha__item { grid-template-columns: 1.8rem minmax(0, 1fr); gap: 0.6rem; padding: 1rem 0; }
+    .reha__n { padding-top: 0.2rem; }
+    .reha__body { gap: 0.4rem; }
+    .reha__t, .reha__item:global(.is-on) .reha__t { font-size: 1.12rem; color: var(--deep); }
+    .reha__p { font-size: 0.85rem; line-height: 1.5; }
+
+    /* 07: recensioni alte quanto il loro testo */
+    .score__big { font-size: 1.6rem; }
+    .voci__row { align-items: flex-start; }
+    .voce { width: 80vw; gap: 0.7rem; padding: 1.1rem; border-radius: 18px; }
+    .voce blockquote { font-size: 0.9rem; line-height: 1.5; }
+    .voce__by { padding-top: 0.7rem; }
+    .voci__note { margin-top: 1.2rem; font-size: 0.68rem; }
+
+    /* 08: loghi in griglia */
+    .conv__logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; justify-items: center; }
+    .conv__logos a { height: 34px; }
   }
 </style>

@@ -83,7 +83,7 @@ const h1 = longTitle ? page.title : a.titleHtml;
     <SectionHead n="01" id="esame-t" title="L'esame" />
     <div class="wrap ex">
       <figure class="ex__pic"><Img src={imgMachine.src} alt={imgMachine.alt} sizes="(min-width: 1000px) 28vw, 92vw" widths={[500, 900]} /></figure>
-      <div class="ex__txt prose" set:html={tIntro} />
+      <div class="ex__txt prose" data-fold set:html={tIntro} />
       <aside class="ex__book" aria-labelledby="serv-t">
         <h3 id="serv-t" class="ex__h" set:html={hServizi} />
         <ul class="ex__list" role="list">
@@ -99,7 +99,7 @@ const h1 = longTitle ? page.title : a.titleHtml;
   <section class="sec" aria-labelledby="quando-t">
     <SectionHead n="02" id="quando-t" title={hQuando} desc={quando.before} />
     <div class="wrap">
-      <ol class="when" role="list">
+      <ol class="when m-swipe" role="list">
         {quando.list.map((it, i) => (
           <li><span class="when__n">{String(i + 1).padStart(2, '0')}</span><h3 class="when__t">{it.title}</h3><p set:html={it.body} /></li>
         ))}
@@ -132,7 +132,7 @@ const h1 = longTitle ? page.title : a.titleHtml;
             <p set:html={it.body} />
           </article>
         ))}
-        <p class="see__after" set:html={stripTags(vede.after)} />
+        <p class="see__after" data-fold style="--fold: 6.5em" set:html={stripTags(vede.after)} />
       </div>
     </div>
   </section>
@@ -141,9 +141,9 @@ const h1 = longTitle ? page.title : a.titleHtml;
   <section class="sec how" aria-labelledby="come-t">
     <SectionHead n="04" id="come-t" title={hCome} />
     <div class="wrap how__cols">
-      <div class="how__c"><span class="how__ic"><Icon name="scan" /></span><h3>Come si svolge</h3><div class="how__b" set:html={tCome} /></div>
-      <div class="how__c"><span class="how__ic"><Icon name="alert-triangle" /></span><h3>{hPrec}</h3><div class="how__b" set:html={tPrec} /></div>
-      <div class="how__c"><span class="how__ic"><Icon name="shield-check" /></span><h3>{hVant}</h3><div class="how__b" set:html={tVant} /></div>
+      <div class="how__c"><span class="how__ic"><Icon name="scan" /></span><h3>Come si svolge</h3><div class="how__b" data-fold style="--fold: 8em" set:html={tCome} /></div>
+      <div class="how__c"><span class="how__ic"><Icon name="alert-triangle" /></span><h3>{hPrec}</h3><div class="how__b" data-fold style="--fold: 8em" set:html={tPrec} /></div>
+      <div class="how__c"><span class="how__ic"><Icon name="shield-check" /></span><h3>{hVant}</h3><div class="how__b" data-fold style="--fold: 8em" set:html={tVant} /></div>
     </div>
   </section>
 
@@ -249,9 +249,56 @@ const h1 = longTitle ? page.title : a.titleHtml;
     .how__c { padding: 0; }
     .how__c + .how__c { padding-top: 2.2rem; border-left: 0; border-top: 1px solid var(--line-2); }
   }
-  @media (max-width: 560px) {
-    .when { grid-template-columns: 1fr; }
-    .lb__act, .lb__act .btn { width: 100%; }
-    .lb__plate { height: 200px; }
+  /* telefono */
+  @media (max-width: 760px) {
+    .lb__top { gap: 1rem; padding-block: 1.4rem 1.2rem; }
+    .lb__in { gap: 0.7rem; }
+    .lb__crumbs { gap: 0.4rem; font-size: 0.75rem; }
+    .lb__t { font-size: 2.6rem; }
+    .lb__side { gap: 0.9rem; }
+    .lb__sub { font-size: 0.95rem; }
+    .lb__act { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0.5rem; }
+    .lb__act .btn { padding: 0 0.7rem; font-size: 0.86rem; }
+    .lb__plate { height: 150px; }
+    .lb__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; padding-block: 1.2rem 1.6rem; }
+    .lb__facts li { padding-top: 0.7rem; }
+    .lb__facts small { font-size: 0.7rem; }
+    .lb__facts span { font-size: 0.8rem; line-height: 1.35; }
+    .ex { gap: 1rem; }
+    .ex__pic { aspect-ratio: auto; height: 180px; }
+    .ex__txt { font-size: 0.93rem; line-height: 1.65; }
+    .ex__book { grid-template-columns: 1fr 1fr; gap: 0.6rem; padding: 1.1rem; }
+    .ex__h, .ex__list { grid-column: 1 / -1; }
+    .ex__h { font-size: 1.15rem; }
+    .ex__list { gap: 0.4rem; margin-block: 0.2rem; }
+    .ex__list li { padding: 0.7rem 0.9rem; font-size: 0.92rem; }
+    .ex__book .btn { padding: 0 0.6rem; font-size: 0.86rem; }
+    .when { --m-w: 78%; gap: 0.6rem; }
+    .when li { gap: 0.5rem; padding: 1rem; background: var(--ice); border-top: 0; border-radius: 16px; }
+    .when__n { font-size: 1.6rem; }
+    .when__t { font-size: 1.02rem; }
+    .when p { font-size: 0.88rem; line-height: 1.5; }
+    .when__note { gap: 0.6rem; margin-top: 1rem; padding: 0.9rem 1rem; font-size: 0.85rem; line-height: 1.5; }
+    .see { gap: 1rem; }
+    .see__film { aspect-ratio: 4 / 3; border-radius: 18px; }
+    .see__spot { width: 40px; height: 40px; font-size: 0.9rem; }
+    .see__side { gap: 0.8rem; }
+    .see__hint { font-size: 0.85rem; }
+    .see__tabs { gap: 0.4rem; }
+    .see__tab { min-height: 42px; padding: 0 0.9rem 0 0.4rem; font-size: 0.86rem; }
+    .see__tab span { width: 30px; height: 30px; }
+    .see__pane { gap: 0.6rem; padding: 1.1rem; }
+    .see__ic { display: none; }
+    .see__t { font-size: 1.25rem; }
+    .see__pane p { font-size: 0.93rem; line-height: 1.6; }
+    .see__after { font-size: 0.88rem; }
+    .how { padding-top: 2.75rem !important; }
+    .how__cols { gap: 1.2rem; }
+    .how__c { gap: 0.5rem; }
+    .how__c + .how__c { padding-top: 1.2rem; }
+    .how__ic { width: 2.4rem; height: 2.4rem; }
+    .how__ic :global(.icon) { width: 1.15rem; height: 1.15rem; }
+    .how__c h3 { font-size: 1.15rem; }
+    .how__b { font-size: 0.93rem; line-height: 1.6; }
   }
 </style>

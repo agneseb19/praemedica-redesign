@@ -186,3 +186,33 @@ a:hover .pic--hover img, .pic--hover:hover img { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* =========================================================
+   TELEFONO: spazi, titoli e pulsanti pensati per lo schermo piccolo
+   ========================================================= */
+@media (max-width: 760px) {
+  :root { --pad: 1rem; --r: 18px; --bar-h: 64px; }
+  .sec { padding-block: 2.75rem; }
+  .sh { gap: 0.55rem; margin-bottom: 1.5rem; }
+  .sh__n { gap: 0.6rem; font-size: 0.75rem; }
+  .sh__n::before, .sh__n::after { width: 1.2rem; }
+  .sh__t { font-size: 1.8rem; letter-spacing: -0.035em; }
+  .sh__d { font-size: 0.93rem; line-height: 1.55; }
+  .btn { min-height: 46px; padding: 0 1.2rem; font-size: 0.93rem; }
+  .more { font-size: 0.88rem; }
+  .lead { font-size: 1rem; }
+  .pills { gap: 0.5rem; }
+  .pills > li > a, .pills > li > span { padding: 0.8rem 0.95rem; border-radius: 14px; font-size: 0.92rem; }
+  .panel { padding: 1.2rem; }
+  .col .prose { font-size: 0.95rem; line-height: 1.65; }
+  .prose li { padding: 0.6rem 0 0.6rem 1.4rem; }
+  .prose li::before { top: 1.2em; }
+  /* testi lunghi chiusi (vedi ui.ts) */
+  .is-folded { max-height: var(--fold, 11.5em); overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  .fold-btn { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; padding: 0; background: none; border: 0; font: inherit; font-size: 0.93rem; font-weight: 500; color: var(--green-ink); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+  .fold-btn[hidden] { display: none; }
+  /* fila di schede da scorrere col dito */
+  .m-swipe { display: flex !important; gap: 0.7rem; margin-inline: calc(-1 * var(--pad)); padding: 0 var(--pad) 0.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; }
+  .m-swipe::-webkit-scrollbar { display: none; }
+  .m-swipe > * { flex: 0 0 var(--m-w, 82%); scroll-snap-align: start; }
+}

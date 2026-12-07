@@ -61,5 +61,10 @@ const { title = 'Richiedi Informazioni', subtitle = 'Ti ricontatteremo nel più 
   :global(.form-status) { padding: 0.9rem 1rem; background: var(--soft); border-radius: var(--r); font-size: var(--t-sm); }
   :global(.form-status.is-error) { background: #fdecec; color: #8a1c1c; }
   @media (max-width: 900px) { .cf { grid-template-columns: 1fr; } }
-  @media (max-width: 520px) { .cf__pair { grid-template-columns: 1fr; } .cf__send { width: 100%; } }
+  @media (max-width: 760px) {
+    .cf__form { gap: 1.1rem; padding: 1.1rem; border-radius: 18px; }
+    .cf__pair { gap: 1.1rem 0.8rem; }
+    .cf__send { width: 100%; }
+  }
+  @media (max-width: 520px) { .cf__pair { grid-template-columns: 1fr; } }
 </style>
