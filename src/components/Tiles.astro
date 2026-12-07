@@ -23,7 +23,8 @@ const list = (limit ? logos.slice(0, limit) : logos).map(fixLogo);
   .lg :global(picture), .lg :global(img) { width: 100%; height: 100%; object-fit: contain; }
   @media (max-width: 1024px) { .lg { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
-    .lg { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+    .lg { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
+    .lg > li { width: calc((100% - 0.9rem) / 3); }
     .lg a { padding: 0.6rem 0.7rem; border-radius: 12px; }
   }
 </style>

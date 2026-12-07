@@ -399,15 +399,15 @@ const next = () => pad(++n);
     .sv2 { gap: 1rem; padding: 1.1rem; }
     .sv2__chips { justify-content: center; gap: 0.4rem; }
     .sv2__chips li { padding: 0.55rem 0.9rem; font-size: 0.88rem; }
-    .sv2__foot { flex-direction: column; justify-content: center; gap: 0.7rem; padding-top: 1rem; font-size: 0.85rem; text-align: center; }
+    .sv2__foot { gap: 0.7rem; padding-top: 1rem; font-size: 0.85rem; }
     .sv2__foot .btn { width: 100%; }
     .sv3 { gap: 0.8rem; }
     .sv3__pic { min-height: 0; height: 170px; }
     .sv3__card { gap: 0.8rem; padding: 1.1rem; }
     .sv3__card li { padding: 0.6rem 0; font-size: 0.93rem; }
-    .sv3__foot { justify-content: center; text-align: center; }
     .sv3__foot .btn { width: 100%; }
     .sv4 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .sv4 li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.25rem); }
     .sv4 li { gap: 0.5rem; min-height: 0; padding: 0.9rem; border-radius: 16px; font-size: 0.9rem; line-height: 1.35; }
     .sv4__ic { width: 2.2rem; height: 2.2rem; }
     .sv4__ic :global(.icon) { width: 1.05rem; height: 1.05rem; }

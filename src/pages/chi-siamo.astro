@@ -121,6 +121,7 @@ const nice = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
     .split :global(.fold-btn), .mission :global(.fold-btn) { margin: 0 0.6rem 0.4rem; }
     .prest__pic { display: none; }
     .prest__list { grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+    .prest__list > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.2rem); }
     .prest__list :global(a) { gap: 0.5rem; padding: 0.7rem 0.75rem; font-size: 0.85rem; }
     .prest__list :global(.icon) { width: 0.95rem; height: 0.95rem; }
   }
