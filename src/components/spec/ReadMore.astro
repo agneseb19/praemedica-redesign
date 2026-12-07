@@ -54,6 +54,7 @@ const id = `rm-${Math.random().toString(36).slice(2, 9)}`;
   .rm-d__x :global(.icon) { width: 1.2rem; height: 1.2rem; }
   .rm-d__body { max-width: none; padding: 1.4rem 1.6rem 3rem; font-size: 1.02rem; line-height: 1.7; }
   @media (max-width: 760px) {
+    .rm { display: flex; width: max-content; margin-inline: auto; justify-self: center; }
     .rm-d__head { padding: 1rem 1rem 0.8rem; }
     .rm-d__t { font-size: 1.15rem; }
     .rm-d__body { padding: 1rem 1rem 2.5rem; font-size: 0.95rem; line-height: 1.65; }

@@ -127,13 +127,13 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
         <div class="wrap ds" data-switch data-switch-click>
           <ol class="ds__nav" role="list" aria-label="Argomenti">
             {topics.map((tp, i) => (
-              <li><button type="button" class:list={['ds__btn', { 'is-on': i === 0 }]} data-switch-btn={String(i)} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`ds-${i}`}>
+              <li style={`--o:${i * 2}`}><button type="button" class:list={['ds__btn', { 'is-on': i === 0 }]} data-switch-btn={String(i)} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`ds-${i}`}>
                 <span class="ds__n">{pad(i + 1)}</span><span class="ds__t" set:html={tp.title} /><Icon name="arrow-right" />
               </button></li>
             ))}
           </ol>
           <div class="ds__panes">
-            <article id="ds-0" class="ds__pane is-on" data-switch-pane="0">
+            <article id="ds-0" class="ds__pane is-on" data-switch-pane="0" style="--o:1">
               <p class="ds__k">01</p>
               <h3 class="ds__h">In breve</h3>
               <div class:list={['ds__row', { 'ds__row--pic': hero2 }]}>
@@ -145,7 +145,7 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
               </div>
             </article>
             {reading.map((r, i) => (
-              <article id={`ds-${i + 1}`} class="ds__pane" data-switch-pane={String(i + 1)}>
+              <article id={`ds-${i + 1}`} class="ds__pane" data-switch-pane={String(i + 1)} style={`--o:${i * 2 + 3}`}>
                 <p class="ds__k">{pad(i + 2)}</p>
                 <h3 class="ds__h" id={r.id} set:html={r.titleHtml || 'Approfondimento'} />
                 {ess?.q[i] ? (
@@ -161,6 +161,17 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
         <script>
           /* dopo la scelta di un argomento, se il testo non è in vista (telefono) ci si porta lì */
           document.querySelectorAll<HTMLElement>('.ds').forEach((ds) => {
+            const phone = matchMedia('(max-width: 760px)');
+            ds.querySelectorAll<HTMLElement>('[data-switch-btn]').forEach((b) => {
+              let wasOn = false;
+              b.addEventListener('pointerdown', () => { wasOn = b.classList.contains('is-on'); });
+              b.addEventListener('click', () => {
+                const pane = ds.querySelector<HTMLElement>(`[data-switch-pane="${b.dataset.switchBtn}"]`);
+                if (phone.matches && wasOn) pane?.classList.toggle('is-shut');
+                else ds.querySelectorAll('.ds__pane').forEach((p) => p.classList.remove('is-shut'));
+                wasOn = false;
+              });
+            });
             ds.querySelectorAll<HTMLElement>('[data-switch-btn]').forEach((b) => b.addEventListener('click', () => {
               const pane = ds.querySelector<HTMLElement>(`[data-switch-pane="${b.dataset.switchBtn}"]`);
               if (!pane) return;
@@ -312,5 +323,22 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
     .ds__nav { position: static; }
   }
   @media (max-width: 640px) { .ds__row--pic { grid-template-columns: 1fr; } }
+  /* telefono: a fisarmonica, il testo si apre sotto l'argomento toccato */
+  @media (max-width: 760px) {
+    .ds { display: flex; flex-direction: column; align-items: stretch; gap: 0.45rem; }
+    .ds__nav, .ds__panes { display: contents; }
+    .ds__nav > li, .ds__pane { order: var(--o); }
+    .ds__btn { gap: 0.8rem; min-height: 54px; padding: 0.8rem 1rem; border-radius: 14px; }
+    .ds__t { font-size: 0.95rem; }
+    .ds__btn :global(.icon) { opacity: 1; transform: rotate(90deg); }
+    .ds__btn.is-on :global(.icon) { transform: rotate(-90deg); }
+    .ds__pane { margin-bottom: 0.4rem; padding: 1rem; border-radius: 14px; }
+    .ds__pane.is-shut { display: none; }
+    .ds__k, .ds__h { display: none; }
+    .ds__row { gap: 0.8rem; margin-top: 0; }
+    .ds__lead { margin-top: 0; font-size: 0.95rem; line-height: 1.6; }
+    .ds__body { margin-top: 0; font-size: 0.93rem; line-height: 1.65; }
+    .ds__pic, .ds__pic:only-child { aspect-ratio: auto; height: 150px; }
+  }
   @media (max-width: 640px) { .dfacts { grid-template-columns: 1fr; } }
 </style>

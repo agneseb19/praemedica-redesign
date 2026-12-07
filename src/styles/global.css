@@ -207,9 +207,12 @@ a:hover .pic--hover img, .pic--hover:hover img { transform: scale(1.04); }
   .col .prose { font-size: 0.95rem; line-height: 1.65; }
   .prose li { padding: 0.6rem 0 0.6rem 1.4rem; }
   .prose li::before { top: 1.2em; }
+  /* paragrafi giustificati, con sillabazione; restano centrati i testi centrati */
+  main p, .prose li { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+  main .sh__d, main .sh__d p, main .ph--center .ph__lead, main .help, main .empty, main .hero-find__hint, main .body__credit, main .cmp__t { text-align: center; -webkit-hyphens: manual; hyphens: manual; }
   /* testi lunghi chiusi (vedi ui.ts) */
   .is-folded { max-height: var(--fold, 11.5em); overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
-  .fold-btn { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; padding: 0; background: none; border: 0; font: inherit; font-size: 0.93rem; font-weight: 500; color: var(--green-ink); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+  .fold-btn { display: flex; width: max-content; margin-inline: auto; align-items: center; justify-self: center; min-height: 44px; padding: 0; background: none; border: 0; font: inherit; font-size: 0.93rem; font-weight: 500; color: var(--green-ink); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
   .fold-btn[hidden] { display: none; }
   /* fila di schede da scorrere col dito */
   .m-swipe { display: flex !important; flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 0.7rem; margin-inline: calc(-1 * var(--pad)); padding: 0 var(--pad) 0.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; }
