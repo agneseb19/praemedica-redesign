@@ -11,6 +11,7 @@ function setup(stage: HTMLElement) {
   const spots = [...stage.querySelectorAll<HTMLButtonElement>('[data-spot]')];
   const panes = [...document.querySelectorAll<HTMLElement>('[data-spot-pane]')];
   const links = [...document.querySelectorAll<HTMLElement>('[data-spot-link]')];
+  const cards = [...stage.querySelectorAll<HTMLElement>('[data-spot-card]')];
   const targets: Target[] = JSON.parse(stage.dataset.spots || '[]');
   let active = Number(stage.dataset.bodyFirst || 0);
   let scene: { select(i: number): void } | null = null;
@@ -19,6 +20,7 @@ function setup(stage: HTMLElement) {
     active = i;
     spots.forEach((b, k) => { b.classList.toggle('is-on', k === i); b.setAttribute('aria-pressed', String(k === i)); });
     panes.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle('is-on', k === i); });
+    cards.forEach((c, k) => { c.hidden = k !== i; });
     links.forEach((a) => a.classList.toggle('is-on', Number(a.dataset.spotLink) === i));
     scene?.select(i);
   };

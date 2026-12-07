@@ -212,7 +212,7 @@ a:hover .pic--hover img, .pic--hover:hover img { transform: scale(1.04); }
   .fold-btn { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; padding: 0; background: none; border: 0; font: inherit; font-size: 0.93rem; font-weight: 500; color: var(--green-ink); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
   .fold-btn[hidden] { display: none; }
   /* fila di schede da scorrere col dito */
-  .m-swipe { display: flex !important; gap: 0.7rem; margin-inline: calc(-1 * var(--pad)); padding: 0 var(--pad) 0.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; }
+  .m-swipe { display: flex !important; flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 0.7rem; margin-inline: calc(-1 * var(--pad)); padding: 0 var(--pad) 0.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; }
   .m-swipe::-webkit-scrollbar { display: none; }
   .m-swipe > * { flex: 0 0 var(--m-w, 82%); scroll-snap-align: start; }
 }

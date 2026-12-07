@@ -67,7 +67,6 @@ const searchIndex = [
 ];
 
 const withText = reviews.reviews.filter((r) => r.text);
-const noText = reviews.reviews.filter((r) => !r.text);
 ---
 <Base title="Praemedica - Centro Diagnostico Polispecialistico" description={home.seo?.description}>
 
@@ -187,6 +186,15 @@ const noText = reviews.reviews.filter((r) => !r.text);
             </button>
           ))}
         </div>
+        <div class="body__pick">
+          {spotted.map((s, i) => (
+            <a class="pick" href={s.href} data-spot-card hidden={i !== firstSpot}>
+              <span class="pick__k">{s.zone}</span>
+              <span class="pick__t">{s.label}</span>
+              <span class="pick__go" aria-hidden="true"><Icon name="arrow-right" /></span>
+            </a>
+          ))}
+        </div>
         <p class="body__hint" aria-hidden="true"><Icon name="hand-move" /> Trascina per ruotare</p>
         <p class="body__credit">Modello: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Geometrie adattate.</p>
       </div>
@@ -209,6 +217,7 @@ const noText = reviews.reviews.filter((r) => !r.text);
         ))}
       </div>
     </div>
+    <p class="wrap body__all"><a class="btn btn--line" href="/specializzazioni/">Tutte le specializzazioni</a></p>
   </section>
 
   <!-- 04 · ALTA DIAGNOSTICA -->
@@ -307,7 +316,6 @@ const noText = reviews.reviews.filter((r) => !r.text);
       <button type="button" data-rail-prev="voci" aria-label="Recensioni precedenti"><Icon name="arrow-left" /></button>
       <button type="button" data-rail-next="voci" aria-label="Recensioni successive"><Icon name="arrow-right" /></button>
     </div>
-    <p class="wrap voci__note">5 stelle anche da {noText.map((r, i) => <>{i ? ' e ' : ''}<img src={r.avatar} alt={`${r.name} profile picture`} width="18" height="18" loading="lazy" /> {r.name}</>)}. {reviews.verified} Verificato da Trustindex: Trustindex ha verificato che queste recensioni sono state pubblicate sul Profilo dell'attività su Google di <a href={site.address.maps} target="_blank" rel="noopener">Praemedica</a>. <a href="https://www.trustindex.io/?a=sys&c=wp-verified-badge&url=/review-platform-verification/" target="_blank" rel="noopener">Scopri di più</a></p>
   </section>
 
   <!-- 08 · CONVENZIONI -->
@@ -318,7 +326,7 @@ const noText = reviews.reviews.filter((r) => !r.text);
       <div class="sh__d"><p>Praemedica è convenzionata con le principali assicurazioni e casse sanitarie.</p><a class="more" href="/convenzioni/">Tutte le convenzioni</a></div>
     </header>
     <div class="wrap">
-      <ul class="conv__logos" role="list">
+      <ul class="conv__logos m-swipe" role="list">
         {logos.map((l) => <li><a href={l.href} target="_blank" rel="noopener"><Img src={l.src} alt={l.alt || 'UniSalute'} sizes="140px" widths={[140, 280]} /></a></li>)}
       </ul>
     </div>
@@ -413,6 +421,7 @@ const noText = reviews.reviews.filter((r) => !r.text);
   .body__credit a { color: inherit; }
   :global(html:not(.webgl)) .body__hint, :global(html:not(.webgl)) .body__spots { display: none; }
   .body__panel { display: grid; }
+  .body__pick, .body__all { display: none; }
   .pane { grid-area: 1 / 1; display: grid; gap: 0.9rem; align-content: start; }
   .pane[hidden] { display: none; }
   .pane__k { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
@@ -477,9 +486,6 @@ const noText = reviews.reviews.filter((r) => !r.text);
   .voce__by img { border-radius: 50%; }
   .voce__by > span { display: grid; font-size: 0.8rem; color: var(--muted); }
   .voce__by strong { font-weight: 500; font-size: 0.95rem; color: var(--deep); }
-  .voci__note { margin-top: 2.5rem; font-size: 0.75rem; line-height: 1.6; color: var(--muted); }
-  .voci__note img { display: inline-block; vertical-align: middle; border-radius: 50%; }
-  .voci__note a { color: inherit; }
 
   /* ================= 07 · CONVENZIONI ================= */
   .conv__logos { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.4rem 3rem; }
@@ -542,32 +548,39 @@ const noText = reviews.reviews.filter((r) => !r.text);
     .pillar__p { font-size: 0.8rem; line-height: 1.45; }
     .pillar .more { font-size: 0.8rem; }
 
-    /* 02: griglia a due colonne */
-    .why { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-    .why li { gap: 0.35rem; padding: 1rem 0.9rem; border-radius: 16px; }
-    .why :global(.icon) { width: 2.2rem; height: 2.2rem; padding: 0.5rem; margin-bottom: 0.2rem; }
-    .why h3 { font-size: 0.95rem; line-height: 1.25; }
-    .why p { font-size: 0.8rem; line-height: 1.45; }
+    /* 02: piccole etichette con icona, senza descrizione */
+    .why { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .why li { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.75rem; border-radius: 14px; }
+    .why :global(.icon) { flex: none; width: 2rem; height: 2rem; padding: 0.45rem; margin: 0; }
+    .why h3 { font-size: 0.86rem; line-height: 1.25; }
+    .why p { display: none; }
 
     /* 03: ricerca, corpo, scheda e specializzazioni come pillole */
     .find__box { margin-top: 0.4rem; }
     .find__field { min-height: 52px; padding: 0 1.1rem; }
     .find__field input { font-size: 1rem; }
-    .body__grid { grid-template-columns: 1fr; gap: 1.2rem; }
-    .body__stage { height: 400px; min-height: 0; border-radius: 18px; }
+    /* il corpo da solo: tocchi un punto e la specializzazione compare dentro il riquadro */
+    .body__grid { grid-template-columns: 1fr; }
+    .body__list, .body__panel { display: none; }
+    .body__stage { height: 460px; min-height: 0; border-radius: 18px; }
     .body__hint { top: 0.9rem; bottom: auto; left: 0.9rem; font-size: 0.75rem; }
-    .body__credit { right: 0.7rem; bottom: 0.6rem; max-width: 13rem; font-size: 0.58rem; }
-    .pane { gap: 0.6rem; }
-    .pane__t { font-size: 1.45rem; }
-    .pane__p { font-size: 0.88rem; }
-    .pane__list li { padding: 0.4rem 0; font-size: 0.82rem; }
-    .pane__list li:nth-child(n + 4) { display: none; }
-    .pane__act { gap: 0.8rem 1.2rem; }
-    .body__list { display: flex; flex-wrap: wrap; gap: 0.4rem; border: 0; }
-    .body__list::before { content: 'Tutte le specializzazioni'; width: 100%; margin-bottom: 0.3rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
+    .body__stage { overflow: visible; }
+    .body__canvas { border-radius: 18px; }
+    .body__credit { top: calc(100% + 0.4rem); left: 0; right: 0; bottom: auto; max-width: none; font-size: 0.6rem; text-align: center; }
+    .body__pick { position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.7rem; z-index: 2; display: block; }
+    :global(html:not(.webgl)) .body__pick { display: none; }
+    .pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 0.8rem; padding: 0.75rem 0.75rem 0.75rem 1rem; background: #fff; border-radius: 14px; box-shadow: 0 16px 30px -20px rgb(18 60 80 / 0.45); text-decoration: none; }
+    .pick[hidden] { display: none; }
+    .pick__k { grid-column: 1; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
+    .pick__t { grid-column: 1; font-size: 1.1rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; color: var(--deep); }
+    .pick__go { grid-column: 2; grid-row: 1 / span 2; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--green); color: #fff; }
+    .pick__go :global(.icon) { width: 1.1rem; height: 1.1rem; }
+    .body__all { display: flex; justify-content: center; margin-top: 2.6rem; }
+    /* senza 3D: l'elenco delle specializzazioni al posto del corpo */
+    :global(html:not(.webgl)) .body__list { display: flex; flex-wrap: wrap; gap: 0.4rem; border: 0; }
+    :global(html:not(.webgl)) .body__stage { display: none; }
     .body__list li { border: 0; }
     .body__list a { padding: 0.5rem 0.85rem; border-radius: 999px; background: var(--ice); font-size: 0.82rem; color: var(--deep); }
-    .body__list a:global(.is-on) { background: var(--deep); color: #fff; }
 
     /* file scorrevoli: si scorre col dito, niente frecce */
     .rail { gap: 0.65rem; padding-left: var(--pad); scroll-padding-left: var(--pad); }
@@ -592,10 +605,10 @@ const noText = reviews.reviews.filter((r) => !r.text);
     .voce { width: 80vw; gap: 0.7rem; padding: 1.1rem; border-radius: 18px; }
     .voce blockquote { font-size: 0.9rem; line-height: 1.5; }
     .voce__by { padding-top: 0.7rem; }
-    .voci__note { margin-top: 1.2rem; font-size: 0.68rem; }
-
+  
     /* 08: loghi in griglia */
-    .conv__logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; justify-items: center; }
-    .conv__logos a { height: 34px; }
+    .conv__logos { --m-w: 30%; gap: 0.5rem; }
+    .conv__logos li { display: grid; place-items: center; height: 64px; padding: 0 0.6rem; border: 1px solid var(--line); border-radius: 14px; }
+    .conv__logos a { height: 32px; }
   }
 </style>

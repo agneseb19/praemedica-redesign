@@ -1,7 +1,7 @@
 ---
 /**
- * Footer, uguale in tutte le pagine: logo e prenotazione, quattro colonne
- * (contatti, orari, alta diagnostica, pagine), poi note legali e social.
+ * Footer, uguale in tutte le pagine: logo e prenotazione, tre colonne
+ * (contatti, orari, pagine), poi note legali e social.
  * Tutti i testi sono quelli del footer originale.
  */
 import Icon from './Icon.astro';
@@ -34,15 +34,6 @@ import { site } from '../data/site';
       <h2 class="foot__h">Orari</h2>
       <p class="foot__l">{site.hours.footer.map((h) => <span>{h}</span>)}</p>
       <p class="foot__open" data-open-badge><span class="foot__dot" aria-hidden="true"></span><span data-open-text></span></p>
-    </div>
-    <div class="foot__col">
-      <h2 class="foot__h">Alta Diagnostica</h2>
-      <ul class="foot__l">
-        <li><a href="/tac/">TAC</a></li>
-        <li><a href="/densitometria-ossea/">Moc</a></li>
-        <li><a href="/mammografia-in-tomosintesi/">Mammografia in Tomosintesi</a></li>
-        <li><a href="/ortopanoramica/">Ortopanoramica</a></li>
-      </ul>
     </div>
     <div class="foot__col">
       <h2 class="foot__h">Praemedica</h2>
@@ -83,7 +74,7 @@ import { site } from '../data/site';
   .foot__cta { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .foot__cta .btn--line { background: #fff; border-color: var(--azure); }
 
-  .foot__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem clamp(1.5rem, 3vw, 3rem); padding-block: clamp(2.5rem, 4vw, 3.5rem); }
+  .foot__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem clamp(1.5rem, 3vw, 3rem); padding-block: clamp(2.5rem, 4vw, 3.5rem); }
   .foot__h { margin-bottom: 1.1rem; font-size: 1.05rem; font-weight: 500; letter-spacing: -0.015em; color: var(--deep); }
   .foot__l { list-style: none; display: grid; gap: 0.7rem; font-style: normal; font-size: 0.95rem; line-height: 1.5; }
   .foot__l span { display: block; }
