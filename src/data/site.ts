@@ -29,20 +29,17 @@ export const site = {
       [1, 540, 1200], [2, 540, 1200], [3, 540, 1200], [4, 540, 1200], [5, 540, 1200], [6, 540, 780],
     ] as [number, number, number][],
   },
-  doctolib: {
+  booking: {
     label: 'PRENOTA ONLINE',
-    href: 'https://www.doctolib.it/centro-medico/palestrina/praemedica',
-    floatingLabel: 'Prenota un appuntamento online',
-    floatingHref:
-      'https://www.doctolib.it/centro-medico/palestrina/praemedica/booking?source=external_referral&utm_campaign=website-button&utm_source=praemedica-website-button&utm_medium=referral&utm_content=withoutpreview-blue-floating-bottom-right&utm_term=praemedica',
-    logo: 'https://pro.doctolib.it/external_button/doctolib-white-transparent.png',
+    href: 'https://www.miodottore.it/strutture/praemedica',
+    floatingLabel: 'Prenota online su MioDottore',
   },
   privacy: {
     policy: { label: 'Privacy Policy', href: 'https://www.iubenda.com/privacy-policy/61878891' },
     cookie: { label: 'Cookie Policy', href: 'https://www.iubenda.com/privacy-policy/61878891/cookie-policy' },
   },
-  copyright: 'Copyright © 2025 Praemedica – C.F e P.IVA 170027​11004 – Realizzato da',
-  credits: { label: 'Creation Web', href: 'https://creationweb.it/' },
+  copyright: 'Copyright © 2025 Praemedica – C.F e P.IVA 17002711004',
+  credits: { label: 'AB Sitelab', href: 'https://agneseb19.github.io/' },
 } as const;
 
 export type NavItem = { label: string; href?: string; children?: NavItem[] };
