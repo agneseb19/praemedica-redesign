@@ -11,7 +11,7 @@ function setup(stage: HTMLElement) {
   const spots = [...stage.querySelectorAll<HTMLButtonElement>('[data-spot]')];
   const panes = [...document.querySelectorAll<HTMLElement>('[data-spot-pane]')];
   const links = [...document.querySelectorAll<HTMLElement>('[data-spot-link]')];
-  const meshes: string[] = JSON.parse(stage.dataset.spots || '[]');
+  const targets: Target[] = JSON.parse(stage.dataset.spots || '[]');
   let active = Number(stage.dataset.bodyFirst || 0);
   let scene: { select(i: number): void } | null = null;
 
@@ -38,11 +38,14 @@ function setup(stage: HTMLElement) {
       import('three'), import('three/addons/loaders/GLTFLoader.js'), import('../lib/radiografia.js'),
     ]);
     const gltf = await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/models/praemedica-corpo.glb`);
-    scene = build(THREE, gltf.scene, creaRadiografia, stage, spots, meshes, () => active, select);
+    scene = build(THREE, gltf.scene, creaRadiografia, stage, spots, targets, () => active, select);
     stage.classList.add('is-ready');
   }, { rootMargin: '500px' });
   io.observe(stage);
 }
+
+/** organo da evidenziare (può mancare) e, se serve, punto posato a mano: coordinate del modello, `skin` = sulla pelle davanti */
+type Target = { mesh: string; at?: [number, number, number?]; skin?: boolean };
 
 function hasWebGL() {
   try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
@@ -50,8 +53,9 @@ function hasWebGL() {
 
 function build(
   THREE: typeof import('three'), model: import('three').Object3D, creaRadiografia: (root: import('three').Object3D) => any,
-  stage: HTMLElement, spots: HTMLButtonElement[], meshes: string[], getActive: () => number, onPick: (i: number) => void,
+  stage: HTMLElement, spots: HTMLButtonElement[], targets: Target[], getActive: () => number, onPick: (i: number) => void,
 ) {
+  const meshes = targets.map((t) => t.mesh);
   const reduced = document.documentElement.classList.contains('reduced');
   const canvas = stage.querySelector('canvas')!;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -69,11 +73,23 @@ function build(
   scene.add(body);
   const atlas = creaRadiografia(model);
 
-  /* centro di ogni organo collegato, nelle coordinate del gruppo */
+  /* punto di ogni specializzazione, nelle coordinate del gruppo: centro dell'organo,
+     oppure il punto indicato (portato sulla pelle, davanti, quando serve) */
   body.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(body.matrixWorld).invert();
-  const points = meshes.map((name) => {
-    const m = atlas.byName.get(name);
+  const skin = atlas.byName.get('pelle');
+  const probe = new THREE.Raycaster();
+  const points = targets.map(({ mesh, at, skin: onSkin }) => {
+    if (at) {
+      const p = new THREE.Vector3(at[0], at[1], at[2] ?? 0).add(model.position);
+      if (onSkin && skin) {
+        probe.set(new THREE.Vector3(p.x, p.y, size.z * 4), new THREE.Vector3(0, 0, -1));
+        const hit = probe.intersectObject(skin, false)[0];
+        if (hit) p.z = hit.point.applyMatrix4(inv).z;
+      }
+      return p;
+    }
+    const m = atlas.byName.get(mesh);
     if (!m) return new THREE.Vector3(0, 0, 0);
     return new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()).applyMatrix4(inv);
   });

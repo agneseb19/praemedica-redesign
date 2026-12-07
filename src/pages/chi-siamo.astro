@@ -31,7 +31,7 @@ const nice = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
       <figure class="intro__pic"><Img src={imgs[0].src} alt={imgs[0].alt} sizes="(min-width: 1360px) 1360px, 100vw" widths={[800, 1366]} loading="eager" /></figure>
       <ul class="intro__facts" role="list">
         <li><strong>2025</strong><span>nasce Praemedica</span></li>
-        <li><strong data-count>{specializzazioniMenu.length}</strong><span>specializzazioni</span></li>
+        <li><strong>{specializzazioniMenu.length}</strong><span>specializzazioni</span></li>
         <li><strong>2</strong><span>sale di fisioterapia e riabilitazione</span></li>
       </ul>
     </div>
@@ -41,8 +41,8 @@ const nice = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
   <section class="sec" aria-labelledby="chi-t">
     <SectionHead n="01" id="chi-t" title={nice(hChi)} desc="Assistenza e supporto medico a 360°, con il paziente al centro della nostra attività." />
     <div class="wrap split">
-      <div class="prose split__text" data-reveal set:html={tChi.html} />
-      <figure class="split__pic" data-img><Picture src={chiPhoto} alt="Una dottoressa sorridente parla con una paziente" formats={['webp']} widths={[800, 1400, 2000]} sizes="(min-width: 900px) 44vw, 92vw" /></figure>
+      <div class="prose split__text" set:html={tChi.html} />
+      <figure class="split__pic"><Picture src={chiPhoto} alt="Una dottoressa sorridente parla con una paziente" formats={['webp']} widths={[800, 1400, 2000]} sizes="(min-width: 900px) 44vw, 92vw" /></figure>
     </div>
   </section>
 
@@ -51,8 +51,8 @@ const nice = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
     <SectionHead n="02" id="mission-t" title={nice(hMission)} desc="La salute al centro, il paziente al primo posto." />
     <div class="wrap">
       <div class="mission">
-        <figure class="mission__pic" data-img><Picture src={missionPhoto} alt="Un medico rassicura il paziente con una mano sul braccio" formats={['webp']} widths={[800, 1400, 2000]} sizes="(min-width: 900px) 42vw, 92vw" /></figure>
-        <div class="prose mission__text" data-reveal set:html={tMission.html} />
+        <figure class="mission__pic"><Picture src={missionPhoto} alt="Un medico rassicura il paziente con una mano sul braccio" formats={['webp']} widths={[800, 1400, 2000]} sizes="(min-width: 900px) 42vw, 92vw" /></figure>
+        <div class="prose mission__text" set:html={tMission.html} />
       </div>
     </div>
   </section>
@@ -60,15 +60,15 @@ const nice = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
   <!-- 03: solo testo, colonna di lettura -->
   <section class="sec" aria-labelledby="centro-t">
     <SectionHead n="03" id="centro-t" title="Il centro diagnostico" desc="Visite specialistiche, alta diagnostica e riabilitazione in un unico centro, a Palestrina." />
-    <div class="col"><div class="prose" data-reveal set:html={introHtml} /></div>
+    <div class="col"><div class="prose" set:html={introHtml} /></div>
   </section>
 
   <section class="sec" aria-labelledby="prest-t">
     <SectionHead n="04" id="prest-t" title={nice(hElenco)} desc="Scegli la prestazione per conoscere visite, esami e specialisti." />
     <div class="wrap prest">
-      <figure class="prest__pic" data-img><Picture src={prestPhoto} alt="Una dottoressa in camice bianco tiene lo stetoscopio" formats={['webp']} widths={[600, 1000, 1600]} sizes="(min-width: 900px) 34vw, 92vw" /></figure>
+      <figure class="prest__pic"><Picture src={prestPhoto} alt="Una dottoressa in camice bianco tiene lo stetoscopio" formats={['webp']} widths={[600, 1000, 1600]} sizes="(min-width: 900px) 34vw, 92vw" /></figure>
       <ul class="pills prest__list" role="list">
-        {prestazioni.map((p) => <li data-reveal><a href={p.href}><Icon name="arrow-up-right" />{nice(p.text)}</a></li>)}
+        {prestazioni.map((p) => <li><a href={p.href}><Icon name="arrow-up-right" />{nice(p.text)}</a></li>)}
       </ul>
     </div>
   </section>

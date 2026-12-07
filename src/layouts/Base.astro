@@ -53,7 +53,6 @@ const jsonLd = {
         d.classList.add('js');
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
         try { var t = localStorage.getItem('pm-text'); if (t) d.dataset.text = t; } catch (e) {}
-        setTimeout(function () { if (!window.__pmMotion) d.classList.add('reduced'); }, 4000);
       })();
     </script>
   </head>
@@ -63,38 +62,35 @@ const jsonLd = {
     <main id="main"><slot /></main>
     <Footer />
 
-    <a class="doctolib" href={site.doctolib.floatingHref} target="_blank" rel="noopener" data-doctolib>
-      <span>{site.doctolib.floatingLabel}</span>
-      <img src={site.doctolib.logo} alt="Doctolib" width="80" height="16" loading="lazy" />
+    <a class="book-fab" href={site.booking.href} target="_blank" rel="noopener" data-book-fab>
+      <Icon name="calendar-plus" /> <span>{site.booking.floatingLabel}</span>
     </a>
 
     <nav class="quickbar" aria-label="Azioni rapide">
       <a href={site.phone.href}><Icon name="phone" /> Chiama</a>
       <a href={site.whatsapp.href} target="_blank" rel="noopener"><Icon name="brand-whatsapp" /> WhatsApp</a>
-      <a class="is-main" href={site.doctolib.href} target="_blank" rel="noopener"><Icon name="calendar-plus" /> Prenota</a>
+      <a class="is-main" href={site.booking.href} target="_blank" rel="noopener"><Icon name="calendar-plus" /> Prenota</a>
     </nav>
 
     <script>
       import '../scripts/ui';
-      import '../scripts/motion';
-
     </script>
   </body>
 </html>
 
 <style is:global>
-  .doctolib {
+  .book-fab {
     position: fixed; right: 20px; bottom: 20px; z-index: 90;
     display: inline-flex; align-items: center; gap: 0.7rem; min-height: 52px; padding: 0 1.3rem;
-    border-radius: 999px; background: #107aca; color: #fff; text-decoration: none; font-weight: 500; font-size: 0.95rem;
-    transform: translateY(160%); transition: transform 0.6s var(--ease), background-color 0.3s;
+    border-radius: 999px; background: var(--green-ink); color: #fff; text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    visibility: hidden; transition: background-color 0.3s;
   }
-  .doctolib.is-visible { transform: none; }
-  .doctolib:hover { background: #0b62a6; }
-  .doctolib img { height: 15px; width: auto; }
+  .book-fab.is-visible { visibility: visible; }
+  .book-fab:hover { background: var(--deep); }
+  .book-fab .icon { width: 1.15em; height: 1.15em; }
   .quickbar { display: none; }
   @media (max-width: 900px) {
-    .doctolib { display: none; }
+    .book-fab { display: none; }
     body { padding-bottom: 74px; }
     .quickbar {
       position: fixed; inset: auto 0 0 0; z-index: 95; display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 6px;

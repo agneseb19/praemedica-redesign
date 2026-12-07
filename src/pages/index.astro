@@ -25,8 +25,11 @@ const tac = heroSlider.slides[0];
 
 /* ---------- specializzazioni e corpo 3D ---------- */
 const specs = flips.map((f) => summaryOf(f.href, f.front));
-/* organo del modello 3D (nome della mesh in praemedica-corpo.glb) per ogni specializzazione che ne ha uno */
-const SPOTS: Record<string, { zone: string; mesh: string }> = {
+/* organo del modello 3D (nome della mesh in praemedica-corpo.glb) per ogni specializzazione.
+   Il modello non ha utero né seno: per quelle zone il punto è posato con `at` (coordinate del modello,
+   in metri, x positivo = lato sinistro del paziente); con `skin` il punto va sulla superficie della pelle, davanti. */
+type Spot = { zone: string; mesh: string; at?: [number, number, number?]; skin?: boolean };
+const SPOTS: Record<string, Spot> = {
   '/neurologia-neurochirurgia/': { zone: 'Encefalo', mesh: 'encefalo' },
   '/oculistica/': { zone: 'Occhi', mesh: 'occhio_destro' },
   '/otorinolaringoiatria/': { zone: 'Gola', mesh: 'trachea' },
@@ -40,6 +43,9 @@ const SPOTS: Record<string, { zone: string; mesh: string }> = {
   '/urologia/': { zone: 'Vescica', mesh: 'vescica' },
   '/ortopedia/': { zone: 'Ossa', mesh: 'osso_left_femur' },
   '/reumatologia/': { zone: 'Articolazioni', mesh: 'osso_right_patella' },
+  '/ginecologia/': { zone: 'Utero e ovaie', mesh: '', at: [0, 0.9, 0] },
+  '/senologia/': { zone: 'Seno', mesh: '', at: [-0.085, 1.235], skin: true },
+  '/dermatologia/': { zone: 'Pelle', mesh: 'pelle', at: [-0.09, 0.68], skin: true },
 };
 const spotted = specs.filter((s) => SPOTS[s.href]).map((s) => ({ ...s, ...SPOTS[s.href] }));
 const firstSpot = Math.max(0, spotted.findIndex((s) => s.href === '/cardiologia/'));
@@ -69,15 +75,15 @@ const noText = reviews.reviews.filter((r) => !r.text);
        Foto originale 1080px ingrandita 4x con Real-ESRGAN (4320×2432), nitida anche su schermi 4K.
        Il testo sta a destra, su una sfumatura leggera: a sinistra si vedono intatti logo e accettazione. -->
   <section class="hero" aria-labelledby="hero-t">
-    <figure class="hero__pic" data-parallax="5">
+    <figure class="hero__pic">
       <Picture src={heroPhoto} alt={waitingImg.alt || "La sala d'attesa del centro Praemedica"} formats={['webp']} widths={[1000, 1600, 2400, 3200, 4320]} sizes="100vw" quality={84} loading="eager" fetchpriority="high" />
     </figure>
     <div class="wrap hero__copy">
-      <p class="hero__k" data-reveal>{h(/^CENTRO DIAGNOSTICO/)} {h(/^PRAEMEDICA/)} · Palestrina</p>
-      <h1 id="hero-t" class="hero__t" data-lines>La tecnologia al servizio della tua salute.</h1>
-      <p class="hero__p" data-reveal>Il punto di riferimento per la tua salute: visite specialistiche, alta diagnostica e riabilitazione in un unico centro.</p>
-      <div class="hero__btns" data-reveal>
-        <a class="btn btn--green" href={site.doctolib.href} target="_blank" rel="noopener">Prenota una visita</a>
+      <p class="hero__k">{h(/^CENTRO DIAGNOSTICO/)} {h(/^PRAEMEDICA/)} · Palestrina</p>
+      <h1 id="hero-t" class="hero__t">La tecnologia al servizio della tua salute.</h1>
+      <p class="hero__p">Il punto di riferimento per la tua salute: visite specialistiche, alta diagnostica e riabilitazione in un unico centro.</p>
+      <div class="hero__btns">
+        <a class="btn btn--green" href={site.booking.href} target="_blank" rel="noopener">Prenota una visita</a>
         <a class="btn btn--white" href="#esplora">Esplora le prestazioni</a>
       </div>
     </div>
@@ -100,11 +106,11 @@ const noText = reviews.reviews.filter((r) => !r.text);
   <section class="sec" aria-labelledby="chi-t">
     <header class="wrap sh">
       <span class="sh__n">01</span>
-      <h2 id="chi-t" class="sh__t" data-lines>Chi è Praemedica</h2>
-      <p class="sh__d" data-words>Praemedica è un centro diagnostico polispecialistico a Palestrina. Nasce dall’unione di due realtà di eccellenza nel settore medico e ortopedico, con un’esperienza consolidata e competenze solide. Visite specialistiche, alta diagnostica e riabilitazione, in un unico centro.</p>
+      <h2 id="chi-t" class="sh__t">Chi è Praemedica</h2>
+      <p class="sh__d">Praemedica è un centro diagnostico polispecialistico a Palestrina. Nasce dall’unione di due realtà di eccellenza nel settore medico e ortopedico, con un’esperienza consolidata e competenze solide. Visite specialistiche, alta diagnostica e riabilitazione, in un unico centro.</p>
     </header>
     <ul class="wrap pillars" role="list">
-      <li data-reveal>
+      <li>
         <a class="pillar" href="/specializzazioni/">
           <div class="pillar__pic"><Img src={receptionImg.src} alt={receptionImg.alt} sizes="(min-width: 900px) 33vw, 100vw" widths={[500, 1000]} /></div>
           <h3 class="pillar__t">Visite specialistiche</h3>
@@ -112,7 +118,7 @@ const noText = reviews.reviews.filter((r) => !r.text);
           <span class="more">Le specializzazioni</span>
         </a>
       </li>
-      <li data-reveal>
+      <li>
         <a class="pillar" href="/alta-diagnostica/">
           <div class="pillar__pic"><Img src="wp/2026/09/TAC-scaled.jpg" alt={tac.alt || tac.heading} sizes="(min-width: 900px) 33vw, 100vw" widths={[500, 1000]} /></div>
           <h3 class="pillar__t">Alta diagnostica</h3>
@@ -120,7 +126,7 @@ const noText = reviews.reviews.filter((r) => !r.text);
           <span class="more">Gli esami</span>
         </a>
       </li>
-      <li data-reveal>
+      <li>
         <a class="pillar" href="/fisioterapia/">
           <div class="pillar__pic"><Img src="wp/2025/02/palestra-riabilitativa-praemedica-centro-diagnostico.jpg" alt="Palestra riabilitativa del centro Praemedica" sizes="(min-width: 900px) 33vw, 100vw" widths={[500, 1000]} /></div>
           <h3 class="pillar__t">Riabilitazione</h3>
@@ -135,16 +141,16 @@ const noText = reviews.reviews.filter((r) => !r.text);
   <section class="sec" aria-labelledby="why-t">
     <header class="wrap sh">
       <span class="sh__n">02</span>
-      <h2 id="why-t" class="sh__t" data-lines>Perché scegliere Praemedica</h2>
-      <p class="sh__d" data-reveal>Il paziente è il fulcro della nostra attività: un servizio attento e scrupoloso, con assistenza a 360°.</p>
+      <h2 id="why-t" class="sh__t">Perché scegliere Praemedica</h2>
+      <p class="sh__d">Il paziente è il fulcro della nostra attività: un servizio attento e scrupoloso, con assistenza a 360°.</p>
     </header>
     <ul class="wrap why" role="list">
-      <li data-reveal><Icon name="users-group" /><h3>Specialisti esperti</h3><p>Un team di specialisti dinamici ed esperti, per {specs.length} specializzazioni.</p></li>
-      <li data-reveal><Icon name="device-heart-monitor" /><h3>Tecnologie innovative</h3><p>Apparecchiature di ultima generazione, come la Tac Somatom go.Top 128 strati.</p></li>
-      <li data-reveal><Icon name="clock-hour-4" /><h3>Tempi di attesa ridotti</h3><p>Diagnosi rapide e tempi di risposta brevi, senza lunghe liste d’attesa.</p></li>
-      <li data-reveal><Icon name="receipt-euro" /><h3>Tariffe competitive</h3><p>Una valida alternativa al Servizio Sanitario Nazionale (SSN), con prestazioni di alta qualità.</p></li>
-      <li data-reveal><Icon name="building-hospital" /><h3>Tutto in un unico centro</h3><p>Un approccio multidisciplinare e integrato: visite, esami e riabilitazione.</p></li>
-      <li data-reveal><Icon name="shield-check" /><h3>Convenzioni assicurative</h3><p>Convenzioni con {logos.length} tra assicurazioni e casse sanitarie.</p></li>
+      <li><Icon name="users-group" /><h3>Specialisti esperti</h3><p>Un team di specialisti dinamici ed esperti, per {specs.length} specializzazioni.</p></li>
+      <li><Icon name="device-heart-monitor" /><h3>Tecnologie innovative</h3><p>Apparecchiature di ultima generazione, come la Tac Somatom go.Top 128 strati.</p></li>
+      <li><Icon name="clock-hour-4" /><h3>Tempi di attesa ridotti</h3><p>Diagnosi rapide e tempi di risposta brevi, senza lunghe liste d’attesa.</p></li>
+      <li><Icon name="receipt-euro" /><h3>Tariffe competitive</h3><p>Una valida alternativa al Servizio Sanitario Nazionale (SSN), con prestazioni di alta qualità.</p></li>
+      <li><Icon name="building-hospital" /><h3>Tutto in un unico centro</h3><p>Un approccio multidisciplinare e integrato: visite, esami e riabilitazione.</p></li>
+      <li><Icon name="shield-check" /><h3>Convenzioni assicurative</h3><p>Convenzioni con {logos.length} tra assicurazioni e casse sanitarie.</p></li>
     </ul>
   </section>
 
@@ -152,9 +158,9 @@ const noText = reviews.reviews.filter((r) => !r.text);
   <section class="sec" id="esplora" aria-labelledby="body-t">
     <header class="wrap sh">
       <span class="sh__n">03</span>
-      <h2 id="body-t" class="sh__t" data-lines>{h(/^Specializzazioni/)}</h2>
-      <p class="sh__d" data-reveal>Cerca una visita o uno specialista, scegli dall'elenco oppure tocca un punto del corpo.</p>
-      <div class="find__box" data-search data-reveal>
+      <h2 id="body-t" class="sh__t">{h(/^Specializzazioni/)}</h2>
+      <p class="sh__d">Cerca una visita o uno specialista, scegli dall'elenco oppure tocca un punto del corpo.</p>
+      <div class="find__box" data-search>
         <label class="find__field">
           <Icon name="search" />
           <span class="sr-only">Cerca una visita, un esame o uno specialista</span>
@@ -165,14 +171,14 @@ const noText = reviews.reviews.filter((r) => !r.text);
       </div>
     </header>
     <div class="wrap body__grid">
-      <ul class="body__list" role="list" data-reveal>
+      <ul class="body__list" role="list">
         {specs.map((s) => {
           const k = spotted.findIndex((x) => x.href === s.href);
           return <li><a href={s.href} data-spot-link={k >= 0 ? k : undefined}>{s.label}</a></li>;
         })}
       </ul>
 
-      <div class="body__stage" data-body data-body-first={firstSpot} data-spots={JSON.stringify(spotted.map((s) => s.mesh))}>
+      <div class="body__stage" data-body data-body-first={firstSpot} data-spots={JSON.stringify(spotted.map(({ mesh, at, skin }) => ({ mesh, at, skin })))}>
         <canvas class="body__canvas" aria-hidden="true"></canvas>
         <div class="body__spots">
           {spotted.map((s, i) => (
@@ -196,7 +202,7 @@ const noText = reviews.reviews.filter((r) => !r.text);
             )}
             {s.doctors.length > 0 && <p class="pane__docs">{s.doctors.join(', ')}</p>}
             <div class="pane__act">
-              <a class="btn btn--green" href={site.doctolib.href} target="_blank" rel="noopener">Prenota</a>
+              <a class="btn btn--green" href={site.booking.href} target="_blank" rel="noopener">Prenota</a>
               <a class="more" href={s.href}>Scopri di più</a>
             </div>
           </article>
@@ -209,8 +215,8 @@ const noText = reviews.reviews.filter((r) => !r.text);
   <section class="sec sec--top" aria-labelledby="diag-t">
     <header class="wrap sh">
       <span class="sh__n">04</span>
-      <h2 id="diag-t" class="sh__t" data-lines>Alta diagnostica</h2>
-      <div class="sh__d" data-reveal>
+      <h2 id="diag-t" class="sh__t">Alta diagnostica</h2>
+      <div class="sh__d">
         <p>{h(/^Alta Diagnostica/)} TAC, mammografia 3D, radiografie, ortopanoramica e MOC con tecnologie di ultima generazione, tempi di attesa ridotti e tariffe competitive.</p>
         <a class="more" href="/alta-diagnostica/">Tutti gli esami</a>
       </div>
@@ -222,8 +228,8 @@ const noText = reviews.reviews.filter((r) => !r.text);
   <section class="sec" aria-labelledby="team-t">
     <header class="wrap sh">
       <span class="sh__n">05</span>
-      <h2 id="team-t" class="sh__t" data-lines>I nostri specialisti</h2>
-      <div class="sh__d" data-reveal>
+      <h2 id="team-t" class="sh__t">I nostri specialisti</h2>
+      <div class="sh__d">
         <p>I {docs.length} medici e professionisti del centro, dalla cardiologia alla fisioterapia.</p>
         <a class="more" href="/medici/">Tutti i medici</a>
       </div>
@@ -249,8 +255,8 @@ const noText = reviews.reviews.filter((r) => !r.text);
   <section class="sec" aria-labelledby="reha-t">
     <header class="wrap sh">
       <span class="sh__n">06</span>
-      <h2 id="reha-t" class="sh__t" data-lines>Riabilitazione</h2>
-      <p class="sh__d" data-reveal>Fisioterapia e palestra riabilitativa: percorsi personalizzati per il recupero della mobilità, con specialisti esperti e tecnologie moderne.</p>
+      <h2 id="reha-t" class="sh__t">Riabilitazione</h2>
+      <p class="sh__d">Fisioterapia e palestra riabilitativa: percorsi personalizzati per il recupero della mobilità, con specialisti esperti e tecnologie moderne.</p>
     </header>
     <div class="wrap reha" data-switch>
       <div class="reha__list">
@@ -282,8 +288,8 @@ const noText = reviews.reviews.filter((r) => !r.text);
   <section class="sec" aria-labelledby="voci-t">
     <header class="wrap sh">
       <span class="sh__n">07</span>
-      <h2 id="voci-t" class="sh__t" data-lines>{h(/Dicono di Noi/)}</h2>
-      <div class="score" data-reveal>
+      <h2 id="voci-t" class="sh__t">{h(/Dicono di Noi/)}</h2>
+      <div class="score">
         <p class="score__big">{reviews.label}</p>
         <p class="score__meta"><span class="stars" aria-label="5 stelle su 5">{Array.from({ length: 5 }, () => <Icon name="star-filled" />)}</span> {reviews.count} su <Icon name="brand-google" label="Google" /></p>
       </div>
@@ -308,15 +314,13 @@ const noText = reviews.reviews.filter((r) => !r.text);
   <section class="sec sec--short" aria-labelledby="conv-t">
     <header class="wrap sh">
       <span class="sh__n">08</span>
-      <h2 id="conv-t" class="sh__t" data-lines>Convenzioni Assicurative</h2>
-      <div class="sh__d" data-reveal><p>Praemedica è convenzionata con le principali assicurazioni e casse sanitarie.</p><a class="more" href="/convenzioni/">Tutte le convenzioni</a></div>
+      <h2 id="conv-t" class="sh__t">Convenzioni Assicurative</h2>
+      <div class="sh__d"><p>Praemedica è convenzionata con le principali assicurazioni e casse sanitarie.</p><a class="more" href="/convenzioni/">Tutte le convenzioni</a></div>
     </header>
     <div class="wrap">
-      <div class="conv__track" data-reveal>
-        <ul class="conv__logos" role="list" data-marquee>
-          {logos.map((l) => <li><a href={l.href} target="_blank" rel="noopener"><Img src={l.src} alt={l.alt || 'UniSalute'} sizes="140px" widths={[140, 280]} /></a></li>)}
-        </ul>
-      </div>
+      <ul class="conv__logos" role="list">
+        {logos.map((l) => <li><a href={l.href} target="_blank" rel="noopener"><Img src={l.src} alt={l.alt || 'UniSalute'} sizes="140px" widths={[140, 280]} /></a></li>)}
+      </ul>
     </div>
   </section>
 
@@ -407,13 +411,12 @@ const noText = reviews.reviews.filter((r) => !r.text);
   .body__stage:global(.is-ready) .body__spots { opacity: 1; }
   .spot { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; border-radius: 50%; background: none; pointer-events: auto; cursor: pointer; transition: opacity 0.3s; }
   .spot::before { content: ''; position: absolute; inset: 15px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 5px rgb(56 124 145 / 0.16); transition: background-color 0.3s, transform 0.3s var(--ease); }
-  .spot::after { content: ''; position: absolute; inset: 7px; border-radius: 50%; border: 1px solid rgb(56 124 145 / 0.4); animation: ping 2.4s var(--ease) infinite; }
+  .spot::after { content: ''; position: absolute; inset: 7px; border-radius: 50%; border: 1px solid rgb(56 124 145 / 0.4); }
   .spot:global(.is-on)::before, .spot:hover::before { background: var(--green); transform: scale(1.2); box-shadow: 0 0 0 6px rgb(41 146 52 / 0.18); }
   .spot:global(.is-on)::after { border-color: rgb(41 146 52 / 0.55); }
   .spot:global(.is-back) { opacity: 0.15; pointer-events: none; }
   .spot__tag { position: absolute; left: 40px; top: 50%; translate: 0 -50%; padding: 0.25rem 0.65rem; border-radius: 999px; background: #fff; color: var(--deep); font-size: 0.78rem; font-weight: 500; white-space: nowrap; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
   .spot:hover .spot__tag, .spot:global(.is-on) .spot__tag, .spot:focus-visible .spot__tag { opacity: 1; }
-  @keyframes ping { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
   .body__hint { position: absolute; left: 1.2rem; bottom: 1.1rem; display: flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; color: var(--muted); }
   .body__hint :global(.icon) { width: 1rem; height: 1rem; }
   .body__credit { position: absolute; right: 1rem; bottom: 0.8rem; max-width: 19rem; font-size: 0.66rem; line-height: 1.4; text-align: right; color: var(--muted); }
@@ -422,8 +425,6 @@ const noText = reviews.reviews.filter((r) => !r.text);
   .body__panel { display: grid; }
   .pane { grid-area: 1 / 1; display: grid; gap: 0.9rem; align-content: start; }
   .pane[hidden] { display: none; }
-  .pane:global(.is-on) { animation: paneIn 0.6s var(--ease); }
-  @keyframes paneIn { from { opacity: 0; transform: translateY(12px); } }
   .pane__k { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
   .pane__t { font-size: clamp(1.5rem, 1.1rem + 1vw, 2.1rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; color: var(--deep); }
   .pane__p { color: var(--ink-2); font-size: 0.92rem; }
@@ -491,10 +492,7 @@ const noText = reviews.reviews.filter((r) => !r.text);
   .voci__note a { color: inherit; }
 
   /* ================= 07 · CONVENZIONI ================= */
-  .conv__track { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  :global(html.reduced) .conv__track { mask-image: none; -webkit-mask-image: none; }
   .conv__logos { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.4rem 3rem; }
-  .conv__logos:global(.is-marquee) { padding-right: 3rem; }
   .conv__logos a { display: block; height: 56px; }
   .conv__logos :global(picture), .conv__logos :global(img) { height: 100%; width: auto; transition: transform 0.4s var(--ease); }
   .conv__logos a:hover :global(img) { transform: scale(1.06); }

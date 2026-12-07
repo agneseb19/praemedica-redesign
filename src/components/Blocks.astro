@@ -35,7 +35,7 @@ const tall = (src: string) => { const m = getImage(src); return m ? m.height > m
         {g.items.map((im) => {
           const pic = <Img src={im.src} alt={im.alt} sizes={g.items.length > 1 ? '(min-width: 1024px) 440px, 46vw' : '(min-width: 1024px) 880px, 92vw'} />;
           return (
-            <figure class:list={['pic pics__i', { 'pics__i--tall': tall(im.src) }]} data-img>
+            <figure class:list={['pic pics__i', { 'pics__i--tall': tall(im.src) }]}>
               {im.href ? <a href={im.href} target="_blank" rel="noopener" aria-label={`Apri l'immagine: ${im.alt}`}>{pic}</a> : pic}
             </figure>
           );
@@ -46,16 +46,16 @@ const tall = (src: string) => { const m = getImage(src); return m ? m.height > m
   const b = g.block as any;
   switch (b.type) {
     case 'text':
-      return <div class="prose blk" data-reveal set:html={b.html} />;
+      return <div class="prose blk" set:html={b.html} />;
     case 'heading':
-      return b.level <= 3 ? <h3 class="blk-h" data-reveal set:html={b.html} /> : <h4 class="blk-h blk-h--4" data-reveal set:html={b.html} />;
+      return b.level <= 3 ? <h3 class="blk-h" set:html={b.html} /> : <h4 class="blk-h blk-h--4" set:html={b.html} />;
     case 'headline':
-      return <h3 class="blk-h" data-reveal>{b.text}</h3>;
+      return <h3 class="blk-h">{b.text}</h3>;
     case 'list':
       return (
         <ul class="pills svc" role="list">
           {b.items.map((it: any) => (
-            <li data-reveal>
+            <li>
               {it.href ? <a href={it.href}><Icon name="arrow-up-right" />{it.text}</a> : <span><Icon name="check" />{it.text}</span>}
             </li>
           ))}
@@ -63,23 +63,23 @@ const tall = (src: string) => { const m = getImage(src); return m ? m.height > m
       );
     case 'iconbox':
       return (
-        <div class="note" data-reveal>
+        <div class="note">
           <h3 class="note__t">{b.title}</h3>
           {b.html && <div class="prose" set:html={b.html} />}
         </div>
       );
     case 'social':
-      return <p class="blk-links" data-reveal>{b.items.map((it: any) => <a class="more" href={it.href} target="_blank" rel="noopener">{it.label} <Icon name="arrow-up-right" /></a>)}</p>;
+      return <p class="blk-links">{b.items.map((it: any) => <a class="more" href={it.href} target="_blank" rel="noopener">{it.label} <Icon name="arrow-up-right" /></a>)}</p>;
     case 'button':
       if (b.href?.startsWith('tel:')) {
         return (
-          <div class="book" data-reveal>
-            <a class="btn btn--green" href={site.doctolib.href} target="_blank" rel="noopener">Prenota online</a>
+          <div class="book">
+            <a class="btn btn--green" href={site.booking.href} target="_blank" rel="noopener">Prenota online</a>
             <a class="btn btn--line" href={b.href}><Icon name="phone" /> {b.text}</a>
           </div>
         );
       }
-      return <p class="blk-links" data-reveal><a class="more" href={b.href}>{b.text} <Icon name="arrow-right" /></a></p>;
+      return <p class="blk-links"><a class="more" href={b.href}>{b.text} <Icon name="arrow-right" /></a></p>;
     default:
       return null;
   }

@@ -45,9 +45,6 @@ html[data-text='xl'] { font-size: 125%; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + 20px); }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: clip; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: var(--font); font-size: var(--t-body); line-height: 1.65; font-weight: 400;
@@ -154,17 +151,6 @@ a:hover .pic--hover img, .pic--hover:hover img { transform: scale(1.04); }
 .field textarea { min-height: 110px; resize: vertical; }
 .field input:focus, .field textarea:focus { outline: 0; border-bottom-color: var(--ink); }
 
-/* animazioni: stati iniziali solo con JS e senza reduced motion */
-html.js:not(.reduced) [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(24px); }
-html.js:not(.reduced) [data-img]:not(.is-in) { clip-path: inset(0 0 100% 0 round var(--r)); }
-html.js:not(.reduced) [data-img]:not(.is-in) img { transform: scale(1.12); }
-html.js:not(.reduced) [data-lines] { visibility: hidden; }
-.line-mask { overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-}
-
 /* =========================================================
    Schema comune alle pagine (come la home)
    intestazione centrata: numero tra due trattini, titolo, frase
@@ -193,76 +179,10 @@ html.js:not(.reduced) [data-lines] { visibility: hidden; }
 .sec--top { padding-bottom: 0; display: flow-root; }
 .sec--top .sh { margin-bottom: 0; padding-bottom: clamp(2rem, 3vw, 3rem); }
 
-/* ================= MOVIMENTO =================
-   Calmo e leggibile: piccoli sollevamenti, riflessi, linee che si disegnano.
-   Tutto si spegne con prefers-reduced-motion (html.reduced). */
+/* hover leggero sulle foto cliccabili */
+.doc__pic img, .tile__fig img { transition: transform 0.9s var(--ease); }
+.doc a:hover .doc__pic img { transform: scale(1.04); }
 
-/* pulsanti: si sollevano, l'icona si muove, sul verde passa un riflesso di luce */
-.btn { transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -16px rgb(18 60 80 / 0.5); }
-.btn:active { transform: translateY(0) scale(0.98); box-shadow: none; }
-.btn .icon { transition: transform 0.4s var(--ease); }
-.btn:hover .icon { transform: scale(1.15) rotate(-8deg); }
-.btn.btn--green { background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%); background-size: 250% 100%; background-position: 140% 0; background-repeat: no-repeat; transition: background-color 0.3s, background-position 0.9s var(--ease), color 0.3s, border-color 0.3s, transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
-.btn.btn--green:hover { background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%); background-position: -40% 0; }
-.more .icon, a .icon-arrow { transition: transform 0.35s var(--ease); }
-.more:hover .icon { transform: translateX(4px); }
-
-/* titoli di sezione: le lineette accanto al numero si disegnano */
-.motion .sh__n::before, .motion .sh__n::after { transform: scaleX(0); transition: transform 1s var(--ease) 0.15s; }
-.motion .sh__n::before { transform-origin: right; }
-.motion .sh__n::after { transform-origin: left; }
-.motion .sh.is-in .sh__n::before, .motion .sh.is-in .sh__n::after { transform: scaleX(1); }
-
-/* barra di avanzamento della pagina */
-.scroll-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 3px; background: linear-gradient(90deg, var(--green), #8fd69a); transform: scaleX(0); transform-origin: left; pointer-events: none; }
-
-/* le foto possono muoversi dentro il loro riquadro */
-[data-img] picture { display: block; }
-
-/* loghi in scorrimento continuo */
-.is-marquee { flex-wrap: nowrap !important; justify-content: flex-start !important; width: max-content; animation: marquee 38s linear infinite; }
-.is-marquee:hover { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
-/* schede e foto cliccabili: si sollevano e la foto si avvicina */
-.pic--hover img, .doc__pic img, .tile__fig img { transition: transform 0.9s var(--ease); }
-a:hover > .pic--hover img, .doc a:hover .doc__pic img { transform: scale(1.06); }
-
-html.reduced .btn:hover, html.reduced .btn:active, html.reduced .btn:hover .icon { transform: none; box-shadow: none; }
-html.reduced .is-marquee { animation: none; }
-html.reduced .scroll-bar { display: none; }
-
-/* ================= SCENE 3D LEGATE ALLO SCROLL (TAC, MOC) ================= */
-.scene { background: var(--deep); color: #fff; }
-.scene__pin { display: flex; align-items: center; min-height: 100svh; padding-block: clamp(3rem, 6vw, 5rem); }
-.scene__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
-.scene__txt { display: grid; gap: 1.2rem; }
-.scene__n { font-size: 0.85rem; color: #8fd69a; font-variant-numeric: tabular-nums; }
-.scene__t { font-size: var(--t-h2); font-weight: 500; line-height: 1.05; letter-spacing: -0.045em; color: #fff; }
-.scene__steps { list-style: none; display: grid; gap: 0.6rem; margin-top: 0.6rem; }
-.scene__steps li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 1rem; align-items: start; padding: 1rem 1.1rem; border-radius: 18px; opacity: 0.45; transition: opacity 0.5s, background-color 0.5s; }
-.scene__steps li > span { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.25); font-weight: 600; transition: background-color 0.5s, color 0.5s, border-color 0.5s; }
-.scene__steps strong { display: block; margin-bottom: 0.2rem; font-size: 1.12rem; font-weight: 500; }
-.scene__steps p { font-size: 0.98rem; line-height: 1.5; color: rgb(255 255 255 / 0.78); }
-.scene__steps li.is-on { opacity: 1; background: rgb(255 255 255 / 0.07); }
-.scene__steps li.is-on > span { background: #8fd69a; border-color: #8fd69a; color: var(--deep); }
-.scene__count { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 0.4rem; }
-.scene__count strong { font-size: clamp(2.6rem, 1.8rem + 2.6vw, 4rem); font-weight: 500; letter-spacing: -0.05em; color: #8fd69a; font-variant-numeric: tabular-nums; }
-.scene__count span { color: rgb(255 255 255 / 0.7); }
-.scene__note { font-size: 0.95rem; color: rgb(255 255 255 / 0.7); }
-.scene__stage { position: relative; height: min(72svh, 640px); border-radius: var(--r); background: radial-gradient(60% 60% at 50% 50%, rgb(77 215 255 / 0.12), transparent 70%); }
-.scene__stage canvas { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.8s; mask-image: radial-gradient(75% 70% at 50% 50%, #000 62%, transparent 100%); -webkit-mask-image: radial-gradient(75% 70% at 50% 50%, #000 62%, transparent 100%); }
-.scene__stage.is-ready canvas { opacity: 1; }
-/* senza 3D (movimento ridotto o niente WebGL): i passi sono tutti visibili e lo spazio del modello sparisce */
-.scene.is-static .scene__steps li { opacity: 1; }
-.scene.is-static .scene__stage, .scene.is-static .scene__count { display: none; }
-.scene.is-static .scene__grid { grid-template-columns: minmax(0, 1fr); max-width: 48rem; }
-.scene.is-static .scene__pin { min-height: 0; }
-@media (max-width: 900px) {
-  .scene__grid { grid-template-columns: 1fr; gap: 1rem; }
-  .scene__pin { align-items: flex-start; padding-block: 2rem; }
-  .scene__stage { order: -1; height: 38svh; }
-  .scene__steps li { padding: 0.7rem 0.8rem; }
-  .scene__steps li:not(.is-on) p { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

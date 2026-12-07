@@ -14,7 +14,7 @@ const { items, filterKey, variant = 'index' } = Astro.props;
 {variant === 'photos' ? (
   <ul class="ph" role="list">
     {items.map((it) => (
-      <li data-reveal>
+      <li>
         <a class="ph__c" href={it.href}>
           <span class="pic pic--hover ph__img">{it.img && <Img src={it.img} alt={it.alt ?? ''} sizes="(min-width: 1024px) 330px, 46vw" widths={[360, 700]} />}</span>
           <span class="ph__n">{it.label}</span>

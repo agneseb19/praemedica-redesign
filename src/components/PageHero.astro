@@ -26,7 +26,7 @@ const m = media(variant === 'photo' ? '100vw' : '(min-width: 900px) 50vw, 100vw'
 ---
 <section class:list={['ph', `ph--${variant}`]}>
   {variant === 'photo' && (
-    <div class="ph__bg" data-parallax="5">
+    <div class="ph__bg">
       {m.kind === 'img' ? <Img src={img!} alt={alt} loading="eager" fetchpriority="high" sizes="100vw" widths={[960, 1600, 2200]} />
         : <Picture src={pic ?? heroPhoto} alt={alt || "Una dottoressa spiega l'esame a una paziente"} formats={['webp']} widths={[960, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />}
     </div>
@@ -37,24 +37,24 @@ const m = media(variant === 'photo' ? '100vw' : '(min-width: 900px) 50vw, 100vw'
         {crumbs.map((c, i) => (<>{i > 0 && <span aria-hidden="true">/</span>}{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</>))}
       </nav>
       {eyebrow && <p class="ph__eye">{eyebrow}</p>}
-      <h1 class="ph__t" data-lines set:html={title} />
-      {lead && <p class="ph__lead" data-reveal set:html={lead} />}
+      <h1 class="ph__t" set:html={title} />
+      {lead && <p class="ph__lead" set:html={lead} />}
       {book && (
-        <div class="ph__act" data-reveal>
-          <a class="btn btn--green" href={site.doctolib.href} target="_blank" rel="noopener">Prenota una visita</a>
+        <div class="ph__act">
+          <a class="btn btn--green" href={site.booking.href} target="_blank" rel="noopener">Prenota una visita</a>
           <a class:list={['btn', variant === 'photo' || variant === 'dark' ? 'btn--white' : 'btn--line']} href={site.phone.href}><Icon name="phone" /> {site.phone.label}</a>
         </div>
       )}
       <slot name="extra" />
     </div>
     {(variant === 'split' || variant === 'dark') && (
-      <figure class="ph__media" data-img>
+      <figure class="ph__media">
         {m.kind === 'img' ? <Img src={img!} alt={alt} loading="eager" fetchpriority="high" sizes={m.sizes} widths={[700, 1100, 1600]} />
           : <Picture src={pic ?? heroPhoto} alt={alt} formats={['webp']} widths={[700, 1100, 1600]} sizes={m.sizes} loading="eager" fetchpriority="high" />}
       </figure>
     )}
   </div>
-  {variant === 'center' && <div class="wrap ph__strip" data-reveal><slot name="strip" /></div>}
+  {variant === 'center' && <div class="wrap ph__strip"><slot name="strip" /></div>}
 </section>
 <slot />
 

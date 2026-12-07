@@ -60,8 +60,6 @@ const team = a.sections.filter((s) => s.kind === 'team');
 const reading = a.sections.filter((s) => s.kind === 'default');
 const topics = [{ title: 'In breve' }, ...reading.map((r) => ({ title: r.titleHtml || 'Approfondimento' }))];
 const others = otherExams(href);
-const isMoc = page.slug === 'densitometria-ossea';
-const mocN = services.length + team.length + 1;
 
 /* ---------- specializzazioni: apertura comune in 3 varianti, contenuto in 5 impaginazioni a rotazione ---------- */
 const specIdx = specializzazioniMenu.findIndex((x) => x.href === href);
@@ -124,29 +122,8 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
         </section>
       ))}
 
-      {isMoc && (
-        <section class="scene" data-scene="moc" aria-labelledby="moc-t">
-          <div class="scene__pin" data-scene-pin>
-            <div class="wrap scene__grid">
-              <div class="scene__txt">
-                <span class="scene__n">{pad(mocN)}</span>
-                <h2 id="moc-t" class="scene__t">Cosa misura la MOC</h2>
-                <ol class="scene__steps" role="list">
-                  <li data-step><span>1</span><div><strong>Colonna lombare</strong><p>Sdraiato sulla schiena, con le ginocchia leggermente flesse.</p></div></li>
-                  <li data-step><span>2</span><div><strong>Anca e femore</strong><p>Gambe distese e piedi ruotati leggermente verso l’interno.</p></div></li>
-                  <li data-step><span>3</span><div><strong>Polso e avambraccio</strong><p>Il braccio disteso sul lettino, con il polso rivolto verso l’alto.</p></div></li>
-                </ol>
-                <p class="scene__note">Sono le aree più esposte alle fratture da osteoporosi.</p>
-              </div>
-              <div class="scene__stage" data-scene-stage aria-hidden="true"><canvas></canvas></div>
-            </div>
-          </div>
-        </section>
-      )}
-      {isMoc && <script>import '../scripts/scenes3d';</script>}
-
       <section class="sec" aria-labelledby="sapere-t">
-        <SectionHead n={pad(services.length + team.length + (isMoc ? 2 : 1))} id="sapere-t" title="Da sapere" desc="Le informazioni sull'esame, divise per argomento. Scegli quello che ti interessa." />
+        <SectionHead n={pad(services.length + team.length + 1)} id="sapere-t" title="Da sapere" desc="Le informazioni sull'esame, divise per argomento. Scegli quello che ti interessa." />
         <div class="wrap ds" data-switch data-switch-click>
           <ol class="ds__nav" role="list" aria-label="Argomenti">
             {topics.map((tp, i) => (
@@ -189,9 +166,7 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
               if (!pane) return;
               const top = pane.getBoundingClientRect().top;
               if (top < 80 || top > innerHeight * 0.6) {
-                const y = top + scrollY - 100;
-                const lenis = (window as any).__lenis;
-                lenis ? lenis.scrollTo(y) : scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+                scrollTo({ top: top + scrollY - 100 });
               }
             }));
           });
@@ -199,10 +174,10 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
       </section>
 
       <section class="sec" aria-labelledby="rel-title">
-        <SectionHead n={pad(services.length + team.length + (isMoc ? 3 : 2))} id="rel-title" title="Altri esami" desc="Gli altri esami di alta diagnostica del centro." />
+        <SectionHead n={pad(services.length + team.length + 2)} id="rel-title" title="Altri esami" desc="Gli altri esami di alta diagnostica del centro." />
         <div class="wrap">
           <div class="rel-exams"><SpecList items={others} variant="photos" /></div>
-          <p class="rel__all" data-reveal><a class="btn btn--line" href="/alta-diagnostica/">Tutta l'alta diagnostica</a></p>
+          <p class="rel__all"><a class="btn btn--line" href="/alta-diagnostica/">Tutta l'alta diagnostica</a></p>
         </div>
       </section>
     </>
@@ -234,7 +209,7 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
         <SectionHead id="rel-title" title="Altre specializzazioni" desc="Scopri le altre aree specialistiche del centro." />
         <div class="wrap">
           <SpecList items={related} variant="photos" />
-          <p class="rel__all" data-reveal><a class="btn btn--line" href="/specializzazioni/">Tutte le specializzazioni</a></p>
+          <p class="rel__all"><a class="btn btn--line" href="/specializzazioni/">Tutte le specializzazioni</a></p>
         </div>
       </section>
     </>
@@ -251,8 +226,8 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
         <section class="sec" aria-labelledby="in-breve">
           <SectionHead n="01" id="in-breve" title="In breve" desc={introLead} />
           <div class="wrap post-in">
-            {introMore && <div class="prose" data-reveal set:html={introMore} />}
-            {hero2 && <figure class="post-in__pic" data-img><Img src={hero2.src} alt={hero2.alt} sizes="(min-width: 900px) 34vw, 92vw" widths={[500, 900]} /></figure>}
+            {introMore && <div class="prose" set:html={introMore} />}
+            {hero2 && <figure class="post-in__pic"><Img src={hero2.src} alt={hero2.alt} sizes="(min-width: 900px) 34vw, 92vw" widths={[500, 900]} /></figure>}
           </div>
         </section>
       )}
@@ -274,7 +249,7 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
         <SectionHead n={pad(n + 1)} id="rel-title" title="Altre specializzazioni" desc="Scopri le altre aree specialistiche del centro." />
         <div class="wrap">
           <SpecList items={related} variant="photos" />
-          <p class="rel__all" data-reveal><a class="btn btn--line" href="/specializzazioni/">Tutte le specializzazioni</a></p>
+          <p class="rel__all"><a class="btn btn--line" href="/specializzazioni/">Tutte le specializzazioni</a></p>
         </div>
       </section>
     </>
@@ -319,8 +294,7 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
   .ds__btn.is-on :global(.icon) { opacity: 1; transform: none; }
 
   .ds__pane { display: none; padding: clamp(1.6rem, 3vw, 2.8rem); background: #fff; border: 1px solid var(--azure); border-radius: var(--r); }
-  .ds__pane.is-on { display: block; animation: ds-in 0.5s var(--ease); }
-  @keyframes ds-in { from { opacity: 0; transform: translateY(10px); } }
+  .ds__pane.is-on { display: block; }
   .ds__k { font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--green); }
   .ds__h { margin-top: 0.4rem; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; color: var(--deep); }
   .ds__lead { margin-top: 1.2rem; font-size: 1.15rem; line-height: 1.6; color: var(--deep); }
@@ -338,6 +312,5 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
     .ds__nav { position: static; }
   }
   @media (max-width: 640px) { .ds__row--pic { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .ds__pane.is-on { animation: none; } }
   @media (max-width: 640px) { .dfacts { grid-template-columns: 1fr; } }
 </style>

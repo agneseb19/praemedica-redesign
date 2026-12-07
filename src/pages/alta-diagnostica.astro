@@ -27,7 +27,7 @@ const tac = heroSlider.slides[0];
 
   <section class="sec" aria-labelledby="intro-t">
     <SectionHead n="01" id="intro-t" title="Esami diagnostici di alta qualità" desc="Tecnologie avanzate e di ultima generazione, per risultati precisi e tempestivi." />
-    <div class="col"><div class="prose" data-reveal set:html={diagText.html} /></div>
+    <div class="col"><div class="prose" set:html={diagText.html} /></div>
   </section>
 
   <!-- 02: mosaico degli esami, la TAC in grande -->
@@ -35,7 +35,7 @@ const tac = heroSlider.slides[0];
     <SectionHead n="02" id="esami-t" title="Gli esami" desc="Scegli l'esame per conoscere come funziona, quando è indicato e come prenotarlo." />
     <ul class="wrap bento" role="list">
       {machines.map((m, i) => (
-        <li class:list={['tile', { 'tile--wide': i === 0 }]} data-reveal>
+        <li class:list={['tile', { 'tile--wide': i === 0 }]}>
           <a href={m.href}>
             <span class:list={['tile__fig', { 'tile__fig--cut': m.href === '/densitometria-ossea/' }]}><Picture src={m.img} alt={m.alt} formats={['webp']} widths={[500, 900, Math.min(1400, m.img.width)]} sizes={i === 0 ? '(min-width: 900px) 40vw, 92vw' : '(min-width: 900px) 28vw, 92vw'} /></span>
             <span class="tile__body">

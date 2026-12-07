@@ -49,21 +49,21 @@ const benefitIcons = ['zoom-in', 'stack-2', 'mood-smile'];
   <section class="mh">
     <div class="wrap mh__grid">
       <div class="mh__media">
-        <figure class="mh__pic" data-img>
+        <figure class="mh__pic">
           <Picture src={womanPhoto} alt="Una donna sorridente all'aperto" formats={['webp']} widths={[600, 900, 1300]} sizes="(min-width: 900px) 42vw, 92vw" loading="eager" fetchpriority="high" />
         </figure>
-        <p class="mh__badge" data-reveal><Icon name="calendar-heart" /><span><strong>Dai 40 anni</strong> ogni anno, per la prevenzione</span></p>
+        <p class="mh__badge"><Icon name="calendar-heart" /><span><strong>Dai 40 anni</strong> ogni anno, per la prevenzione</span></p>
       </div>
       <div class="mh__in">
         <nav class="mh__crumbs" aria-label="Percorso"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/alta-diagnostica/">Alta Diagnostica</a><span aria-hidden="true">/</span><span aria-current="page">{stripTags(page.title)}</span></nav>
         <p class="mh__eye">Prevenzione del tumore al seno</p>
-        <h1 class="mh__t" data-lines set:html={h1} />
-        {longTitle && <p class="mh__sub" data-reveal set:html={a.titleHtml} />}
-        <div class="mh__act" data-reveal>
-          <a class="btn btn--green" href={site.doctolib.href} target="_blank" rel="noopener">Prenota la mammografia</a>
+        <h1 class="mh__t" set:html={h1} />
+        {longTitle && <p class="mh__sub" set:html={a.titleHtml} />}
+        <div class="mh__act">
+          <a class="btn btn--green" href={site.booking.href} target="_blank" rel="noopener">Prenota la mammografia</a>
           <a class="btn btn--line" href={site.phone.href}><Icon name="phone" /> {site.phone.label}</a>
         </div>
-        <p class="mh__unit" data-reveal><Icon name="ribbon-health" /> Con i senologi della Breast Unit dell'Azienda Ospedaliera San Camillo Forlanini</p>
+        <p class="mh__unit"><Icon name="ribbon-health" /> Con i senologi della Breast Unit dell'Azienda Ospedaliera San Camillo Forlanini</p>
       </div>
     </div>
   </section>
@@ -73,11 +73,11 @@ const benefitIcons = ['zoom-in', 'stack-2', 'mood-smile'];
     <SectionHead n="01" id="quando-t" title={hQuando} desc="La prevenzione cambia con l'età: ecco quando è consigliata." />
     <div class="wrap">
       <ol class="age" role="list">
-        <li class="age__i" data-reveal><span class="age__k">Prima dei 40 anni</span><span class="age__v">Se a rischio</span><span class="age__d">In caso di familiarità, mutazioni BRCA1/BRCA2 o seno denso</span></li>
-        <li class="age__i age__i--on" data-reveal><span class="age__k">Tra i 40 e i 50 anni</span><span class="age__v">Ogni anno</span><span class="age__d">Screening annuale</span></li>
-        <li class="age__i" data-reveal><span class="age__k">Dopo i 50 anni</span><span class="age__v">Ogni 1-2 anni</span><span class="age__d">Secondo le indicazioni del medico</span></li>
+        <li class="age__i"><span class="age__k">Prima dei 40 anni</span><span class="age__v">Se a rischio</span><span class="age__d">In caso di familiarità, mutazioni BRCA1/BRCA2 o seno denso</span></li>
+        <li class="age__i age__i--on"><span class="age__k">Tra i 40 e i 50 anni</span><span class="age__v">Ogni anno</span><span class="age__d">Screening annuale</span></li>
+        <li class="age__i"><span class="age__k">Dopo i 50 anni</span><span class="age__v">Ogni 1-2 anni</span><span class="age__d">Secondo le indicazioni del medico</span></li>
       </ol>
-      <p class="age__tip" data-reveal><Icon name="calendar-event" /> <span>Il momento migliore è <strong>dopo il ciclo mestruale</strong>, quando il seno è meno sensibile.</span></p>
+      <p class="age__tip"><Icon name="calendar-event" /> <span>Il momento migliore è <strong>dopo il ciclo mestruale</strong>, quando il seno è meno sensibile.</span></p>
       <details class="rd">
         <summary><span>Leggi di più</span> <Icon name="chevron-down" /></summary>
         <div class="rd__body prose">
@@ -93,10 +93,10 @@ const benefitIcons = ['zoom-in', 'stack-2', 'mood-smile'];
     <SectionHead n="02" id="cose-t" title={hCose} />
     <div class="wrap what">
       <div class="what__pics">
-        <figure class="what__a" data-img><Img src={imgMachine.src} alt={imgMachine.alt} sizes="(min-width: 900px) 30vw, 70vw" widths={[500, 900]} /></figure>
-        <figure class="what__b" data-img><Img src={imgScreen.src} alt={imgScreen.alt} sizes="(min-width: 900px) 18vw, 40vw" widths={[360, 600]} /></figure>
+        <figure class="what__a"><Img src={imgMachine.src} alt={imgMachine.alt} sizes="(min-width: 900px) 30vw, 70vw" widths={[500, 900]} /></figure>
+        <figure class="what__b"><Img src={imgScreen.src} alt={imgScreen.alt} sizes="(min-width: 900px) 18vw, 40vw" widths={[360, 600]} /></figure>
       </div>
-      <div class="what__txt prose" data-reveal>
+      <div class="what__txt prose">
         <div set:html={tCose} />
         <h3 class="what__h" set:html={hCome} />
         <div set:html={comeBefore} />
@@ -104,12 +104,12 @@ const benefitIcons = ['zoom-in', 'stack-2', 'mood-smile'];
     </div>
     <ul class="wrap gain" role="list">
       {comeItems.map((li, i) => (
-        <li class="gain__i" data-reveal><span class="gain__ic"><Icon name={benefitIcons[i] ?? 'check'} /></span><p set:html={li} /></li>
+        <li class="gain__i"><span class="gain__ic"><Icon name={benefitIcons[i] ?? 'check'} /></span><p set:html={li} /></li>
       ))}
     </ul>
     <div class="wrap cmp-wrap">
-      <h3 class="cmp__t" data-reveal set:html={hDiff} />
-      <div class="cmp" data-reveal>
+      <h3 class="cmp__t" set:html={hDiff} />
+      <div class="cmp">
         <table>
           <caption class="sr-only">{imgTable?.alt ?? stripTags(hDiff)}</caption>
           <thead><tr>{table.head.map((h, i) => <th scope="col" class:list={{ cmp__3d: i === 2 }}>{h}</th>)}</tr></thead>
@@ -131,9 +131,9 @@ const benefitIcons = ['zoom-in', 'stack-2', 'mood-smile'];
     <SectionHead n="03" id="dolore-t" title={hDolore} desc="Un lieve fastidio, per pochi secondi." />
     <div class="wrap">
       <ul class="pain" role="list">
-        <li data-reveal><strong>10-15</strong><span>secondi per ogni proiezione</span></li>
-        <li data-reveal><strong>&lt; 10</strong><span>minuti per l'intero esame</span></li>
-        <li data-reveal><strong>Ben tollerato</strong><span>solo un lieve fastidio temporaneo</span></li>
+        <li><strong>10-15</strong><span>secondi per ogni proiezione</span></li>
+        <li><strong>&lt; 10</strong><span>minuti per l'intero esame</span></li>
+        <li><strong>Ben tollerato</strong><span>solo un lieve fastidio temporaneo</span></li>
       </ul>
       <details class="rd">
         <summary><span>Leggi di più</span> <Icon name="chevron-down" /></summary>

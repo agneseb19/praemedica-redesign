@@ -1,12 +1,11 @@
 /**
  * Interazioni: barra, menu, dimensione del testo, "Aperto ora", ricerca,
- * vetrina dell'alta diagnostica, pulsante Doctolib, modulo contatti, ancore.
+ * vetrina dell'alta diagnostica, pulsante di prenotazione, modulo contatti.
  */
 import { site } from '../data/site';
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
-const lenis = () => (window as any).__lenis as { stop(): void; start(): void; scrollTo(t: any, o?: any): void } | undefined;
 
 /* ---------- barra ---------- */
 const header = $('[data-header]');
@@ -26,7 +25,6 @@ function toggleMenu(force?: boolean) {
   if (open && header) menu.style.setProperty('--mm-top', `${$('.bar__in', header)!.getBoundingClientRect().bottom}px`);
   menu.hidden = !open;
   document.documentElement.style.overflow = open ? 'hidden' : '';
-  if (open) lenis()?.stop(); else lenis()?.start();
 }
 menuBtn?.addEventListener('click', () => toggleMenu());
 menu?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) toggleMenu(false); });
@@ -99,8 +97,7 @@ $$<HTMLInputElement>('[data-filter-input]').forEach((inp) => {
   const goToResults = () => {
     if (!jump || jumped) return;
     jumped = true;
-    const l = lenis();
-    if (l) l.scrollTo(jump, { offset: -110 }); else jump.scrollIntoView({ behavior: 'smooth' });
+    jump.scrollIntoView();
   };
   if (jump) {
     let t: number | undefined;
@@ -124,7 +121,6 @@ $$('[data-mega]').forEach((panel) => {
 /* ---------- scegli e cambia immagine (specializzazioni, alta diagnostica) ---------- */
 $$('[data-switch]').forEach((root) => {
   const btns = $$<HTMLElement>('[data-switch-btn]', root);
-  const beam = $('[data-switch-beam]', root);
   let current = '0';
   const select = (i: string) => {
     if (i === current) return;
@@ -134,7 +130,6 @@ $$('[data-switch]').forEach((root) => {
       if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.switchBtn === i));
     });
     $$('[data-switch-pane]', root).forEach((p) => p.classList.toggle('is-on', p.dataset.switchPane === i));
-    if (beam) { beam.classList.remove('is-run'); void beam.offsetWidth; beam.classList.add('is-run'); }
   };
   (root as any).__select = select;
   const clickOnly = root.hasAttribute('data-switch-click');
@@ -145,33 +140,6 @@ $$('[data-switch]').forEach((root) => {
     }
     if (b.tagName === 'BUTTON') b.addEventListener('click', () => select(b.dataset.switchBtn!));
   });
-});
-
-/* ---------- sequenza fotografica (hero) ---------- */
-$$('[data-slides]').forEach((root) => {
-  const slides = $$('[data-slide]', root);
-  const caps = $$('[data-slide-cap]', root);
-  const btn = $<HTMLButtonElement>('[data-slides-pause]', root);
-  if (slides.length < 2) return;
-  let i = 0, paused = document.documentElement.classList.contains('reduced'), timer: number | undefined;
-  const go = (n: number) => {
-    slides[i].classList.remove('is-on'); caps[i]?.classList.remove('is-on');
-    i = (n + slides.length) % slides.length;
-    slides[i].classList.add('is-on'); caps[i]?.classList.add('is-on');
-    root.style.setProperty('--n', String(i));
-    plan();
-  };
-  const plan = () => { clearTimeout(timer); if (!paused && !document.hidden) timer = window.setTimeout(() => go(i + 1), 6000); };
-  btn?.addEventListener('click', () => {
-    paused = !paused;
-    btn.setAttribute('aria-pressed', String(paused));
-    btn.setAttribute('aria-label', paused ? 'Riprendi le immagini' : 'Ferma le immagini');
-    plan();
-  });
-  $('[data-slides-next]', root)?.addEventListener('click', () => go(i + 1));
-  $('[data-slides-prev]', root)?.addEventListener('click', () => go(i - 1));
-  document.addEventListener('visibilitychange', plan);
-  plan();
 });
 
 /* ---------- recensioni: una alla volta ---------- */
@@ -189,8 +157,8 @@ $$('[data-quotes]').forEach((root) => {
   $('[data-quote-next]', root)?.addEventListener('click', () => go(i + 1));
 });
 
-/* ---------- pulsante Doctolib: compare dopo la prima schermata ---------- */
-const doc = $('[data-doctolib]');
+/* ---------- pulsante di prenotazione: compare dopo la prima schermata ---------- */
+const doc = $('[data-book-fab]');
 if (doc) {
   const showDoc = () => doc.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.8);
   showDoc();
@@ -268,16 +236,3 @@ $$('[data-search]').forEach((box) => {
   document.addEventListener('click', (e) => { if (!box.contains(e.target as Node)) out.hidden = true; });
 });
 
-/* ---------- ancore con smooth scroll ---------- */
-document.addEventListener('click', (e) => {
-  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
-  if (!a) return;
-  const url = new URL(a.href);
-  if (url.pathname !== location.pathname || !url.hash) return;
-  const target = document.querySelector<HTMLElement>(url.hash);
-  const l = lenis();
-  if (!target || !l) return;
-  e.preventDefault();
-  l.scrollTo(target, { offset: -90 });
-  history.replaceState(null, '', url.hash);
-});

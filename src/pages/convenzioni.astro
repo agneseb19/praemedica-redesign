@@ -19,7 +19,7 @@ const logos = page.blocks.filter((b) => b.type === 'image') as Extract<Block, { 
     <SectionHead n="01" id="conv-t" title="Le compagnie convenzionate" desc={stripTags(lead.html)} />
     <div class="wrap">
       <Tiles logos={logos} />
-      <p class="help" data-reveal>Hai un'assicurazione sanitaria e non la trovi in elenco? Chiama il <a href={site.phone.href}>{site.phone.label}</a> o scrivi su <a href={site.whatsapp.href} target="_blank" rel="noopener">WhatsApp</a>.</p>
+      <p class="help">Hai un'assicurazione sanitaria e non la trovi in elenco? Chiama il <a href={site.phone.href}>{site.phone.label}</a> o scrivi su <a href={site.whatsapp.href} target="_blank" rel="noopener">WhatsApp</a>.</p>
     </div>
   </section>
 

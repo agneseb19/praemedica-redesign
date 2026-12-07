@@ -8,15 +8,15 @@ const { title = 'Richiedi Informazioni', subtitle = 'Ti ricontatteremo nel più 
 <div class:list={['cf', { 'cf--bare': bare }]} id="richiedi">
   {!bare && <div class="cf__info">
     <span class="label label--green">Contattaci</span>
-    <h2 class="h2 cf__t" data-lines>{title}</h2>
-    <p class="lead cf__sub" data-reveal>{subtitle}</p>
-    <ul class="cf__rows" role="list" data-reveal>
+    <h2 class="h2 cf__t">{title}</h2>
+    <p class="lead cf__sub">{subtitle}</p>
+    <ul class="cf__rows" role="list">
       <li><span class="label">Telefono</span><a href={site.phone.href}>{site.phone.label}</a></li>
       <li><span class="label">WhatsApp</span><a href={site.whatsapp.href} target="_blank" rel="noopener">{site.whatsapp.label}</a></li>
       <li><span class="label">Email</span><a href={site.email.href}>{site.email.label}</a></li>
     </ul>
   </div>}
-  <form class="cf__form" action="/contatti.php" method="post" data-ajax-form data-reveal>
+  <form class="cf__form" action="/contatti.php" method="post" data-ajax-form>
     <fieldset class="cf__pair">
       <legend class="label">Nominativo *</legend>
       <label class="field"><span class="sr-only">Nome</span><input name="nome" placeholder="Nome" autocomplete="given-name" required /></label>

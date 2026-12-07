@@ -21,15 +21,15 @@ for (const b of page.blocks) {
 <Base title={page.seo?.title ?? 'Medici'} description={page.seo?.description}>
   <PageHero crumbs={[{ label: 'Home', href: '/' }, { label: 'Medici' }]} title={stripTags(heading.html)} lead="Specialisti dinamici ed esperti, a tua disposizione in un unico centro a Palestrina." variant="center">
     <ul class="stats" role="list" slot="strip">
-      <li><strong data-count>{docs.length}</strong><span>medici e professionisti</span></li>
-      <li><strong data-count>{specializzazioniMenu.length}</strong><span>specializzazioni</span></li>
-      <li><strong data-count>{docs.filter((d) => d.cv).length}</strong><span>curriculum consultabili</span></li>
+      <li><strong>{docs.length}</strong><span>medici e professionisti</span></li>
+      <li><strong>{specializzazioniMenu.length}</strong><span>specializzazioni</span></li>
+      <li><strong>{docs.filter((d) => d.cv).length}</strong><span>curriculum consultabili</span></li>
     </ul>
   </PageHero>
 
   <section class="sec" aria-labelledby="docs-t">
     <SectionHead n="01" id="docs-t" title="I medici del centro" desc="Cerca per nome o per specialità.">
-      <label class="find" data-reveal>
+      <label class="find">
         <Icon name="search" />
         <span class="sr-only">Cerca un medico per nome o specialità</span>
         <input type="search" placeholder="Nome o specialità" data-filter-input="docs" autocomplete="off" />
@@ -39,7 +39,7 @@ for (const b of page.blocks) {
     <div class="wrap">
       <ul class="docs" role="list" data-filter-list="docs">
         {docs.map((d, i) => (
-          <li class="d" data-filter-item data-name={`${d.name} ${d.role}`.toLowerCase()} data-reveal>
+          <li class="d" data-filter-item data-name={`${d.name} ${d.role}`.toLowerCase()}>
             <div class="d__pic"><Img src={d.img} alt={d.alt} sizes="(min-width: 1200px) 300px, (min-width: 700px) 30vw, 46vw" widths={[300, 560]} loading={i < 8 ? 'eager' : 'lazy'} /></div>
             <p class="d__r">{d.role}</p>
             <h2 class="d__n">{d.name}</h2>

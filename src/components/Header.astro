@@ -48,7 +48,7 @@ const cols = [0, 1, 2].map((i) => specializzazioniMenu.slice(i * half, (i + 1) *
 
     <div class="bar__act">
       <a class="bar__tel" href={site.phone.href} aria-label={`Chiama ${site.phone.label}`}><Icon name="phone" /></a>
-      <a class="btn btn--green bar__book" href={site.doctolib.href} target="_blank" rel="noopener">Prenota online</a>
+      <a class="btn btn--green bar__book" href={site.booking.href} target="_blank" rel="noopener">Prenota online</a>
       <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
         <span class="bar__menu-label">Menu</span>
         <span class="bar__burger" aria-hidden="true"><span></span><span></span></span>
@@ -57,7 +57,7 @@ const cols = [0, 1, 2].map((i) => specializzazioniMenu.slice(i * half, (i + 1) *
   </div>
 
   <div class="menu" id="menu" data-mobile-menu hidden>
-    <div class="menu__in" data-lenis-prevent>
+    <div class="menu__in">
       <a class="menu__a" href="/chi-siamo/">Chi Siamo</a>
       <details class="menu__g">
         <summary>Alta Diagnostica <Icon name="plus" /></summary>
@@ -73,7 +73,7 @@ const cols = [0, 1, 2].map((i) => specializzazioniMenu.slice(i * half, (i + 1) *
       <a class="menu__a" href="/convenzioni/">Convenzioni</a>
       <a class="menu__a" href="/contatti/">Contatti</a>
       <div class="menu__cta">
-        <a class="btn btn--green" href={site.doctolib.href} target="_blank" rel="noopener">Prenota online</a>
+        <a class="btn btn--green" href={site.booking.href} target="_blank" rel="noopener">Prenota online</a>
         <a class="btn btn--line" href={site.phone.href}><Icon name="phone" /> {site.phone.label}</a>
         <a class="btn btn--line" href={site.whatsapp.href} target="_blank" rel="noopener"><Icon name="brand-whatsapp" /> WhatsApp</a>
       </div>
@@ -122,8 +122,6 @@ const cols = [0, 1, 2].map((i) => specializzazioniMenu.slice(i * half, (i + 1) *
   .bar__menu[aria-expanded='true'] .bar__burger span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
   .menu { position: fixed; inset: var(--mm-top, var(--bar-h)) 0 0 0; background: #fff; z-index: 99; }
-  .menu:not([hidden]) { animation: menu-in 0.35s var(--ease); }
-  @keyframes menu-in { from { opacity: 0; } }
   .menu__in { height: 100%; overflow-y: auto; padding: 1rem var(--pad) 3rem; display: grid; align-content: start; }
   .menu__a, .menu__g summary { display: flex; align-items: center; justify-content: space-between; min-height: 62px; border-bottom: 1px solid var(--line); font-size: 1.6rem; font-weight: 300; letter-spacing: -0.02em; text-decoration: none; list-style: none; cursor: pointer; }
   .menu__g summary::-webkit-details-marker { display: none; }

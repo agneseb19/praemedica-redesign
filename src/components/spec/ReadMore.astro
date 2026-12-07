@@ -16,7 +16,7 @@ const id = `rm-${Math.random().toString(36).slice(2, 9)}`;
 {has && (
   <>
     <button type="button" class="rm" data-rm-open={id} aria-haspopup="dialog"><span>Leggi tutto</span><Icon name="arrow-right" /></button>
-    <dialog id={id} class="rm-d" aria-labelledby={`${id}-t`} data-lenis-prevent>
+    <dialog id={id} class="rm-d" aria-labelledby={`${id}-t`}>
       <div class="rm-d__head">
         <h3 id={`${id}-t`} class="rm-d__t" set:html={title} />
         <form method="dialog"><button class="rm-d__x" aria-label="Chiudi"><Icon name="x" /></button></form>
@@ -48,12 +48,9 @@ const id = `rm-${Math.random().toString(36).slice(2, 9)}`;
 
   .rm-d { position: fixed; inset: 0 0 0 auto; width: min(560px, 100vw); height: 100dvh; max-height: none; max-width: none; margin: 0; padding: 0; border: 0; background: #fff; color: var(--ink-2); box-shadow: -30px 0 80px -40px rgb(18 60 80 / 0.5); overflow: auto; overscroll-behavior: contain; }
   .rm-d::backdrop { background: rgb(18 60 80 / 0.45); backdrop-filter: blur(2px); }
-  .rm-d[open] { animation: rm-in 0.45s var(--ease); }
-  @keyframes rm-in { from { transform: translateX(40px); opacity: 0; } }
   .rm-d__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.6rem 1.6rem 1rem; background: #fff; border-bottom: 1px solid var(--line); }
   .rm-d__t { font-size: 1.4rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; color: var(--deep); }
   .rm-d__x { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--ice); color: var(--deep); cursor: pointer; }
   .rm-d__x :global(.icon) { width: 1.2rem; height: 1.2rem; }
   .rm-d__body { max-width: none; padding: 1.4rem 1.6rem 3rem; font-size: 1.02rem; line-height: 1.7; }
-  @media (prefers-reduced-motion: reduce) { .rm-d[open] { animation: none; } }
 </style>

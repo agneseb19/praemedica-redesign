@@ -46,9 +46,9 @@ const next = () => pad(++n);
   <section id={services.id} class="sec" aria-labelledby="sv-t">
     <SectionHead n={next()} id="sv-t" title={services.titleHtml} />
     <div class="wrap">
-      <ol class:list={['sv0', { 'sv0--few': services.items.length < 5 }]} role="list">{services.items.map((s, i) => <li data-reveal><span class="sv0__n">{pad(i + 1)}</span><span>{s}</span></li>)}</ol>
+      <ol class:list={['sv0', { 'sv0--few': services.items.length < 5 }]} role="list">{services.items.map((s, i) => <li><span class="sv0__n">{pad(i + 1)}</span><span>{s}</span></li>)}</ol>
       {services.rest.length > 0 && <div class="col"><Blocks blocks={services.rest} /></div>}
-      <p class="cta-row" data-reveal><a class="btn btn--green" href={book.href}><Icon name="phone" /> {book.text}</a></p>
+      <p class="cta-row"><a class="btn btn--green" href={book.href}><Icon name="phone" /> {book.text}</a></p>
     </div>
   </section>
 )}
@@ -57,11 +57,11 @@ const next = () => pad(++n);
     <div class="wrap sv1__in">
       <div class="sv1__head">
         <span class="sv1__n">{next()}</span>
-        <h2 id="sv-t" class="sv1__t" data-lines set:html={services.titleHtml} />
-        <p class="sv1__d" data-reveal>{services.items.length} {services.items.length === 1 ? 'prestazione' : 'prestazioni'}, prenotabili online o al telefono.</p>
-        <a class="btn btn--green" href={book.href} data-reveal><Icon name="phone" /> {book.text}</a>
+        <h2 id="sv-t" class="sv1__t" set:html={services.titleHtml} />
+        <p class="sv1__d">{services.items.length} {services.items.length === 1 ? 'prestazione' : 'prestazioni'}, prenotabili online o al telefono.</p>
+        <a class="btn btn--green" href={book.href}><Icon name="phone" /> {book.text}</a>
       </div>
-      <ul class="sv1__list" role="list">{services.items.map((s) => <li data-reveal><Icon name="check" /><span>{s}</span></li>)}</ul>
+      <ul class="sv1__list" role="list">{services.items.map((s) => <li><Icon name="check" /><span>{s}</span></li>)}</ul>
       {services.rest.length > 0 && <div class="sv1__rest"><Blocks blocks={services.rest} /></div>}
     </div>
   </section>
@@ -70,11 +70,11 @@ const next = () => pad(++n);
   <section id={services.id} class="sec" aria-labelledby="sv-t">
     <SectionHead n={next()} id="sv-t" title={services.titleHtml} />
     <div class="wrap">
-      <div class="sv2" data-reveal>
+      <div class="sv2">
         <ul class="sv2__chips" role="list">{services.items.map((s) => <li>{s}</li>)}</ul>
         {services.rest.length > 0 && <Blocks blocks={services.rest} />}
         <div class="sv2__foot">
-          <span><Icon name="calendar-check" /> Prenota online su Doctolib o chiamaci</span>
+          <span><Icon name="calendar-check" /> Prenota online su MioDottore o chiamaci</span>
           <a class="btn btn--green" href={book.href}><Icon name="phone" /> {book.text}</a>
         </div>
       </div>
@@ -85,8 +85,8 @@ const next = () => pad(++n);
   <section id={services.id} class="sec" aria-labelledby="sv-t">
     <SectionHead n={next()} id="sv-t" title={services.titleHtml} />
     <div class="wrap sv3">
-      {photo && <figure class="sv3__pic" data-img><Img src={photo.src} alt={photo.alt} sizes="(min-width: 900px) 32vw, 92vw" widths={[500, 900]} /></figure>}
-      <div class="sv3__card" data-reveal>
+      {photo && <figure class="sv3__pic"><Img src={photo.src} alt={photo.alt} sizes="(min-width: 900px) 32vw, 92vw" widths={[500, 900]} /></figure>}
+      <div class="sv3__card">
         <ul role="list">{services.items.map((s) => <li><Icon name="check" /><span>{s}</span></li>)}</ul>
         {services.rest.length > 0 && <Blocks blocks={services.rest} />}
         <div class="sv3__foot">
@@ -101,9 +101,9 @@ const next = () => pad(++n);
   <section id={services.id} class="sec" aria-labelledby="sv-t">
     <SectionHead n={next()} id="sv-t" title={services.titleHtml} />
     <div class="wrap">
-      <ul class="sv4" role="list">{services.items.map((s) => <li data-reveal><span class="sv4__ic"><Icon name="stethoscope" /></span><span>{s}</span></li>)}</ul>
+      <ul class="sv4" role="list">{services.items.map((s) => <li><span class="sv4__ic"><Icon name="stethoscope" /></span><span>{s}</span></li>)}</ul>
       {services.rest.length > 0 && <div class="col"><Blocks blocks={services.rest} /></div>}
-      <p class="cta-row" data-reveal><a class="btn btn--green" href={book.href}><Icon name="phone" /> {book.text}</a></p>
+      <p class="cta-row"><a class="btn btn--green" href={book.href}><Icon name="phone" /> {book.text}</a></p>
     </div>
   </section>
 )}
@@ -112,14 +112,14 @@ const next = () => pad(++n);
 {intro.short && recipe !== 2 && (
   <section class="sec" aria-labelledby="in-t">
     <div class="wrap">
-      <div class:list={['in', { 'in--nopic': !(photo && recipe !== 3) }]} data-reveal>
+      <div class:list={['in', { 'in--nopic': !(photo && recipe !== 3) }]}>
         {photo && recipe !== 3 && <figure class="in__pic"><Img src={photo.src} alt={photo.alt} sizes="(min-width: 900px) 34vw, 92vw" widths={[500, 900, 1300]} /></figure>}
         <div class="in__body">
           <div class="in__head">
             <span class="in__ic" aria-hidden="true"><Icon name={icon} /></span>
             <h2 id="in-t" class="in__name"><span class="in__n">{next()}</span> {label} in breve</h2>
           </div>
-          <p class="in__lead" data-words set:html={intro.short} />
+          <p class="in__lead" set:html={intro.short} />
           {keys.length > 0 && <ul class="in__keys" role="list">{keys.map((k) => <li>{k}</li>)}</ul>}
           <ReadMore html={intro.restHtml} title={`${label} in breve`} />
         </div>
@@ -134,7 +134,7 @@ const next = () => pad(++n);
     <SectionHead n={next()} id="q-t" title="Domande frequenti" />
     <div class="wrap q0">
       {plain.map((q) => (
-        <article id={q.id} class="q0__c" data-reveal>
+        <article id={q.id} class="q0__c">
           <div class="q0__top"><span class="q0__ic"><Icon name="help-circle" /></span><span class="q0__n">{pad(plain.indexOf(q) + 1)}</span></div>
           <h3 class="q-h" set:html={q.titleHtml} />
           <div class="prose" set:html={q.short} />
@@ -150,8 +150,8 @@ const next = () => pad(++n);
     <div class="wrap q1">
       {plain.map((q) => (
         <article id={q.id} class="q1__row">
-          <h3 class="q-h q1__t" data-reveal set:html={q.titleHtml} />
-          <div data-reveal>
+          <h3 class="q-h q1__t" set:html={q.titleHtml} />
+          <div>
             <div class="prose" set:html={q.short} />
             <ReadMore html={q.restHtml} blocks={q.restBlocks} title={q.titleHtml} />
           </div>
@@ -164,11 +164,11 @@ const next = () => pad(++n);
   <section class="sec" aria-labelledby="q-t">
     <SectionHead n={next()} id="q-t" title="Passo dopo passo" desc={`Quello che serve sapere sulla ${lower}, nell'ordine giusto.`} />
     <div class="wrap q2">
-      {photo && <figure class="q2__pic" data-img><Img src={photo.src} alt={photo.alt} sizes="(min-width: 900px) 34vw, 92vw" widths={[500, 900]} /></figure>}
+      {photo && <figure class="q2__pic"><Img src={photo.src} alt={photo.alt} sizes="(min-width: 900px) 34vw, 92vw" widths={[500, 900]} /></figure>}
       <ol class="q2__steps" role="list">
-        {intro.short && <li data-reveal><span class="q2__dot">1</span><div><h3 class="q-h">In breve</h3><div class="prose" set:html={intro.short} /><ReadMore html={intro.restHtml} title={`${label} in breve`} /></div></li>}
+        {intro.short && <li><span class="q2__dot">1</span><div><h3 class="q-h">In breve</h3><div class="prose" set:html={intro.short} /><ReadMore html={intro.restHtml} title={`${label} in breve`} /></div></li>}
         {plain.map((q, i) => (
-          <li id={q.id} data-reveal><span class="q2__dot">{i + (intro.short ? 2 : 1)}</span><div>
+          <li id={q.id}><span class="q2__dot">{i + (intro.short ? 2 : 1)}</span><div>
             <h3 class="q-h" set:html={q.titleHtml} />
             <div class="prose" set:html={q.short} />
             <ReadMore html={q.restHtml} blocks={q.restBlocks} title={q.titleHtml} />
@@ -183,18 +183,18 @@ const next = () => pad(++n);
     <SectionHead n={next()} id="q-t" title="Le domande più comuni" />
     <div class="wrap q3">
       <aside class="q3__side">
-        <div class="q3__help" data-reveal>
+        <div class="q3__help">
           <span class="q3__hic"><Icon name="message-circle-question" /></span>
           <p class="q3__ht">Hai un dubbio?</p>
           <p class="q3__hd">Chiamaci o scrivici: ti indichiamo la visita giusta per te.</p>
           <a class="btn btn--green" href={site.phone.href}><Icon name="phone" /> {site.phone.label}</a>
           <a class="btn btn--white" href={site.whatsapp.href} target="_blank" rel="noopener"><Icon name="brand-whatsapp" /> WhatsApp</a>
         </div>
-        {questions.some((q) => q.images.length) && <div class="q3__pics">{questions.flatMap((q) => q.images).map((im) => <figure class="q3__pic" data-img><Img src={im.src} alt={im.alt} sizes="(min-width: 900px) 15vw, 46vw" widths={[300, 600]} /></figure>)}</div>}
+        {questions.some((q) => q.images.length) && <div class="q3__pics">{questions.flatMap((q) => q.images).map((im) => <figure class="q3__pic"><Img src={im.src} alt={im.alt} sizes="(min-width: 900px) 15vw, 46vw" widths={[300, 600]} /></figure>)}</div>}
       </aside>
       <ol class="q3__list" role="list">
         {questions.map((q, i) => (
-          <li id={q.id} class="q3__c" data-reveal>
+          <li id={q.id} class="q3__c">
             <span class="q3__n">{pad(i + 1)}</span>
             <div>
               <h3 class="q-h" set:html={q.titleHtml} />
@@ -212,7 +212,7 @@ const next = () => pad(++n);
     <SectionHead n={next()} id="q-t" title="Le risposte dello specialista" />
     <div class="wrap q4">
       {plain.map((q, i) => (
-        <article id={q.id} class="q4__c" data-reveal>
+        <article id={q.id} class="q4__c">
           <span class="q4__n">{pad(i + 1)}</span>
           <h3 class="q-h" set:html={q.titleHtml} />
           <div class="prose" set:html={q.short} />
@@ -227,14 +227,14 @@ const next = () => pad(++n);
 {recipe !== 3 && featured.map((q) => (
   <section id={q.id} class="sec feat" aria-label={q.titleHtml.replace(/<[^>]+>/g, '')}>
     <div class="wrap feat__in">
-      <div class="feat__txt" data-reveal>
+      <div class="feat__txt">
         <span class="feat__n">{pad(plain.length + featured.indexOf(q) + 1)}</span>
         <h3 class="q-h feat__t" set:html={q.titleHtml} />
         <div class="prose" set:html={q.short} />
         <ReadMore html={q.restHtml} blocks={q.restBlocks} title={q.titleHtml} />
       </div>
       <div class="feat__pics" style={`--g:${Math.min(q.images.length, 2)}`}>
-        {q.images.map((im) => <figure data-img><Img src={im.src} alt={im.alt} sizes="(min-width: 900px) 28vw, 92vw" widths={[500, 900, 1300]} /></figure>)}
+        {q.images.map((im) => <figure><Img src={im.src} alt={im.alt} sizes="(min-width: 900px) 28vw, 92vw" widths={[500, 900, 1300]} /></figure>)}
       </div>
     </div>
   </section>

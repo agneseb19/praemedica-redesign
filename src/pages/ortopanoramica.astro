@@ -56,12 +56,12 @@ const h1 = longTitle ? page.title : a.titleHtml;
     <div class="wrap lb__top">
       <div class="lb__in">
         <nav class="lb__crumbs" aria-label="Percorso"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/alta-diagnostica/">Alta Diagnostica</a><span aria-hidden="true">/</span><span aria-current="page">{stripTags(page.title)}</span></nav>
-        <h1 class="lb__t" data-lines set:html={h1} />
+        <h1 class="lb__t" set:html={h1} />
       </div>
       <div class="lb__side">
-        {longTitle && <p class="lb__sub" data-reveal set:html={a.titleHtml} />}
-        <div class="lb__act" data-reveal>
-          <a class="btn btn--green" href={site.doctolib.href} target="_blank" rel="noopener">Prenota l'esame</a>
+        {longTitle && <p class="lb__sub" set:html={a.titleHtml} />}
+        <div class="lb__act">
+          <a class="btn btn--green" href={site.booking.href} target="_blank" rel="noopener">Prenota l'esame</a>
           <a class="btn btn--white" href={site.phone.href}><Icon name="phone" /> {site.phone.label}</a>
         </div>
       </div>
@@ -69,12 +69,11 @@ const h1 = longTitle ? page.title : a.titleHtml;
     <figure class="lb__film" aria-hidden="true">
       <div class="lb__plate">
         <Img src={imgXray.src} alt="" loading="eager" fetchpriority="high" sizes="(min-width: 1000px) 1000px, 100vw" widths={[700, 1080]} />
-        <span class="lb__beam"></span>
       </div>
     </figure>
     {machine && (
       <ul class="wrap lb__facts" role="list">
-        {machine.spec.map(([k, v]) => <li data-reveal><small>{k}</small><span>{v}</span></li>)}
+        {machine.spec.map(([k, v]) => <li><small>{k}</small><span>{v}</span></li>)}
       </ul>
     )}
   </section>
@@ -83,14 +82,14 @@ const h1 = longTitle ? page.title : a.titleHtml;
   <section class="sec" aria-labelledby="esame-t">
     <SectionHead n="01" id="esame-t" title="L'esame" />
     <div class="wrap ex">
-      <figure class="ex__pic" data-img><Img src={imgMachine.src} alt={imgMachine.alt} sizes="(min-width: 1000px) 28vw, 92vw" widths={[500, 900]} /></figure>
-      <div class="ex__txt prose" data-reveal set:html={tIntro} />
-      <aside class="ex__book" data-reveal aria-labelledby="serv-t">
+      <figure class="ex__pic"><Img src={imgMachine.src} alt={imgMachine.alt} sizes="(min-width: 1000px) 28vw, 92vw" widths={[500, 900]} /></figure>
+      <div class="ex__txt prose" set:html={tIntro} />
+      <aside class="ex__book" aria-labelledby="serv-t">
         <h3 id="serv-t" class="ex__h" set:html={hServizi} />
         <ul class="ex__list" role="list">
           {services.map((s) => <li><Icon name="dental" /><span>{s}</span></li>)}
         </ul>
-        <a class="btn btn--green" href={site.doctolib.href} target="_blank" rel="noopener">Prenota online</a>
+        <a class="btn btn--green" href={site.booking.href} target="_blank" rel="noopener">Prenota online</a>
         <a class="btn btn--white" href={site.phone.href}><Icon name="phone" /> Prenota ora</a>
       </aside>
     </div>
@@ -102,10 +101,10 @@ const h1 = longTitle ? page.title : a.titleHtml;
     <div class="wrap">
       <ol class="when" role="list">
         {quando.list.map((it, i) => (
-          <li data-reveal><span class="when__n">{String(i + 1).padStart(2, '0')}</span><h3 class="when__t">{it.title}</h3><p set:html={it.body} /></li>
+          <li><span class="when__n">{String(i + 1).padStart(2, '0')}</span><h3 class="when__t">{it.title}</h3><p set:html={it.body} /></li>
         ))}
       </ol>
-      <p class="when__note" data-reveal><Icon name="info-circle" /><span set:html={stripTags(quando.after)} /></p>
+      <p class="when__note"><Icon name="info-circle" /><span set:html={stripTags(quando.after)} /></p>
     </div>
   </section>
 
@@ -142,9 +141,9 @@ const h1 = longTitle ? page.title : a.titleHtml;
   <section class="sec how" aria-labelledby="come-t">
     <SectionHead n="04" id="come-t" title={hCome} />
     <div class="wrap how__cols">
-      <div class="how__c" data-reveal><span class="how__ic"><Icon name="scan" /></span><h3>Come si svolge</h3><div class="how__b" set:html={tCome} /></div>
-      <div class="how__c" data-reveal><span class="how__ic"><Icon name="alert-triangle" /></span><h3>{hPrec}</h3><div class="how__b" set:html={tPrec} /></div>
-      <div class="how__c" data-reveal><span class="how__ic"><Icon name="shield-check" /></span><h3>{hVant}</h3><div class="how__b" set:html={tVant} /></div>
+      <div class="how__c"><span class="how__ic"><Icon name="scan" /></span><h3>Come si svolge</h3><div class="how__b" set:html={tCome} /></div>
+      <div class="how__c"><span class="how__ic"><Icon name="alert-triangle" /></span><h3>{hPrec}</h3><div class="how__b" set:html={tPrec} /></div>
+      <div class="how__c"><span class="how__ic"><Icon name="shield-check" /></span><h3>{hVant}</h3><div class="how__b" set:html={tVant} /></div>
     </div>
   </section>
 
@@ -171,10 +170,7 @@ const h1 = longTitle ? page.title : a.titleHtml;
   .lb__plate::before, .lb__plate::after { content: ''; position: absolute; top: 0; bottom: 0; width: 18%; z-index: 1; pointer-events: none; }
   .lb__plate::before { left: 0; background: linear-gradient(90deg, var(--lb), transparent); }
   .lb__plate::after { right: 0; background: linear-gradient(-90deg, var(--lb), transparent); }
-  .lb__plate :global(picture) { display: block; clip-path: inset(0 0 0 0); animation: lb-reveal 2.6s var(--ease) 0.3s both; }
-  .lb__beam { position: absolute; top: 0; bottom: 0; left: 0; z-index: 2; width: 2px; background: #6fd27b; box-shadow: 0 0 18px 4px rgb(111 210 123 / 0.55); opacity: 0; animation: lb-beam 2.6s var(--ease) 0.3s both; }
-  @keyframes lb-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes lb-beam { 0% { left: 0; opacity: 1; } 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+  .lb__plate :global(picture) { display: block; }
 
   .lb__facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem clamp(1.5rem, 3vw, 3rem); padding-block: clamp(1.8rem, 3vw, 2.6rem); }
   .lb__facts li { display: grid; gap: 0.3rem; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 0.18); }
@@ -207,10 +203,9 @@ const h1 = longTitle ? page.title : a.titleHtml;
   .see__film { position: relative; margin: 0; aspect-ratio: 4 / 5; max-height: 720px; overflow: hidden; border-radius: var(--r); background: #000; }
   .see__film :global(picture), .see__film :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .see__spot { position: absolute; left: var(--x); top: var(--y); display: grid; place-items: center; width: 48px; height: 48px; translate: -50% -50%; border: 2px solid #fff; border-radius: 50%; background: rgb(10 24 32 / 0.55); font: inherit; font-size: 1rem; font-weight: 600; color: #fff; cursor: pointer; transition: background-color 0.3s, transform 0.3s var(--ease); }
-  .see__spot::after { content: ''; position: absolute; inset: -8px; border: 1px solid rgb(255 255 255 / 0.5); border-radius: 50%; animation: see-pulse 2.4s ease-out infinite; }
+  .see__spot::after { content: ''; position: absolute; inset: -8px; border: 1px solid rgb(255 255 255 / 0.5); border-radius: 50%; }
   .see__spot:hover { transform: scale(1.08); }
   .see__spot.is-on { background: var(--green); border-color: var(--green); }
-  @keyframes see-pulse { from { opacity: 1; transform: scale(0.9); } to { opacity: 0; transform: scale(1.5); } }
   .see__side { display: grid; gap: 1.2rem; }
   .see__hint { font-size: 0.95rem; color: var(--muted); }
   .see__tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -220,8 +215,7 @@ const h1 = longTitle ? page.title : a.titleHtml;
   .see__tab.is-on { background: var(--deep); color: #fff; }
   .see__tab.is-on span { background: var(--green); color: #fff; }
   .see__pane { display: none; gap: 0.9rem; padding: clamp(1.6rem, 3vw, 2.4rem); border: 1px solid var(--line-2); border-radius: var(--r); }
-  .see__pane.is-on { display: grid; animation: see-in 0.45s var(--ease); }
-  @keyframes see-in { from { opacity: 0; transform: translateY(8px); } }
+  .see__pane.is-on { display: grid; }
   .see__ic { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--ice); color: var(--green); }
   .see__ic :global(.icon) { width: 1.5rem; height: 1.5rem; }
   .see__t { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; color: var(--deep); }
@@ -259,9 +253,5 @@ const h1 = longTitle ? page.title : a.titleHtml;
     .when { grid-template-columns: 1fr; }
     .lb__act, .lb__act .btn { width: 100%; }
     .lb__plate { height: 200px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .lb__plate :global(picture), .lb__beam, .see__spot::after, .see__pane.is-on { animation: none; }
-    .lb__beam { display: none; }
   }
 </style>

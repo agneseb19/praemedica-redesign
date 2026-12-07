@@ -8,16 +8,16 @@ import { Picture } from 'astro:assets';
 import bandPhoto from '../assets/found/chi-visita.jpg';
 ---
 <section class="band" aria-labelledby="band-t">
-  <div class="band__bg" data-parallax="6" aria-hidden="true">
+  <div class="band__bg" aria-hidden="true">
     <Picture src={bandPhoto} alt="" formats={['webp']} widths={[960, 1600, 2400]} sizes="100vw" />
   </div>
   <div class="wrap band__in">
-    <p class="band__k" data-reveal>Prenotare è semplice</p>
-    <h2 id="band-t" class="band__t" data-lines>Prenota la tua prossima visita.</h2>
+    <p class="band__k">Prenotare è semplice</p>
+    <h2 id="band-t" class="band__t">Prenota la tua prossima visita.</h2>
     <ol class="band__steps" role="list">
-      <li data-reveal><span class="band__ic"><Icon name="list-search" /></span><span class="band__n">01</span><span class="band__s">Scegli la visita o l'esame</span></li>
-      <li data-reveal><span class="band__ic"><Icon name="calendar-check" /></span><span class="band__n">02</span><span class="band__s">Prenota online su Doctolib o al telefono</span></li>
-      <li data-reveal><span class="band__ic"><Icon name="heart-handshake" /></span><span class="band__n">03</span><span class="band__s">Ti aspettiamo nel nostro centro a Palestrina</span></li>
+      <li><span class="band__ic"><Icon name="list-search" /></span><span class="band__n">01</span><span class="band__s">Scegli la visita o l'esame</span></li>
+      <li><span class="band__ic"><Icon name="calendar-check" /></span><span class="band__n">02</span><span class="band__s">Prenota online su MioDottore o al telefono</span></li>
+      <li><span class="band__ic"><Icon name="heart-handshake" /></span><span class="band__n">03</span><span class="band__s">Ti aspettiamo nel nostro centro a Palestrina</span></li>
     </ol>
   </div>
 </section>

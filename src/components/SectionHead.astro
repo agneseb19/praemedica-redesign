@@ -5,7 +5,7 @@ const { n, title, desc, id } = Astro.props;
 ---
 <header class="wrap sh">
   {n && <span class="sh__n">{n}</span>}
-  <h2 id={id} class="sh__t" data-lines set:html={title} />
-  {desc && <div class="sh__d" data-reveal set:html={desc} />}
+  <h2 id={id} class="sh__t" set:html={title} />
+  {desc && <div class="sh__d" set:html={desc} />}
   <slot />
 </header>
