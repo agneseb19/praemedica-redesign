@@ -165,13 +165,13 @@ const steps = [
   .th__fig :global(img) { width: 100%; height: auto; }
 
   /* ---------- 01 cos'è ---------- */
-  .what { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: clamp(2rem, 4vw, 4rem); align-items: stretch; }
+  .what { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
   .what__txt { display: grid; gap: 1.1rem; font-size: 1.05rem; line-height: 1.7; color: var(--ink-2); }
   .what__lead { font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.7rem); line-height: 1.4; letter-spacing: -0.02em; color: var(--deep); }
-  .what__pic { position: relative; margin: 0; }
-  .what__pic :global(picture) { position: absolute; inset: 0 0 1.9rem; display: block; overflow: hidden; border-radius: var(--r); }
-  .what__pic :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-  .what__pic figcaption { position: absolute; left: 0; bottom: 0; font-size: 0.88rem; color: var(--muted); }
+  .what__pic { margin: 0; }
+  .what__pic :global(picture) { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r); }
+  .what__pic :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .what__pic figcaption { margin-top: 0.7rem; font-size: 0.88rem; color: var(--muted); }
 
   /* ---------- 02 scheda tecnica ---------- */
   .spec { display: block; padding: clamp(2rem, 5vw, 4.5rem); background: var(--deep); border-radius: var(--r); color: #fff; overflow: hidden; }
@@ -203,8 +203,6 @@ const steps = [
     .dist li { flex-basis: calc((100% - 0.8rem) / 2); }
     .spec__list { grid-template-columns: 1fr 1fr; }
     .how__pic { position: static; aspect-ratio: 4 / 3; }
-    .what__pic :global(picture) { position: static; height: 340px; }
-    .what__pic figcaption { position: static; margin-top: 0.7rem; }
   }
   /* telefono: macchinario in cima più basso, distretti su due colonne, passi compatti */
   @media (max-width: 760px) {
@@ -230,8 +228,8 @@ const steps = [
     .what { gap: 1rem; }
     .what__txt { gap: 0.8rem; font-size: 0.93rem; line-height: 1.6; }
     .what__lead { font-size: 1.1rem; }
-    .what__pic :global(picture) { position: static; height: 240px; border-radius: 18px; }
-    .what__pic figcaption { position: static; margin-top: 0.4rem; font-size: 0.78rem; }
+    .what__pic :global(picture) { aspect-ratio: auto; height: 240px; border-radius: 18px; }
+    .what__pic figcaption { margin-top: 0.4rem; font-size: 0.78rem; }
     .spec { padding: 1.3rem 1.1rem; border-radius: 18px; }
     .spec__in { gap: 0.7rem; }
     .spec__t { font-size: 1.8rem; }
