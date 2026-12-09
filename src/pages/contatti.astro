@@ -54,13 +54,23 @@ const labels = ['Telefono', 'WhatsApp', 'Email', 'Facebook', 'Instagram'];
     </div>
   </section>
 
+  <section class="sec" aria-labelledby="book-t">
+    <SectionHead n="02" id="book-t" title="Prenota online" desc="Scegli la visita e l'orario che preferisci direttamente dall'agenda del centro." />
+    <div class="wrap">
+      <div class="agenda">
+        <a class="btn btn--green" href="https://www.miodottore.it/strutture/praemedica" data-zl-widget-facility="praemedica" rel="nofollow" data-placement="inline" data-zlw-type="facility-calendar-listing-with-saas-only">Prenota una visita</a>
+      </div>
+    </div>
+    <script is:inline id="zl-facility-widget" src="https://www.miodottore.it/platform/js/widget.js"></script>
+  </section>
+
   <section class="sec" aria-labelledby="form-t">
-    <SectionHead n="02" id="form-t" title={form.title} desc={form.lines[0]} />
+    <SectionHead n="03" id="form-t" title={form.title} desc={form.lines[0]} />
     <div class="wrap"><Coupon title={form.title} subtitle={form.lines[0]} bare /></div>
   </section>
 
   <section class="sec" aria-labelledby="map-t">
-    <SectionHead n="03" id="map-t" title="Mappa" desc={`${site.address.street}, ${site.address.building.toLowerCase()}, ${site.address.city}`} />
+    <SectionHead n="04" id="map-t" title="Mappa" desc={`${site.address.street}, ${site.address.building.toLowerCase()}, ${site.address.city}`} />
     <div class="wrap"><div class="map"><iframe src={map?.src ?? site.address.mapEmbed} title="Mappa: Praemedica, Palestrina" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
   </section>
 </Base>
@@ -80,6 +90,9 @@ const labels = ['Telefono', 'WhatsApp', 'Email', 'Facebook', 'Instagram'];
   .open { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #9aa6b2; }
   .open:global(.is-open) .dot { background: var(--green); }
+  .agenda { display: grid; justify-items: center; max-width: 980px; min-height: 120px; margin-inline: auto; padding: clamp(1rem, 2vw, 1.5rem); background: #fff; border: 1px solid var(--line-2); border-radius: var(--r); }
+  .agenda > :global(*) { width: 100%; }
+  .agenda > .btn { width: auto; align-self: center; }
   .map { height: 460px; overflow: hidden; border-radius: var(--r); }
   .map iframe { width: 100%; height: 100%; border: 0; }
   @media (max-width: 900px) { .info { grid-template-columns: 1fr; } }
@@ -92,5 +105,6 @@ const labels = ['Telefono', 'WhatsApp', 'Email', 'Facebook', 'Instagram'];
     .info__v { font-size: 0.9rem; line-height: 1.5; }
     .info__l li { padding: 0.45rem 0; font-size: 0.88rem; }
     .map { height: 280px; border-radius: 18px; }
+    .agenda { padding: 0.6rem; border-radius: 16px; }
   }
 </style>
