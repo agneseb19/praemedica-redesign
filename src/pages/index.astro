@@ -95,9 +95,9 @@ const withText = reviews.reviews.filter((r) => r.text);
         <Icon name="clock" />
         <span><strong data-open-text>Orari di apertura</strong><small>{site.hours.footer.map((x) => x.replace('Orari: ', '')).join(' · ')}</small></span>
       </li>
-      <li class="fact"><a href={site.phone.href}><Icon name="phone" /><span><strong>{site.phone.label}</strong><small>Chiama per prenotare</small></span></a></li>
-      <li class="fact"><a href={site.whatsapp.href} target="_blank" rel="noopener"><Icon name="brand-whatsapp" /><span><strong>{site.whatsapp.label}</strong><small>Scrivici su WhatsApp</small></span></a></li>
-      <li class="fact"><a href={site.address.maps} target="_blank" rel="noopener"><Icon name="map-pin" /><span><strong>{site.address.street}</strong><small>{site.address.building}, {site.address.city}</small></span></a></li>
+      <li class="fact fact--dup"><a href={site.phone.href}><Icon name="phone" /><span><strong>{site.phone.label}</strong><small>Chiama per prenotare</small></span></a></li>
+      <li class="fact fact--dup"><a href={site.whatsapp.href} target="_blank" rel="noopener"><Icon name="brand-whatsapp" /><span><strong>{site.whatsapp.label}</strong><small>Scrivici su WhatsApp</small></span></a></li>
+      <li class="fact fact--addr"><a href={site.address.maps} target="_blank" rel="noopener"><Icon name="map-pin" /><span><strong>{site.address.street}</strong><small>{site.address.building}, {site.address.city}</small></span><b class="fact__short">Come arrivare</b></a></li>
     </ul>
   </div>
 
@@ -386,6 +386,7 @@ const withText = reviews.reviews.filter((r) => r.text);
   .fact span { display: grid; gap: 0.1rem; min-width: 0; }
   .fact strong { font-size: 0.98rem; font-weight: 500; color: var(--deep); }
   .fact small { font-size: 0.82rem; color: var(--muted); }
+  .fact__short { display: none; }
   .fact:global(.is-open) :global(.icon) { background: rgb(41 146 52 / 0.12); color: var(--green); }
 
   /* ================= RICERCA ================= */
@@ -517,31 +518,29 @@ const withText = reviews.reviews.filter((r) => r.text);
   }
   /* ================= TELEFONO ================= */
   @media (max-width: 760px) {
-    /* apertura: foto a tutto schermo come su desktop, testo in basso su una sfumatura scura */
-    .hero { min-height: calc(84svh - var(--bar-h)); align-items: flex-end; }
-    /* foto più alta del riquadro e ancorata in basso: il soffitto resta fuori, si vedono insegna, accettazione e sedute */
-    .hero__pic { inset: auto 0 0; height: 125%; }
-    .hero__pic :global(img) { object-position: 6% 100%; }
-    .hero::after { background: linear-gradient(0deg, rgb(12 42 58 / 0.94) 0%, rgb(12 42 58 / 0.86) 45%, rgb(12 42 58 / 0.4) 66%, rgb(12 42 58 / 0) 82%); }
-    .hero__copy { grid-template-columns: 1fr; gap: 0.75rem; padding-block: 2rem 5rem; }
+    /* apertura: sfondo chiaro, solo titolo e pulsanti, poi la foto intera della sala in un riquadro */
+    .hero { min-height: 0; flex-direction: column; align-items: stretch; color: var(--deep); background: #fff; }
+    .hero::after { display: none; }
+    .hero__copy { order: -1; grid-template-columns: 1fr; gap: 1.1rem; padding-block: 1.8rem 1.4rem; }
     .hero__copy > * { grid-column: 1; }
-    .hero__k { font-size: 0.7rem; }
-    .hero__t { max-width: 13ch; font-size: 2.3rem; }
-    .hero__p { font-size: 0.98rem; line-height: 1.5; }
-    .hero__btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0.5rem; }
-    .hero__btns .btn { padding: 0 0.7rem; font-size: 0.86rem; }
+    .hero__k, .hero__p { display: none; }
+    .hero__t { max-width: 12ch; font-size: 2.5rem; color: var(--deep); }
+    .hero__btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0.5rem; margin: 0; }
+    .hero__btns .btn { padding: 0 0.7rem; font-size: 0.9rem; }
+    .hero__btns .btn--white, .hero__btns .btn--white:hover { background: var(--ice); border-color: var(--ice); color: var(--ink); }
+    .hero__pic { position: relative; inset: auto; z-index: 0; height: auto; aspect-ratio: 16 / 10; margin: 0 var(--pad); overflow: hidden; border-radius: 18px; }
+    .hero__pic :global(img) { object-position: 50% 60%; }
 
-    /* informazioni pratiche: griglia 2×2 */
-    .facts-wrap { margin-top: -3rem; }
-    .facts { grid-template-columns: 1fr 1fr; border-radius: 18px; }
-    .fact, .fact:nth-child(3) { gap: 0.65rem; padding: 0.75rem 0.85rem; border-left: 0; }
-    .fact:first-child, .fact:last-child { grid-column: 1 / -1; }
-    .fact:nth-child(3) { border-left: 1px solid var(--line); }
-    .fact:nth-child(n + 2) { border-top: 1px solid var(--line); }
-    .fact > a { gap: 0.65rem; margin: -0.75rem -0.85rem; padding: 0.75rem 0.85rem; }
-    .fact :global(.icon) { width: 2rem; height: 2rem; padding: 0.5rem; }
-    .fact strong { font-size: 0.84rem; line-height: 1.3; }
-    .fact small { font-size: 0.72rem; line-height: 1.35; }
+    /* informazioni pratiche: solo orario e indirizzo (chiama e WhatsApp sono già nella barra in basso) */
+    .facts-wrap { margin-top: 0.6rem; }
+    .facts { grid-template-columns: 1.6fr 1fr; border-radius: 18px; box-shadow: none; }
+    .fact--dup { display: none; }
+    .fact, .fact:nth-child(3) { gap: 0.6rem; padding: 0.8rem 0.9rem; border-left: 0; border-top: 0; }
+    .fact--addr { border-left: 1px solid var(--line) !important; }
+    .fact > a { gap: 0.6rem; margin: -0.8rem -0.9rem; padding: 0.8rem 0.9rem; }
+    .fact :global(.icon) { width: 2.1rem; height: 2.1rem; padding: 0.5rem; }
+    .fact small, .fact--addr span { display: none; }
+    .fact strong, .fact__short { display: block; font-size: 0.9rem; font-weight: 500; line-height: 1.25; color: var(--deep); }
 
     /* 01: tre righe pulite, miniatura + titolo + freccia, senza descrizioni */
     .pillars { grid-template-columns: 1fr; gap: 0.6rem; }
