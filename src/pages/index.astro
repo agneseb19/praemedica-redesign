@@ -518,15 +518,15 @@ const withText = reviews.reviews.filter((r) => r.text);
   }
   /* ================= TELEFONO ================= */
   @media (max-width: 760px) {
-    /* apertura: stessa hero del desktop (foto a tutto campo, testo bianco sopra), ma più bassa e con solo titolo e pulsanti */
-    .hero { min-height: min(540px, calc(74svh - var(--bar-h))); align-items: flex-end; }
+    /* apertura: stessa hero del desktop (foto a tutto schermo, testo bianco in basso), con solo titolo e pulsanti */
+    .hero { min-height: calc(100svh - var(--bar-h)); align-items: flex-end; }
     .hero__pic { inset: 0; }
-    .hero__pic :global(img) { object-position: 10% 70%; }
-    .hero::after { background: linear-gradient(0deg, rgb(18 60 80 / 0.92) 0%, rgb(18 60 80 / 0.82) 45%, rgb(18 60 80 / 0.5) 62%, rgb(18 60 80 / 0) 85%); }
-    .hero__copy { grid-template-columns: 1fr; gap: 1.1rem; padding-block: 2rem 4.6rem; }
+    .hero__pic :global(img) { object-position: 12% 60%; }
+    .hero::after { background: linear-gradient(0deg, rgb(18 60 80 / 0.92) 0%, rgb(18 60 80 / 0.8) 30%, rgb(18 60 80 / 0.4) 48%, rgb(18 60 80 / 0) 62%); }
+    .hero__copy { grid-template-columns: 1fr; gap: 1.1rem; padding-block: 2rem 5.5rem; }
     .hero__copy > * { grid-column: 1; }
     .hero__k, .hero__p { display: none; }
-    .hero__t { max-width: 12ch; font-size: 2.4rem; }
+    .hero__t { max-width: 12ch; font-size: 2.4rem; text-shadow: 0 2px 18px rgb(12 42 58 / 0.45); }
     .hero__btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0.5rem; margin: 0; }
     .hero__btns .btn { padding: 0 0.7rem; font-size: 0.9rem; }
     .hero__btns .btn--white:hover { background: #fff; color: var(--ink); }
