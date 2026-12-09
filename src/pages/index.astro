@@ -518,22 +518,22 @@ const withText = reviews.reviews.filter((r) => r.text);
   }
   /* ================= TELEFONO ================= */
   @media (max-width: 760px) {
-    /* apertura: sfondo chiaro, solo titolo e pulsanti, poi la foto intera della sala in un riquadro */
-    .hero { min-height: 0; flex-direction: column; align-items: stretch; color: var(--deep); background: #fff; }
-    .hero::after { display: none; }
-    .hero__copy { order: -1; grid-template-columns: 1fr; gap: 1.1rem; padding-block: 1.8rem 1.4rem; }
+    /* apertura: stessa hero del desktop (foto a tutto campo, testo bianco sopra), ma più bassa e con solo titolo e pulsanti */
+    .hero { min-height: min(540px, calc(74svh - var(--bar-h))); align-items: flex-end; }
+    .hero__pic { inset: 0; }
+    .hero__pic :global(img) { object-position: 10% 70%; }
+    .hero::after { background: linear-gradient(0deg, rgb(18 60 80 / 0.92) 0%, rgb(18 60 80 / 0.82) 45%, rgb(18 60 80 / 0.5) 62%, rgb(18 60 80 / 0) 85%); }
+    .hero__copy { grid-template-columns: 1fr; gap: 1.1rem; padding-block: 2rem 4.6rem; }
     .hero__copy > * { grid-column: 1; }
     .hero__k, .hero__p { display: none; }
-    .hero__t { max-width: 12ch; font-size: 2.5rem; color: var(--deep); }
+    .hero__t { max-width: 12ch; font-size: 2.4rem; }
     .hero__btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0.5rem; margin: 0; }
     .hero__btns .btn { padding: 0 0.7rem; font-size: 0.9rem; }
-    .hero__btns .btn--white, .hero__btns .btn--white:hover { background: var(--ice); border-color: var(--ice); color: var(--ink); }
-    .hero__pic { position: relative; inset: auto; z-index: 0; height: auto; aspect-ratio: 16 / 10; margin: 0 var(--pad); overflow: hidden; border-radius: 18px; }
-    .hero__pic :global(img) { object-position: 50% 60%; }
+    .hero__btns .btn--white:hover { background: #fff; color: var(--ink); }
 
     /* informazioni pratiche: solo orario e indirizzo (chiama e WhatsApp sono già nella barra in basso) */
-    .facts-wrap { margin-top: 0.6rem; }
-    .facts { grid-template-columns: 1.6fr 1fr; border-radius: 18px; box-shadow: none; }
+    .facts-wrap { margin-top: -3rem; }
+    .facts { grid-template-columns: 1.6fr 1fr; border-radius: 18px; }
     .fact--dup { display: none; }
     .fact, .fact:nth-child(3) { gap: 0.6rem; padding: 0.8rem 0.9rem; border-left: 0; border-top: 0; }
     .fact--addr { border-left: 1px solid var(--line) !important; }
