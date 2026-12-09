@@ -90,7 +90,7 @@ const labels = ['Telefono', 'WhatsApp', 'Email', 'Facebook', 'Instagram'];
   .open { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #9aa6b2; }
   .open:global(.is-open) .dot { background: var(--green); }
-  .agenda { display: grid; justify-items: center; max-width: 980px; min-height: 120px; margin-inline: auto; padding: clamp(1rem, 2vw, 1.5rem); background: #fff; border: 1px solid var(--line-2); border-radius: var(--r); }
+  .agenda { display: grid; justify-items: center; max-width: 640px; min-height: 120px; margin-inline: auto; }
   .agenda > :global(*) { width: 100%; }
   .agenda > .btn { width: auto; align-self: center; }
   .map { height: 460px; overflow: hidden; border-radius: var(--r); }
@@ -105,6 +105,5 @@ const labels = ['Telefono', 'WhatsApp', 'Email', 'Facebook', 'Instagram'];
     .info__v { font-size: 0.9rem; line-height: 1.5; }
     .info__l li { padding: 0.45rem 0; font-size: 0.88rem; }
     .map { height: 280px; border-radius: 18px; }
-    .agenda { padding: 0.6rem; border-radius: 16px; }
   }
 </style>
