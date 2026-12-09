@@ -31,7 +31,7 @@ export const site = {
   },
   booking: {
     label: 'PRENOTA ONLINE',
-    href: 'https://www.miodottore.it/strutture/praemedica',
+    href: 'https://www.miodottore.it/strutture/praemedica?utm_source=widget-clinic-52711&utm_medium=link&widget=1&fid=52711&saasonly=true',
     floatingLabel: 'Prenota online su MioDottore',
   },
   privacy: {
