@@ -204,6 +204,7 @@ const rot = specIdx >= 0 ? specIdx : page.slug.length;
         variant={(rot % 3) as 0 | 1 | 2}
         services={specServices?.items.length ?? 0}
         doctors={specDoctors}
+        badge={['senologia', 'ginecologia'].includes(page.slug) ? 'Centro d’eccellenza' : undefined}
       />
       <SpecBody
         recipe={(rot % 5) as 0 | 1 | 2 | 3 | 4}
