@@ -114,7 +114,7 @@ const steps = [
     <SectionHead n="04" id="come-t" title="Come si svolge" desc="Un esame rapido e indolore, in quattro momenti." />
     <div class="wrap how">
       <figure class="how__pic">
-        <Picture src={patientPhoto} alt="Un tecnico di radiologia assiste una paziente sul lettino della TAC" formats={['webp']} widths={[600, 1000, 1400]} sizes="(min-width: 900px) 40vw, 92vw" />
+        <Picture src={patientPhoto} alt="Un tecnico di radiologia assiste una paziente sul lettino della TAC" formats={['webp']} widths={[600, 1000, 1400]} sizes="(min-width: 900px) 60vw, 92vw" />
       </figure>
       <ol class="how__steps" role="list">
         {steps.map((s, i) => (
@@ -203,6 +203,7 @@ const steps = [
     .dist li { flex-basis: calc((100% - 0.8rem) / 2); }
     .spec__list { grid-template-columns: 1fr 1fr; }
     .how__pic { position: static; aspect-ratio: 4 / 3; }
+    .th__stage { width: min(100%, 520px); margin-inline: auto; }
   }
   /* telefono: macchinario in cima più basso, distretti su due colonne, passi compatti */
   @media (max-width: 760px) {

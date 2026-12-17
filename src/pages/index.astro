@@ -75,7 +75,7 @@ const withText = reviews.reviews.filter((r) => r.text);
        Il testo sta a destra, su una sfumatura leggera: a sinistra si vedono intatti logo e accettazione. -->
   <section class="hero" aria-labelledby="hero-t">
     <figure class="hero__pic">
-      <Picture src={heroPhoto} alt={waitingImg.alt || "La sala d'attesa del centro Praemedica"} formats={['webp']} widths={[1000, 1600, 2400, 3200, 4320]} sizes="100vw" quality={84} loading="eager" fetchpriority="high" />
+      <Picture src={heroPhoto} alt={waitingImg.alt || "La sala d'attesa del centro Praemedica"} formats={['webp']} widths={[1000, 1600, 2400, 3200, 4320]} sizes="max(100vw, 180vh)" quality={84} loading="eager" fetchpriority="high" />
     </figure>
     <div class="wrap hero__copy">
       <p class="hero__k">{h(/^CENTRO DIAGNOSTICO/)} {h(/^PRAEMEDICA/)} · Palestrina</p>
@@ -111,7 +111,7 @@ const withText = reviews.reviews.filter((r) => r.text);
     <ul class="wrap pillars" role="list">
       <li>
         <a class="pillar" href="/specializzazioni/">
-          <div class="pillar__pic"><Img src={receptionImg.src} alt={receptionImg.alt} sizes="(min-width: 761px) 33vw, 96px" widths={[200, 500, 1000]} /></div>
+          <div class="pillar__pic"><Img src={receptionImg.src} alt={receptionImg.alt} sizes="(min-width: 761px) 33vw, 160px" widths={[200, 500, 1000]} /></div>
           <h3 class="pillar__t">Visite specialistiche</h3>
           <p class="pillar__p">{specs.length} specializzazioni, dalla cardiologia all’urologia, con medici esperti.</p>
           <span class="more">Le specializzazioni</span>
@@ -120,7 +120,7 @@ const withText = reviews.reviews.filter((r) => r.text);
       </li>
       <li>
         <a class="pillar" href="/alta-diagnostica/">
-          <div class="pillar__pic pillar__pic--tac"><Img src="found/tac-sala.jpg" alt="La sala TAC di Praemedica con il tomografo Siemens SOMATOM go.Top" sizes="(min-width: 761px) 33vw, 96px" widths={[200, 500, 1000]} /></div>
+          <div class="pillar__pic pillar__pic--tac"><Img src="found/tac-sala.jpg" alt="La sala TAC di Praemedica con il tomografo Siemens SOMATOM go.Top" sizes="(min-width: 761px) 33vw, 160px" widths={[200, 500, 1000]} /></div>
           <h3 class="pillar__t">Alta diagnostica</h3>
           <p class="pillar__p">TAC, mammografia 3D, radiografie, ortopanoramica e MOC con tecnologie di ultima generazione.</p>
           <span class="more">Gli esami</span>
@@ -129,7 +129,7 @@ const withText = reviews.reviews.filter((r) => r.text);
       </li>
       <li>
         <a class="pillar" href="/fisioterapia/">
-          <div class="pillar__pic"><Img src="wp/2025/02/palestra-riabilitativa-praemedica-centro-diagnostico.jpg" alt="Palestra riabilitativa del centro Praemedica" sizes="(min-width: 761px) 33vw, 96px" widths={[200, 500, 1000]} /></div>
+          <div class="pillar__pic"><Img src="wp/2025/02/palestra-riabilitativa-praemedica-centro-diagnostico.jpg" alt="Palestra riabilitativa del centro Praemedica" sizes="(min-width: 761px) 33vw, 160px" widths={[200, 500, 1000]} /></div>
           <h3 class="pillar__t">Riabilitazione</h3>
           <p class="pillar__p">Fisioterapia e palestra riabilitativa per il recupero della mobilità.</p>
           <span class="more">La riabilitazione</span>

@@ -33,7 +33,7 @@ const tall = (src: string) => { const m = getImage(src); return m ? m.height > m
     return (
       <div class:list={['pics', `pics--${Math.min(g.items.length, 2)}`]}>
         {g.items.map((im) => {
-          const pic = <Img src={im.src} alt={im.alt} sizes={g.items.length > 1 ? '(min-width: 1024px) 440px, 46vw' : '(min-width: 1024px) 880px, 92vw'} />;
+          const pic = <Img src={im.src} alt={im.alt} sizes={g.items.length > 1 ? '(min-width: 1024px) 50vw, 46vw' : '(min-width: 1024px) 880px, 92vw'} />;
           return (
             <figure class:list={['pic pics__i', { 'pics__i--tall': tall(im.src) }]}>
               {im.href ? <a href={im.href} target="_blank" rel="noopener" aria-label={`Apri l'immagine: ${im.alt}`}>{pic}</a> : pic}

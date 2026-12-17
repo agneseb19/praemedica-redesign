@@ -37,7 +37,7 @@ const tac = heroSlider.slides[0];
       {machines.map((m, i) => (
         <li class:list={['tile', { 'tile--wide': i === 0 }]}>
           <a href={m.href}>
-            <span class:list={['tile__fig', { 'tile__fig--cut': m.href === '/densitometria-ossea/' }]}><Picture src={m.img} alt={m.alt} formats={['webp']} widths={[500, 900, Math.min(1400, m.img.width)]} sizes={i === 0 ? '(min-width: 900px) 40vw, 92vw' : '(min-width: 900px) 28vw, 92vw'} /></span>
+            <span class:list={['tile__fig', { 'tile__fig--cut': m.href === '/densitometria-ossea/' }]}><Picture src={m.img} alt={m.alt} formats={['webp']} widths={[500, 900, Math.min(1400, m.img.width)]} sizes={i === 0 ? '(min-width: 900px) 60vw, 92vw' : '(min-width: 900px) 45vw, 92vw'} /></span>
             <span class="tile__body">
               <span class="tile__dev">{m.device}</span>
               <span class="tile__t">{m.exam}</span>

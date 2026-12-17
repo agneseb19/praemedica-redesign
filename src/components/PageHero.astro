@@ -27,8 +27,8 @@ const m = media(variant === 'photo' ? '100vw' : '(min-width: 900px) 50vw, 100vw'
 <section class:list={['ph', `ph--${variant}`]}>
   {variant === 'photo' && (
     <div class="ph__bg">
-      {m.kind === 'img' ? <Img src={img!} alt={alt} loading="eager" fetchpriority="high" sizes="100vw" widths={[960, 1600, 2200]} />
-        : <Picture src={pic ?? heroPhoto} alt={alt || "Una dottoressa spiega l'esame a una paziente"} formats={['webp']} widths={[960, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />}
+      {m.kind === 'img' ? <Img src={img!} alt={alt} loading="eager" fetchpriority="high" sizes="(max-width: 760px) 170vw, 100vw" widths={[960, 1600, 2200]} />
+        : <Picture src={pic ?? heroPhoto} alt={alt || "Una dottoressa spiega l'esame a una paziente"} formats={['webp']} widths={[960, 1600, 2400]} sizes="(max-width: 760px) 170vw, 100vw" loading="eager" fetchpriority="high" />}
     </div>
   )}
   <div class="wrap ph__grid">
