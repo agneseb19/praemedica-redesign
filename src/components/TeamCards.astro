@@ -27,9 +27,9 @@ const { people } = Astro.props;
   .team__n :global(a) { text-decoration: none; }
   .team__cv { margin-top: 0.7rem; }
   /* telefono: due ritratti per riga */
-  @media (max-width: 760px) {
+  @media (max-width: 560px) {
     .team { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 0.7rem; }
-    .team:has(> li:only-child) { grid-template-columns: minmax(0, 0.6fr); justify-content: center; }
+    .team:has(> li:only-child) { grid-template-columns: minmax(0, 12rem); justify-content: center; }
     .team > li { width: auto; }
     .team > li:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.35rem); }
     .team__pic { border-radius: 16px; }
