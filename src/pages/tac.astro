@@ -210,7 +210,9 @@ const steps = [
     .th__grid { grid-template-columns: 1fr; gap: 0.6rem; padding-block: 1rem 1.6rem; }
     .th__stage { order: -1; aspect-ratio: auto; height: 190px; }
     .th__ring { width: auto; height: 100%; border-width: 22px; }
-    .th__fig { width: 92%; }
+    .th__fig { width: 92%; height: 100%; }
+    .th__fig :global(picture) { display: contents; }
+    .th__fig :global(img) { height: 100%; object-fit: contain; }
     .th__in { gap: 0.6rem; }
     .th__crumbs { gap: 0.4rem; font-size: 0.75rem; }
     .th__eye { font-size: 0.85rem; }
