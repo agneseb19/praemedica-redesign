@@ -456,6 +456,13 @@
         [
           {
             "type": "image",
+            "src": "wp/2025/04/faschim.png",
+            "alt": "faschim"
+          }
+        ],
+        [
+          {
+            "type": "image",
             "src": "wp/2025/04/coop-salute.png",
             "alt": "coopsalute"
           }

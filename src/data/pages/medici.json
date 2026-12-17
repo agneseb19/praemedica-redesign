@@ -237,6 +237,13 @@
     },
     {
       "type": "imagebox",
+      "src": "",
+      "alt": "",
+      "title": "Dr. Paolo Grosso",
+      "desc": "Ecografista"
+    },
+    {
+      "type": "imagebox",
       "src": "wp/2026/03/PSICOLOGIA.jpg",
       "alt": "",
       "title": "Dr.ssa Maria Laura Cellini",

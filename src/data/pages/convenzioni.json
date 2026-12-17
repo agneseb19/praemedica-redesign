@@ -32,6 +32,12 @@
     },
     {
       "type": "image",
+      "src": "wp/2025/04/faschim.png",
+      "alt": "faschim",
+      "href": "https://www.faschim.it"
+    },
+    {
+      "type": "image",
       "src": "wp/2025/04/7.png",
       "alt": "postevita",
       "href": "https://www.saronweb.it"
