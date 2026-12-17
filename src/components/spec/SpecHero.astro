@@ -82,9 +82,10 @@ const { crumbs, title, lead, img, alt = '', icon, variant, services, doctors, ba
   .sh-hero--v2 .sh-hero__pic { align-self: stretch; height: auto; min-height: clamp(420px, 66vh, 660px); margin-right: calc(-1 * max(var(--pad), (100vw - var(--max)) / 2)); border-radius: var(--r) 0 0 var(--r); }
 
   @media (max-width: 900px) {
-    .sh-hero__grid, .sh-hero--v2 .sh-hero__grid { grid-template-columns: 1fr; }
-    .sh-hero__pic, .sh-hero--v0 .sh-hero__pic, .sh-hero--v1 .sh-hero__pic { height: min(44vh, 340px); order: -1; box-shadow: none; }
-    .sh-hero--v2 .sh-hero__pic { min-height: min(44vh, 340px); order: -1; margin-right: 0; margin-bottom: 0; border-radius: var(--r); }
+    .sh-hero__grid, .sh-hero--v2 .sh-hero__grid { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 1.5rem 2.5rem; }
+    .sh-hero--v2 .sh-hero__in { padding-block: 0; }
+    .sh-hero__pic, .sh-hero--v0 .sh-hero__pic, .sh-hero--v1 .sh-hero__pic { height: min(34vh, 280px); order: -1; box-shadow: none; }
+    .sh-hero--v2 .sh-hero__pic { height: min(34vh, 280px); min-height: 0; order: -1; margin-right: 0; margin-bottom: 0; border-radius: var(--r); }
   }
   /* telefono: foto bassa in cima, testo compatto, pulsanti affiancati */
   @media (max-width: 760px) {
