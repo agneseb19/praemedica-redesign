@@ -1,5 +1,5 @@
 ---
-/** Le schede dei macchinari, una sotto l'altra. */
+/** Le schede dei macchinari: griglia compatta, a scorrimento su telefono. */
 import { Picture } from 'astro:assets';
 import { machines } from '../lib/machines';
 import { site } from '../data/site';
@@ -12,9 +12,6 @@ import { site } from '../data/site';
           <span class="prod__i">{String(i + 1).padStart(2, '0')} / {String(machines.length).padStart(2, '0')}</span>
           <h3 class="prod__t"><a href={m.href}>{m.exam}</a></h3>
           <p class="prod__dev">{m.device}</p>
-          <dl class="prod__spec">
-            {m.spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-          </dl>
           <div class="prod__act">
             <a class="btn btn--green" href={site.booking.href} target="_blank" rel="noopener">Prenota</a>
             <a class="more" href={m.href}>Scopri di più</a>
@@ -30,40 +27,33 @@ import { site } from '../data/site';
 
 <style>
   .prod { background: #fff; padding-block: 0 clamp(3.5rem, 2.5rem + 3.5vw, 6.5rem); overflow-x: clip; }
-  .prod__list { display: grid; gap: 1.5rem; }
-  .prod__item { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; padding: clamp(1.5rem, 3vw, 3rem); background: var(--ice); border-radius: 24px; }
+  .prod__list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+  .prod__item { grid-column: span 2; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 1rem; padding: 1.25rem; background: var(--ice); border-radius: 20px; }
+  .prod__item:nth-child(n + 4) { grid-column: span 3; }
   .prod__i { font-size: 0.8rem; font-variant-numeric: tabular-nums; color: var(--green); }
-  .prod__t { margin-top: 0.7rem; font-size: clamp(1.9rem, 1.3rem + 1.8vw, 3rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1.02; color: var(--deep); }
+  .prod__t { margin-top: 0.4rem; font-size: clamp(1.4rem, 1.1rem + 0.8vw, 1.9rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.05; color: var(--deep); }
   .prod__t a { text-decoration: none; }
-  .prod__dev { margin-top: 0.5rem; font-size: 0.92rem; color: var(--muted); }
-  .prod__spec { margin: 1.6rem 0; border-top: 1px solid var(--line); }
-  .prod__spec div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
-  .prod__spec dt { font-size: 0.8rem; color: var(--muted); }
-  .prod__spec dd { margin: 0; font-size: 0.92rem; color: var(--ink); }
-  .prod__act { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; }
-  .prod__fig { margin: 0; height: clamp(280px, 50vh, 560px); }
+  .prod__dev { margin-top: 0.3rem; font-size: 0.88rem; color: var(--muted); }
+  .prod__act { margin-top: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; }
+  .prod__fig { margin: 0; height: clamp(170px, 16vw, 230px); }
   .prod__fig :global(picture) { display: contents; }
   .prod__fig :global(img) { width: 100%; height: 100%; object-fit: contain; }
 
   @media (max-width: 1024px) {
-    .prod__list { gap: 1rem; }
-    .prod__item { grid-template-columns: 1fr; }
-    .prod__fig { order: -1; height: clamp(240px, 56vw, 440px); }
+    .prod__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .prod__item, .prod__item:nth-child(n + 4) { grid-column: auto; }
+    .prod__item:last-child { grid-column: 1 / -1; }
   }
   /* telefono: le schede si scorrono col dito, una alla volta */
   @media (max-width: 760px) {
     .prod { padding-bottom: 2.75rem; }
     .prod__list { display: flex; width: 100%; margin: 0; gap: 0.75rem; padding: 0 var(--pad) 0.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; }
     .prod__list::-webkit-scrollbar { display: none; }
-    .prod__item { flex: 0 0 84%; scroll-snap-align: start; align-items: start; align-content: start; gap: 0.8rem; padding: 1rem; border-radius: 18px; }
-    .prod__fig { height: 170px; }
+    .prod__item { display: grid; flex: 0 0 84%; scroll-snap-align: start; align-items: start; align-content: start; gap: 0.8rem; padding: 1rem; border-radius: 18px; }
+    .prod__fig { order: -1; height: 170px; }
     .prod__i { font-size: 0.72rem; }
     .prod__t { margin-top: 0.3rem; font-size: 1.45rem; }
     .prod__dev { margin-top: 0.2rem; font-size: 0.82rem; }
-    .prod__spec { margin: 0.8rem 0; }
-    .prod__spec div { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.6rem; padding: 0.45rem 0; }
-    .prod__spec dt { font-size: 0.72rem; }
-    .prod__spec dd { font-size: 0.82rem; line-height: 1.4; }
-    .prod__act { gap: 0.8rem 1.2rem; }
+            .prod__act { gap: 0.8rem 1.2rem; }
   }
 </style>
