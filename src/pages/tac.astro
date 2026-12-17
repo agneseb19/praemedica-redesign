@@ -208,7 +208,7 @@ const steps = [
   /* telefono: macchinario in cima più basso, distretti su due colonne, passi compatti */
   @media (max-width: 760px) {
     .th__grid { grid-template-columns: 1fr; gap: 0.6rem; padding-block: 1rem 1.6rem; }
-    .th__stage { order: -1; aspect-ratio: auto; height: 190px; }
+    .th__stage { order: -1; aspect-ratio: auto; height: 190px; grid-template-rows: minmax(0, 1fr); }
     .th__ring { width: auto; height: 100%; border-width: 22px; }
     .th__fig { width: 92%; height: 100%; }
     .th__fig :global(picture) { display: contents; }
