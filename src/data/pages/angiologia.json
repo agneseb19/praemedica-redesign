@@ -149,26 +149,6 @@
       "type": "button",
       "href": "tel:0669451836",
       "text": "Prenota ora"
-    },
-    {
-      "type": "heading",
-      "level": 3,
-      "html": "I Nostri Specialisti"
-    },
-    {
-      "type": "image",
-      "src": "wp/2025/03/dr-leonardo-coccia.jpg",
-      "alt": "dott. Leonardo coccia specialista in angiologia"
-    },
-    {
-      "type": "heading",
-      "level": 3,
-      "html": "<a href=\"/medici/\">Dr. Leonardo Coccia</a>"
-    },
-    {
-      "type": "button",
-      "href": "/wp-content/uploads/2025/03/cv-leonardo-coccia-1.pdf",
-      "text": "Curriculum V."
     }
   ],
   "featured": {

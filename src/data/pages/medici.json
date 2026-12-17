@@ -77,18 +77,6 @@
     },
     {
       "type": "imagebox",
-      "src": "wp/2025/03/dr-leonardo-coccia.jpg",
-      "alt": "dott. Leonardo coccia specialista in angiologia",
-      "title": "Dr. Leonardo Coccia",
-      "desc": "Angiologo"
-    },
-    {
-      "type": "button",
-      "href": "/wp-content/uploads/2025/03/cv-leonardo-coccia-1.pdf",
-      "text": "Curriculum V."
-    },
-    {
-      "type": "imagebox",
       "src": "wp/2025/03/cancilleri-ortopedico.png",
       "alt": "dr Francesco Cancilleri specialista in ortopedia",
       "title": "Dr. Francesco Cancilleri",
@@ -169,18 +157,6 @@
       "alt": "alessandro ciardiello specialista in oculistica",
       "title": "Dr. Alessandro Ciardiello",
       "desc": "Oculista"
-    },
-    {
-      "type": "imagebox",
-      "src": "wp/2025/04/claudio-pilati.jpg",
-      "alt": "Dr. Claudio Pilati specialista in fisiatria",
-      "title": "Dr. Claudio Pilati",
-      "desc": "Fisiatra"
-    },
-    {
-      "type": "button",
-      "href": "/wp-content/uploads/2025/03/cv-dr-pilati.pdf",
-      "text": "Curriculum V."
     },
     {
       "type": "imagebox",

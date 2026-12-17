@@ -97,21 +97,6 @@
     },
     {
       "type": "image",
-      "src": "wp/2025/04/claudio-pilati.jpg",
-      "alt": "Dr. Claudio Pilati specialista in fisiatria"
-    },
-    {
-      "type": "heading",
-      "level": 3,
-      "html": "<a href=\"/medici/\">Dr. Claudio Pilati</a>"
-    },
-    {
-      "type": "button",
-      "href": "/wp-content/uploads/2025/03/cv-dr-pilati.pdf",
-      "text": "Curriculum V."
-    },
-    {
-      "type": "image",
       "src": "wp/2025/09/emanuela-lena-fisiatra.jpg",
       "alt": "dr.ssa Emanuela Lena specialista in fisiatria presso praemedica"
     },
