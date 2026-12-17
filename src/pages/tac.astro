@@ -199,15 +199,15 @@ const steps = [
   .how__steps p { font-size: 1.02rem; line-height: 1.65; color: var(--ink-2); }
 
   @media (max-width: 900px) {
-    .th__grid, .what, .how { grid-template-columns: 1fr; }
+    .what, .how { grid-template-columns: 1fr; }
     .dist li { flex-basis: calc((100% - 0.8rem) / 2); }
     .spec__list { grid-template-columns: 1fr 1fr; }
     .how__pic { position: static; aspect-ratio: 4 / 3; }
-    .th__stage { order: -1; width: min(100%, 340px); margin-inline: auto; }
+    .th__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   }
   /* telefono: macchinario in cima più basso, distretti su due colonne, passi compatti */
   @media (max-width: 760px) {
-    .th__grid { gap: 0.6rem; padding-block: 1rem 1.6rem; }
+    .th__grid { grid-template-columns: 1fr; gap: 0.6rem; padding-block: 1rem 1.6rem; }
     .th__stage { order: -1; aspect-ratio: auto; height: 190px; }
     .th__ring { width: auto; height: 100%; border-width: 22px; }
     .th__fig { width: 92%; }
