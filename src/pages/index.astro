@@ -5,12 +5,16 @@ import Icon from '../components/Icon.astro';
 import { getPage, summaryOf, stripTags, fixLogo, type Block } from '../lib/content';
 import { site } from '../data/site';
 import reviews from '../data/reviews.json';
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import heroPhoto from '../assets/found/sala-attesa-4k.jpg';
+import heroMobile from '../assets/found/sala-attesa-mobile.jpg';
 import ExamScroller from '../components/ExamScroller.astro';
 import BookBand from '../components/BookBand.astro';
 import { machines } from '../lib/machines';
 
+const mobileSizes = await Promise.all([640, 900, 1200, 1600].map((width) => getImage({ src: heroMobile, format: 'webp', width, quality: 84 })));
+const mobileHero = mobileSizes[2];
+const mobileSrcset = mobileSizes.map((i) => `${i.src} ${i.attributes.width}w`).join(', ');
 const home = getPage('home');
 const B = home.blocks;
 const of = <T extends Block['type']>(t: T) => B.filter((b) => b.type === t) as Extract<Block, { type: T }>[];
@@ -75,7 +79,12 @@ const withText = reviews.reviews.filter((r) => r.text);
        Il testo sta a destra, su una sfumatura leggera: a sinistra si vedono intatti logo e accettazione. -->
   <section class="hero" aria-labelledby="hero-t">
     <figure class="hero__pic">
-      <Picture src={heroPhoto} alt={waitingImg.alt || "La sala d'attesa del centro Praemedica"} formats={['webp']} widths={[1000, 1600, 2400, 3200, 4320]} sizes="max(100vw, 180vh)" quality={84} loading="eager" fetchpriority="high" />
+      <Picture src={heroPhoto} alt={waitingImg.alt || "La sala d'attesa del centro Praemedica"} formats={['webp']} widths={[1000, 1600, 2400, 3200, 4320]} sizes="max(100vw, 180vh)" quality={84} loading="eager" fetchpriority="high" pictureAttributes={{ class: 'hero__pic-wide' }} />
+      <!-- telefono: foto verticale della sala d'attesa, caricata solo sotto i 760px -->
+      <picture class="hero__pic-tall">
+        <source type="image/webp" srcset={mobileSrcset} sizes="100vw" />
+        <img src={mobileHero.src} alt="" width={mobileHero.attributes.width} height={mobileHero.attributes.height} loading="eager" decoding="async" />
+      </picture>
     </figure>
     <div class="wrap hero__copy">
       <p class="hero__k">{h(/^CENTRO DIAGNOSTICO/)} {h(/^PRAEMEDICA/)} · Palestrina</p>
@@ -368,6 +377,7 @@ const withText = reviews.reviews.filter((r) => r.text);
   .hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: calc(100svh - var(--bar-h)); overflow: hidden; color: #fff; }
   .hero__pic { position: absolute; inset: -5% 0; z-index: -3; margin: 0; }
   .hero__pic :global(picture), .hero__pic :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 8% 45%; }
+  .hero__pic-tall { display: none; }
   .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(270deg, rgb(18 60 80 / 0.74) 0%, rgb(18 60 80 / 0.58) 35%, rgb(18 60 80 / 0.36) 65%, rgb(18 60 80 / 0.26) 100%), linear-gradient(0deg, rgb(18 60 80 / 0.25) 0%, rgb(18 60 80 / 0) 40%); }
   .hero__copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 1.4rem 0; justify-items: start; padding-block: 4rem 8.5rem; }
   .hero__copy > * { grid-column: 2; }
@@ -519,6 +529,9 @@ const withText = reviews.reviews.filter((r) => r.text);
     /* apertura: stessa hero del desktop (foto a tutto schermo, testo bianco in basso), con solo titolo e pulsanti */
     .hero { min-height: calc(100svh - var(--bar-h)); align-items: flex-end; }
     .hero__pic { inset: 0; }
+    .hero__pic :global(.hero__pic-wide) { display: none; }
+    .hero__pic-tall { display: block; }
+    .hero__pic-tall img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
     .hero__pic :global(img) { object-position: 12% 60%; }
     .hero::after { background: linear-gradient(0deg, rgb(18 60 80 / 0.92) 0%, rgb(18 60 80 / 0.8) 30%, rgb(18 60 80 / 0.4) 48%, rgb(18 60 80 / 0) 62%); }
     .hero__copy { grid-template-columns: 1fr; gap: 1.1rem; padding-block: 2rem 5.5rem; }
