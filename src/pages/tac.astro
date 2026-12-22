@@ -15,7 +15,7 @@ import { Picture } from 'astro:assets';
 import { machines } from '../lib/machines';
 import { getPage, type Block } from '../lib/content';
 import { site } from '../data/site';
-import patientPhoto from '../assets/found/tac-paziente.jpg';
+import comePhoto from '../assets/found/tac-sala-viola.jpg';
 
 const tac = machines.find((m) => m.href === '/tac/')!;
 const slide = (getPage('home').blocks.filter((b) => b.type === 'slides')[0] as Extract<Block, { type: 'slides' }>).slides[0];
@@ -114,7 +114,7 @@ const steps = [
     <SectionHead n="04" id="come-t" title="Come si svolge" desc="Un esame rapido e indolore, in quattro momenti." />
     <div class="wrap how">
       <figure class="how__pic">
-        <Picture src={patientPhoto} alt="Un tecnico di radiologia assiste una paziente sul lettino della TAC" formats={['webp']} widths={[600, 1000, 1400]} sizes="(min-width: 900px) 60vw, 92vw" />
+        <Picture src={comePhoto} alt="Un paziente sul lettino della TAC Praemedica, con le luci di posizionamento" formats={['webp']} widths={[600, 1000, 1400]} sizes="(min-width: 900px) 60vw, 92vw" />
       </figure>
       <ol class="how__steps" role="list">
         {steps.map((s, i) => (
