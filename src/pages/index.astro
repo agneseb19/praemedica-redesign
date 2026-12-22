@@ -524,8 +524,8 @@ const withText = reviews.reviews.filter((r) => r.text);
     .fact:nth-child(n + 3) { border-top: 1px solid var(--line); }
     .body__list { grid-template-columns: repeat(3, 1fr); }
   }
-  /* ================= TELEFONO ================= */
-  @media (max-width: 760px) {
+  /* ================= HERO FINO A 900px (da qui compare la barra fissa Chiama/WhatsApp/Prenota) ================= */
+  @media (max-width: 900px) {
     /* apertura: foto a tutto schermo che prosegue sotto una sfumatura blu, come su desktop; titolo e pulsanti in basso */
     .hero { min-height: calc(100svh - var(--bar-h)); align-items: flex-end; }
     .hero__pic { inset: 0; }
@@ -536,9 +536,12 @@ const withText = reviews.reviews.filter((r) => r.text);
     .hero__copy { grid-template-columns: 1fr; gap: 1.1rem; padding-block: 2rem 5.5rem; }
     .hero__copy > * { grid-column: 1; }
     .hero__k, .hero__p { display: none; }
-    .hero__t { max-width: 12ch; font-size: 2.4rem; text-shadow: 0 2px 18px rgb(12 42 58 / 0.45); }
+    .hero__t { max-width: 12ch; font-size: clamp(2.4rem, 6.5vw, 3.6rem); text-shadow: 0 2px 18px rgb(12 42 58 / 0.45); }
     /* chiama, WhatsApp e prenota sono già nella barra fissa in basso */
     .hero__btns { display: none; }
+  }
+  /* ================= TELEFONO ================= */
+  @media (max-width: 760px) {
 
     /* informazioni pratiche: solo orario e indirizzo (chiama e WhatsApp sono già nella barra in basso) */
     .facts-wrap { margin-top: -3rem; }
