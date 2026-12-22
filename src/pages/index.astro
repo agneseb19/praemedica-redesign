@@ -547,9 +547,16 @@ const withText = reviews.reviews.filter((r) => r.text);
   }
   /* in orizzontale (schermo basso): foto larga e testo a destra come su desktop, così non copre la reception */
   @media (max-width: 900px) and (orientation: landscape) {
+    .hero { align-items: center; }
     .hero__pic { inset: 0; }
-    .hero__copy { padding-block: 1.5rem 5.5rem; }
+    .hero__copy { padding-block: 2rem 5.5rem; }
     .hero__t { font-size: clamp(2rem, min(6.5vw, 9svh), 3.2rem); }
+  }
+  /* con abbastanza altezza si rivedono etichetta e sottotitolo, come su desktop (i pulsanti sono già nella barra fissa) */
+  @media (max-width: 900px) and (orientation: landscape) and (min-height: 520px) {
+    .hero__k, .hero__p { display: block; }
+    .hero__t { font-size: clamp(2.4rem, 5.5vw, 3.4rem); }
+    .hero__copy { padding-block: 3rem 6.5rem; }
   }
   /* ================= TELEFONO ================= */
   @media (max-width: 760px) {
