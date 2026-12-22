@@ -549,12 +549,13 @@ const withText = reviews.reviews.filter((r) => r.text);
   @media (max-width: 900px) and (orientation: landscape) {
     .hero { align-items: center; }
     .hero__pic { inset: 0; }
-    .hero__copy { padding-block: 2rem 5.5rem; }
+    .hero__copy { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); padding-block: 2rem 5.5rem; }
     .hero__t { font-size: clamp(2rem, min(6.5vw, 9svh), 3.2rem); }
   }
   /* con abbastanza altezza si rivedono etichetta e sottotitolo, come su desktop (i pulsanti sono già nella barra fissa) */
   @media (max-width: 900px) and (orientation: landscape) and (min-height: 520px) {
     .hero__k, .hero__p { display: block; }
+    .hero__k { font-size: 0.72rem; letter-spacing: 0.05em; }
     .hero__t { font-size: clamp(2.4rem, 5.5vw, 3.4rem); }
     .hero__copy { padding-block: 3rem 6.5rem; }
   }
