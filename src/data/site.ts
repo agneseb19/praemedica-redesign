@@ -9,7 +9,7 @@ export const site = {
     building: 'Presso edificio ITOP Officine Ortopediche',
     city: '00036 – Palestrina – (RM)',
     cityContacts: '00036, Palestrina (RM)',
-    maps: 'https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJl5kKaRV_JRMRcDzu3g95Noo',
+    maps: 'https://www.google.com/maps/search/?api=1&query=Praemedica&query_place_id=ChIJl5kKaRV_JRMRcDzu3g95Noo',
     mapEmbed: 'https://maps.google.com/maps?q=praemedica&t=m&z=14&output=embed&iwloc=near',
   },
   phone: { label: '06.69451836', footer: '0669451836', href: 'tel:0669451836' },
@@ -38,7 +38,7 @@ export const site = {
     policy: { label: 'Privacy Policy', href: 'https://www.iubenda.com/privacy-policy/61878891' },
     cookie: { label: 'Cookie Policy', href: 'https://www.iubenda.com/privacy-policy/61878891/cookie-policy' },
   },
-  copyright: 'Copyright © 2025 Praemedica – C.F e P.IVA 17002711004',
+  copyright: 'Copyright © 2026 Praemedica – C.F e P.IVA 17002711004',
   credits: { label: 'AB Sitelab', href: 'https://agneseb19.github.io/' },
 } as const;
 
