@@ -21,8 +21,6 @@ const imgs = B.filter((b) => b.type === 'image') as Extract<Block, { type: 'imag
 const prestazioni = (B.filter((b) => b.type === 'list') as Extract<Block, { type: 'list' }>[]).flatMap((l) => l.items);
 // testo di presentazione completo della home originale
 const homeIntro = (getPage('home').blocks.filter((b) => b.type === 'text') as Extract<Block, { type: 'text' }>[])[0];
-/* "know-how" sostituito su richiesta della cliente */
-const introHtml = homeIntro.html.replace(/un forte\s*<a[^>]*>\s*know-how\s*<\/a>/i, 'competenze solide').replace(/un forte\s*know-how/i, 'competenze solide');
 const nice = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
 ---
 <Base title={page.seo?.title ?? 'Chi Siamo'} description={page.seo?.description}>
@@ -60,7 +58,7 @@ const nice = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
   <!-- 03: solo testo, colonna di lettura -->
   <section class="sec" aria-labelledby="centro-t">
     <SectionHead n="03" id="centro-t" title="Il centro diagnostico" desc="Visite specialistiche, alta diagnostica e riabilitazione in un unico centro, a Palestrina." />
-    <div class="col"><div class="prose" data-fold set:html={introHtml} /></div>
+    <div class="col"><div class="prose" data-fold set:html={homeIntro.html} /></div>
   </section>
 
   <section class="sec" aria-labelledby="prest-t">
