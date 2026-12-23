@@ -25,6 +25,8 @@ const paras = (html: string) => html.match(/<p[\s\S]*?<\/p>/g) ?? [html];
 /* testi originali, nell'ordine della pagina */
 const [tIntro, tCose, tCome, tDolore, tQuando] = texts;
 const [hCose, hCome, hDiff, hDolore, hQuando] = heads.slice(1);
+const tDove = texts[texts.length - 1];
+const hDove = heads[heads.length - 1];
 const intro = paras(tIntro);
 const comeBefore = tCome.split('<ul>')[0];
 const comeItems = (tCome.match(/<li>([\s\S]*?)<\/li>/g) ?? []).map((li) => li.replace(/^<li>|<\/li>$/g, ''));
@@ -145,6 +147,15 @@ const benefitIcons = ['zoom-in', 'stack-2', 'mood-smile'];
     </div>
   </section>
 
+  <!-- 04 Dove farla -->
+  <section class="sec" aria-labelledby="dove-t">
+    <SectionHead n="04" id="dove-t" title={hDove} />
+    <div class="wrap where">
+      <div class="prose" set:html={tDove} />
+      <a class="btn btn--green" href={site.phone.href}><Icon name="phone" /> Prenota ora</a>
+    </div>
+  </section>
+
   <BookBand />
 </Base>
 
@@ -219,6 +230,7 @@ const benefitIcons = ['zoom-in', 'stack-2', 'mood-smile'];
   .cmp thead .cmp__3d { background: var(--deep); color: #fff; }
 
   /* fa male? */
+  .where { display: grid; justify-items: start; gap: 1.4rem; max-width: 70ch; }
   .pain { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
   .pain li { display: grid; gap: 0.4rem; padding: clamp(1.4rem, 2.5vw, 2rem); background: var(--rose); border-radius: var(--r); }
   .pain strong { font-size: clamp(1.8rem, 1.3rem + 1.4vw, 2.6rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.04em; color: var(--deep); }
